@@ -2,4 +2,4 @@
 * text=auto eol=lf
 # Raw data must stay byte-identical to the downloads (sha256 in MANIFEST.csv): never convert line endings.
 # (Must stay LAST: later .gitattributes lines override earlier ones.)
-project/data/raw/** -text
+1_Data_Wrangling_and_Pipeline/data/raw/** -text

@@ -1,6 +1,6 @@
-# Every push to main publishes project/web as it is: the page is built and tested before the commit, so there is no build step.
+# Every push to main publishes 4_Interactive_Web_Story as it is: the page is built and tested before the commit, so there is no build step.
 [build]
-  publish = "project/web"
+  publish = "4_Interactive_Web_Story"
 
 [[headers]]
   for = "/*"

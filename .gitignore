@@ -15,6 +15,7 @@ __pycache__/
 # --- Power BI local / cache files ---
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+*.pbix
 *.pbix.tmp
 
 # --- OS / editor / large temp ---
@@ -33,4 +34,4 @@ node_modules/
 *.docx
 *.pbix
 !/README.md
-!/project/README.md
+!/Secondary_Files/README.md

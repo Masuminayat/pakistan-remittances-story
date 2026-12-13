@@ -1,5 +1,0 @@
-/// Folder that contains data\processed. Change it after cloning: Transform data → Edit parameters.
-expression ProjectRoot = "C:\path\to\DV\project" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageTag: 46d972c7-d33e-55cd-9b84-4f2984fe444b
-
-	annotation PBI_ResultType = Text
