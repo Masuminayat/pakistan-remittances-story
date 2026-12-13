@@ -1,0 +1,79 @@
+/// IMF WEO Oct 2026 + PPP-weighted South Asia peer composite. Grain: entity × indicator × year.
+table fact_weo
+	lineageTag: 8842377d-e9c8-58cd-8d1d-a33dd01130c8
+
+	/// Country ISO-3 or group id (joins dim_country.iso3).
+	column entity_id
+		dataType: string
+		isHidden
+		lineageTag: 9e80f6da-ae71-5a85-98d3-fbf72c75e9cc
+		summarizeBy: none
+		sourceColumn: entity_id
+
+	/// country / group / composite.
+	column entity_type
+		dataType: string
+		isHidden
+		lineageTag: 1b010ce6-e2f7-58d0-8c0f-e0d420d5a11e
+		summarizeBy: none
+		sourceColumn: entity_type
+
+	/// IMF WEO indicator id.
+	column indicator_id
+		dataType: string
+		isHidden
+		lineageTag: 84b199d1-04d2-57a0-9f6c-fa6d612b139c
+		summarizeBy: none
+		sourceColumn: indicator_id
+
+	/// Calendar year.
+	column year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d439862f-fcd0-5dbf-9847-8a631110bca3
+		summarizeBy: none
+		sourceColumn: year
+
+	/// Indicator value (unit in dim_indicator).
+	column value
+		dataType: double
+		isHidden
+		lineageTag: 898d10cc-e316-5497-988f-6d169b64b3a9
+		summarizeBy: none
+		sourceColumn: value
+
+	/// Value is an IMF projection (per series LATEST_ACTUAL rule).
+	column is_projection
+		dataType: boolean
+		isHidden
+		lineageTag: 87e2de9d-07f5-508b-b073-aa579abfb711
+		summarizeBy: none
+		sourceColumn: is_projection
+
+	/// Projection flag inherited from the country's GDP series (WEO leaves it blank for PPP series).
+	column is_projection_inherited
+		dataType: boolean
+		isHidden
+		lineageTag: b1c898eb-792d-57a9-92da-9938e8aff395
+		summarizeBy: none
+		sourceColumn: is_projection_inherited
+
+	/// Indicator code (WB code, OWID.*, DERIVED.*, or WEO.<id>); joins dim_indicator.
+	column indicator_code
+		dataType: string
+		isHidden
+		lineageTag: 7b3a0d80-5af9-5537-b4bc-f8b741d74455
+		summarizeBy: none
+		sourceColumn: indicator_code
+
+	partition fact_weo = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\data\processed\fact_weo.csv"), [Delimiter = ",", Columns = 8, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"entity_id", type text}, {"entity_type", type text}, {"indicator_id", type text}, {"year", Int64.Type}, {"value", type number}, {"is_projection", type logical}, {"is_projection_inherited", type logical}, {"indicator_code", type text}}, "en-US")
+				in
+				    Typed

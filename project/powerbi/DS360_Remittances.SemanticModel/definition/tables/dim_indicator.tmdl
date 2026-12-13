@@ -1,0 +1,57 @@
+/// WB WDI (1,498), OWID/derived and IMF WEO indicator metadata. Key: indicator_code.
+table dim_indicator
+	lineageTag: dc22da55-d8a4-5521-860a-457f26501bed
+
+	/// Indicator code (WB code, OWID.*, DERIVED.*, or WEO.<id>); joins dim_indicator.
+	column indicator_code
+		dataType: string
+		isKey
+		lineageTag: e5b2e37c-0aac-57e7-b2c0-bf138a52b72e
+		summarizeBy: none
+		sourceColumn: indicator_code
+
+	/// Indicator name.
+	column indicator_name
+		dataType: string
+		lineageTag: 2ecbeaa3-5768-50aa-9478-ce692a9ac409
+		summarizeBy: none
+		sourceColumn: indicator_name
+
+	/// Unit of measure.
+	column unit
+		dataType: string
+		lineageTag: 44dc5d11-dab9-573f-abed-15139cdd75c9
+		summarizeBy: none
+		sourceColumn: unit
+
+	/// Dataset of origin.
+	column dataset
+		dataType: string
+		lineageTag: 9167aa95-ec41-5f2f-beae-c1cbf882c295
+		summarizeBy: none
+		sourceColumn: dataset
+
+	/// Definition / source note.
+	column definition
+		dataType: string
+		lineageTag: 380fd3a7-6ea0-5083-b8f4-08d94a66ee1c
+		summarizeBy: none
+		sourceColumn: definition
+
+	/// Publishing organisation.
+	column source_organization
+		dataType: string
+		lineageTag: 593403b5-56c8-56fd-b5d8-31c5183955a2
+		summarizeBy: none
+		sourceColumn: source_organization
+
+	partition dim_indicator = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\data\processed\dim_indicator.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"indicator_code", type text}, {"indicator_name", type text}, {"unit", type text}, {"dataset", type text}, {"definition", type text}, {"source_organization", type text}}, "en-US")
+				in
+				    Typed

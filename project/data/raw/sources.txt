@@ -1,0 +1,55 @@
+DS-360 remittances dashboard - raw data sources
+Downloaded: 2026-12-08
+
+wb_pakistan_all_indicators.zip
+  Source: https://api.worldbank.org/v2/en/country/PAK?downloadformat=csv
+  Extracted to wb_pakistan_all_indicators\ (API_PAK_DS2_en_csv_v2_259999.csv + 2 metadata CSVs)
+  1,498 indicators, years 1960-2025 (wide format, skip first 4 rows when reading)
+
+wb_peers_core_indicators.csv
+  Source: World Bank API v2, one request per indicator:
+  https://api.worldbank.org/v2/country/PAK;IND;BGD;LKA;NPL;EGY;SAS/indicator/<code>?format=json&date=2000:2025&per_page=20000
+  Indicators: BX.TRF.PWKR.CD.DT, BX.TRF.PWKR.DT.GD.ZS, FP.CPI.TOTL.ZG, NY.GDP.PCAP.PP.CD,
+              DT.DOD.DECT.CD, PA.NUS.FCRF, NY.GDP.MKTP.KD.ZG, NY.GDP.MKTP.CD
+  Tidy long format (country_name, iso3, indicator_code, indicator_name, year, value); null values dropped.
+  1,430 rows, 2000-2025. PA.NUS.FCRF has no SAS aggregate (156 rows vs 182).
+
+owid_inflation.csv
+  Source: https://ourworldindata.org/grapher/inflation-of-consumer-prices.csv?v=1&csvType=full
+  9,795 rows, 1960-2025
+
+owid_gdp_per_capita_ppp.csv
+  Source: https://ourworldindata.org/grapher/gdp-per-capita-worldbank.csv?v=1&csvType=full
+  7,445 rows, 1990-2025
+
+sbp_remittances_by_country_monthly.xlsx
+  Source: https://www.sbp.org.pk/assets/document/Homeremit_Arch.xlsx
+  (SBP Economic Data page, "Country-wise Workers Remittances", monthly)
+  3 sheets: Jul 1972-Jun 2010, Jul 2010-Jun 2018, Jul 2018-Oct 2026. Million USD. Wide format with titles in rows 1-5.
+
+sbp_pkr_usd_monthly.xls
+  Source: https://www.sbp.org.pk/assets/document/IBF_Arch.xls
+  (SBP Economic Data page, "Bank Floating Average Exchange Rates", monthly)
+  Sheet "Monthly Avg. Ex. Rates in PKR", U.S.A. column = PKR per USD, through Nov 2026.
+
+WEOOct2026all.xlsx  (downloaded 2026-12-09 by hand in a browser)
+  Source: IMF WEO October 2026, Entire Dataset in Excel, https://data.imf.org/datasets/WEO
+  https://data.imf.org/-/media/iData/External-Storage/Documents/0FA3DC49A04D446E9D69DBEB29979E1C/en/WEOOct2026all.xlsx
+
+October 2026 WEO Database Appendix.pdf  (downloaded 2026-12-09 by hand in a browser)
+  https://data.imf.org/-/media/iData/External-Storage/Documents/C4182C5C54794FC48892DE8F6C74FF82/en/October-2026-WEO-Database-Appendix.pdf
+
+sbp_cpi_monthly_base2016.csv  (downloaded 2026-12-11 by hand from SBP EasyData)
+  Source: https://easydata.sbp.org.pk/ , dataset "Inflation Snapshot (New Base: 2015-16)", long format
+  59 series (CPI/SPI/WPI, YoY, MoM, 12MMA, PA; national/urban/rural), monthly Jul 2016 - Nov 2026, percent.
+  Main series: TS_GP_PT_CPI_M.P00011516 "CPI-YoY-National" (no gaps).
+
+sbp_cpi_monthly_base2008.csv  (downloaded 2026-12-11 by hand from SBP EasyData)
+  Source: https://easydata.sbp.org.pk/ , dataset "Inflation Snapshot (Base Year: 2007-08)", long format
+  5 series (General CPI YoY/MoM, SPI YoY/MoM, WPI MoM), monthly Jul 2008 - Apr 2020, percent.
+  Main series: TS_GP_RLS_CPI0708_M.P00010708 "General CPI (YoY)"; YoY is blank Jul 2008 - Jun 2009 (first year of the base).
+
+  Splice: use 2007-08 YoY for Jul 2009 - Jun 2016 and 2015-16 YoY from Jul 2016.
+  Overlap Jul 2016 - Apr 2020 (46 months): correlation 0.95, mean difference +0.16 pp, max gap about 2.6 pp.
+
+All planned datasets downloaded as of 2026-12-11.

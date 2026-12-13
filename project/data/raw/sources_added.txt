@@ -1,0 +1,9 @@
+DS-360 remittances dashboard - raw files added during the build (by the pipeline team, not by hand-editing sources.txt)
+
+ne_50m_admin_0_countries.geojson  (downloaded 2026-12-12)
+  Source: Natural Earth 1:50m Cultural Vectors, Admin 0 - Countries (public domain), via the official
+  GitHub mirror: https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson
+  Use: country label-point coordinates (LABEL_X = lon, LABEL_Y = lat) for the corridor map and dim_country/dim_corridor;
+  key = ADM0_A3 (ISO-3 style; 'ISO_A3' is -99 for a few countries such as France and Norway).
+  Why: map coordinates are not in any other raw file, and must not be typed in by hand.
+  Note: the 1:110m file lacks Bahrain, so the 1:50m file is used.

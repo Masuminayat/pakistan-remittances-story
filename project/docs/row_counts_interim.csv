@@ -1,0 +1,11 @@
+table,layer,rows,cols,loader
+remit_corridor_monthly,interim,21716,14,load_sbp_remit
+remit_fy_reported,interim,1798,6,load_sbp_remit
+pk_fx_monthly,interim,839,6,load_sbp_fx
+pk_cpi_monthly,interim,209,11,load_sbp_cpi
+pk_cpi_series_monthly,interim,8085,7,load_sbp_cpi
+macro_annual,interim,2624,9,load_macro
+weo_annual,interim,4472,14,load_weo
+wb_pak_long,interim,45955,3,load_wb_pak
+wb_pak_wide,interim,66,1498,load_wb_pak
+wb_indicator_meta,interim,1498,9,load_wb_pak

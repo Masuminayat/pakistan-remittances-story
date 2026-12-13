@@ -1,0 +1,96 @@
+/// SARIMA and Prophet monthly forecasts (back-test and final) + actuals. Grain: month × model × run.
+table fact_forecast
+	lineageTag: f11ae517-3171-55ac-9090-ed932a951cb9
+
+	/// Integer month key YYYYMM (relationship key to dim_date).
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b6212454-80d5-569a-90bb-1c5192149b92
+		summarizeBy: none
+		sourceColumn: date_key
+
+	/// First day of the month (YYYY-MM-01); joins dim_date.date.
+	column month
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 93a4dbd0-d482-57ac-98a1-ec530d7f879b
+		summarizeBy: none
+		sourceColumn: month
+
+	/// SARIMA, Prophet, Seasonal naive (benchmark) or Actual.
+	column model
+		dataType: string
+		isHidden
+		lineageTag: d600f247-e6ef-5730-99a7-ac3d1cec67c5
+		summarizeBy: none
+		sourceColumn: model
+
+	/// backtest (fit before the 24-month hold-out), forecast (fit on all data) or actual.
+	column run
+		dataType: string
+		isHidden
+		lineageTag: b6bb6267-282e-5aed-a3d9-352ce6f2b186
+		summarizeBy: none
+		sourceColumn: run
+
+	/// Actual SBP total remittances, US$ million (where available).
+	column actual_usd_mn
+		dataType: double
+		isHidden
+		lineageTag: 6f5a6061-3e1f-5c30-8c2f-4d1d93780a2e
+		summarizeBy: none
+		sourceColumn: actual_usd_mn
+
+	/// Point forecast (median, back-transformed from logs), US$ million.
+	column yhat_usd_mn
+		dataType: double
+		isHidden
+		lineageTag: bb6e5f8c-15e5-5658-9cf3-1f151a45a9c8
+		summarizeBy: none
+		sourceColumn: yhat_usd_mn
+
+	/// Lower bound of the 80% interval, US$ million.
+	column lo80_usd_mn
+		dataType: double
+		isHidden
+		lineageTag: 8ed7139e-b4ec-5ef7-9270-63f94b164fe9
+		summarizeBy: none
+		sourceColumn: lo80_usd_mn
+
+	/// Upper bound of the 80% interval, US$ million.
+	column hi80_usd_mn
+		dataType: double
+		isHidden
+		lineageTag: e0c96af5-5798-51d7-bf92-bca6ab355075
+		summarizeBy: none
+		sourceColumn: hi80_usd_mn
+
+	/// Lower bound of the 95% interval, US$ million.
+	column lo95_usd_mn
+		dataType: double
+		isHidden
+		lineageTag: ce3fbe6e-2f98-5d0d-88db-a74783215c66
+		summarizeBy: none
+		sourceColumn: lo95_usd_mn
+
+	/// Upper bound of the 95% interval, US$ million.
+	column hi95_usd_mn
+		dataType: double
+		isHidden
+		lineageTag: e66c2d18-bc70-5165-b0bf-ed25ceeb70ee
+		summarizeBy: none
+		sourceColumn: hi95_usd_mn
+
+	partition fact_forecast = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\data\processed\fact_forecast.csv"), [Delimiter = ",", Columns = 10, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"date_key", Int64.Type}, {"month", type date}, {"model", type text}, {"run", type text}, {"actual_usd_mn", type number}, {"yhat_usd_mn", type number}, {"lo80_usd_mn", type number}, {"hi80_usd_mn", type number}, {"lo95_usd_mn", type number}, {"hi95_usd_mn", type number}}, "en-US")
+				in
+				    Typed

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "story",
+      "displayName": "Story mode",
+      "children": [
+        "bm_trajectory",
+        "bm_corridors",
+        "bm_seasonality",
+        "bm_sensitivity",
+        "bm_peers",
+        "bm_outlook",
+        "bm_ehi"
+      ]
+    },
+    {
+      "name": "bm_forecast"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+DEFINE
+VAR fyT = SELECTCOLUMNS(FILTER(ALL(dim_fy), dim_fy[fy_end_year] IN {2001, 2023, 2026}), "k", "total_fy" & dim_fy[fy_end_year], "v", CALCULATE([Total Remittances]))
+VAR yoyT = SELECTCOLUMNS(FILTER(ALL(dim_fy), dim_fy[fy_end_year] IN {2021, 2023}), "k", "yoy_fy" & dim_fy[fy_end_year], "v", CALCULATE([YoY %]))
+VAR shT = SELECTCOLUMNS(FILTER(CROSSJOIN(ALL(dim_fy[fy_end_year]), ALL(dim_corridor[corridor])), dim_fy[fy_end_year] IN {2001, 2026} && dim_corridor[corridor] IN {"Saudi Arabia", "UAE", "UK", "EU", "Other GCC", "USA"}), "k", "share_" & dim_corridor[corridor] & "_fy" & dim_fy[fy_end_year], "v", CALCULATE([Corridor Share %]))
+VAR concT = UNION(SELECTCOLUMNS(FILTER(ALL(dim_fy), dim_fy[fy_end_year] IN {2001, 2026}), "k", "hhi_fy" & dim_fy[fy_end_year], "v", CALCULATE([HHI])), SELECTCOLUMNS(FILTER(ALL(dim_fy), dim_fy[fy_end_year] IN {2001, 2026}), "k", "top3_fy" & dim_fy[fy_end_year], "v", CALCULATE([Top-3 Share %])))
+VAR gdpT = SELECTCOLUMNS(FILTER(ALL(dim_year), dim_year[year] IN {2000, 2015, 2025}), "k", "remit_gdp_" & dim_year[year], "v", CALCULATE([Remittances % GDP]))
+VAR ehT = SELECTCOLUMNS(FILTER(ALL(dim_year), dim_year[year] IN {2000, 2012, 2024}), "k", "ehi_" & dim_year[year], "v", CALCULATE([Economic Health Index]))
+VAR dvT = SELECTCOLUMNS(FILTER(ALL(dim_year), dim_year[year] IN {2000, 2012, 2024}), "k", "dev_" & dim_year[year], "v", CALCULATE([Development Index]))
+VAR lagT = SELECTCOLUMNS(CROSSJOIN(ALL(param_lag), ALL(analysis_lag_correlation[driver])), "k", "r_" & analysis_lag_correlation[driver] & "_lag" & param_lag[Lag (months)], "v", CALCULATE([Correlation at Selected Lag]))
+VAR rkT = SELECTCOLUMNS(FILTER(ALL(dim_metric), dim_metric[dataset] <> "IMF WEO"), "k", "rank_" & dim_metric[metric_id], "v", VAR n = dim_metric[metric_name] RETURN CALCULATE([Rank among Peers], ALL(dim_metric), dim_metric[metric_name] = n, dim_year[year] = 2025))
+VAR mvT = SELECTCOLUMNS(FILTER(ALL(dim_metric), dim_metric[dataset] <> "IMF WEO"), "k", "pak_" & dim_metric[metric_id], "v", VAR n = dim_metric[metric_name] RETURN CALCULATE([Metric Value], ALL(dim_metric), dim_metric[metric_name] = n, dim_year[year] = 2025))
+VAR weT = SELECTCOLUMNS(FILTER(CROSSJOIN(ALL(dim_metric), SELECTCOLUMNS(FILTER(ALL(dim_country), dim_country[iso3] IN {"PAK", "PEER_COMPOSITE"}), "iso", dim_country[iso3])), dim_metric[dataset] = "IMF WEO"), "k", "weo_" & dim_metric[metric_id] & "_" & [iso], "v",
+VAR i = [iso] VAR n = dim_metric[metric_name] RETURN CALCULATE([WEO Avg 2026-31], ALL(dim_metric), dim_metric[metric_name] = n, dim_country[iso3] = i))
+VAR fcT = SELECTCOLUMNS(FILTER(CROSSJOIN(ALL(analysis_forecast_accuracy[model]), ALL(dim_fy[fy_end_year])), analysis_forecast_accuracy[model] IN {"SARIMA", "Prophet"} && dim_fy[fy_end_year] IN {2027, 2028}), "k", "fc_" & analysis_forecast_accuracy[model] & "_fy" & dim_fy[fy_end_year], "v", CALCULATE([Actual + Forecast (US$ bn)]))
+VAR miscT = UNION(ROW("k","roll12_latest","v",[Remittances 12M Rolling]), ROW("k","fytd","v",[FYTD Remittances]), ROW("k","fytd_growth","v",[FYTD YoY %]), ROW("k","sarima_bias","v",CALCULATE([Model Bias %], analysis_forecast_accuracy[model] = "SARIMA")), ROW("k","sarima_mape","v",CALCULATE([Model MAPE %], analysis_forecast_accuracy[model] = "SARIMA")))
+EVALUATE UNION(fyT, yoyT, shT, concT, gdpT, ehT, dvT, lagT, rkT, mvT, weT, fcT, miscT)

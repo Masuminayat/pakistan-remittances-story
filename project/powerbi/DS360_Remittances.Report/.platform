@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "DS360_Remittances"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3a93d61e-59a1-5e95-b73b-98f901ed6632"
+  }
+}

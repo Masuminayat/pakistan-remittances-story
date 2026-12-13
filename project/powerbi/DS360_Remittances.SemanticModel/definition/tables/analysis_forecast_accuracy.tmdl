@@ -1,0 +1,154 @@
+/// Accuracy and bias of the best variant of each forecast family in both tests. Grain: model.
+table analysis_forecast_accuracy
+	lineageTag: 182420fd-fc08-5dab-bf25-c98c7341f36e
+
+	/// SARIMA, Prophet, Seasonal naive (benchmark) or Actual.
+	column model
+		dataType: string
+		lineageTag: 901d7d9e-14aa-5da4-9f77-b2bdc70bf5b9
+		summarizeBy: none
+		sourceColumn: model
+
+	/// Mean absolute percentage error on the 24-month hold-out, %.
+	column mape_pct
+		dataType: double
+		lineageTag: 380f80bb-7d20-538a-ab79-c0ccd80dde14
+		summarizeBy: none
+		sourceColumn: mape_pct
+
+	/// Root mean squared error on the hold-out, US$ mn.
+	column rmse_usd_mn
+		dataType: double
+		lineageTag: 6def1d45-684d-5145-9725-681628956a8b
+		summarizeBy: none
+		sourceColumn: rmse_usd_mn
+
+	/// Mean percentage error on the hold-out, %; negative = forecasts too low.
+	column bias_pct
+		dataType: double
+		lineageTag: 2402ddb9-9d35-57e9-a4e6-32d89c1f1083
+		summarizeBy: none
+		sourceColumn: bias_pct
+
+	/// Mean error (forecast − actual) on the hold-out, US$ mn.
+	column mean_error_usd_mn
+		dataType: double
+		lineageTag: fa065e3f-1325-5ab7-8a98-144ff84a8931
+		summarizeBy: none
+		sourceColumn: mean_error_usd_mn
+
+	/// Hold-out months with a forecast below the actual value.
+	column too_low
+		dataType: double
+		lineageTag: 6c2fb8c9-bba8-5445-9831-4728c8b8ab77
+		summarizeBy: none
+		sourceColumn: too_low
+
+	/// Number of observations.
+	column n
+		dataType: double
+		lineageTag: 48efbf56-a40e-57fc-a4c2-d7881183d565
+		summarizeBy: none
+		sourceColumn: n
+
+	/// Hold-out months inside the calibrated 80% interval, %.
+	column coverage80_pct
+		dataType: double
+		lineageTag: 4021ded8-fb92-5202-9444-a130c1310044
+		summarizeBy: none
+		sourceColumn: coverage80_pct
+
+	/// Hold-out months inside the calibrated 95% interval, %.
+	column coverage95_pct
+		dataType: double
+		lineageTag: de891053-5e23-5bd4-a429-b23393fcfde5
+		summarizeBy: none
+		sourceColumn: coverage95_pct
+
+	/// Hold-out months inside the model's own (not calibrated) 80% interval, %.
+	column coverage80_raw_pct
+		dataType: double
+		lineageTag: a5035790-58c9-5433-a651-296c1b97d025
+		summarizeBy: none
+		sourceColumn: coverage80_raw_pct
+
+	/// Hold-out months inside the model's own (not calibrated) 95% interval, %.
+	column coverage95_raw_pct
+		dataType: double
+		lineageTag: d1e1749c-45e4-5696-9cd3-ac3f060ce0d3
+		summarizeBy: none
+		sourceColumn: coverage95_raw_pct
+
+	/// Mean absolute percentage error, %, rolling test (12 months ahead, every 3 months since Dec 2017).
+	column rolling_mape_pct
+		dataType: double
+		lineageTag: 84a9b738-43a2-5196-aa87-0a7ec9d978fb
+		summarizeBy: none
+		sourceColumn: rolling_mape_pct
+
+	/// Root mean squared error, US$ mn, rolling test (12 months ahead, every 3 months since Dec 2017).
+	column rolling_rmse_usd_mn
+		dataType: double
+		lineageTag: fbc26b84-c0ed-531c-a057-387b6a6759e1
+		summarizeBy: none
+		sourceColumn: rolling_rmse_usd_mn
+
+	/// Mean percentage error, % (negative = too low), rolling test (12 months ahead, every 3 months since Dec 2017).
+	column rolling_bias_pct
+		dataType: double
+		lineageTag: e43c33ba-6736-52ba-90da-0ea81099bd3e
+		summarizeBy: none
+		sourceColumn: rolling_bias_pct
+
+	/// Share inside the model's own 80% interval, %, rolling test (12 months ahead, every 3 months since Dec 2017).
+	column rolling_coverage80_pct
+		dataType: double
+		lineageTag: cdd75c0b-cd39-5dad-9a00-b51d3e32cb81
+		summarizeBy: none
+		sourceColumn: rolling_coverage80_pct
+
+	/// Share inside the model's own 95% interval, %, rolling test (12 months ahead, every 3 months since Dec 2017).
+	column rolling_coverage95_pct
+		dataType: double
+		lineageTag: 8d0190f7-d869-59f2-8314-f1de43852225
+		summarizeBy: none
+		sourceColumn: rolling_coverage95_pct
+
+	/// Forecast months, rolling test (12 months ahead, every 3 months since Dec 2017).
+	column rolling_n
+		dataType: double
+		lineageTag: 2d752305-e379-5326-86e6-89499a45b218
+		summarizeBy: none
+		sourceColumn: rolling_n
+
+	/// Mean over both tests of MAPE + |mean % error|; the lowest wins.
+	column score
+		dataType: double
+		lineageTag: 0bdc3277-79e6-5292-9130-62008eb27f2d
+		summarizeBy: none
+		sourceColumn: score
+
+	/// Forecast variant.
+	column candidate
+		dataType: string
+		lineageTag: 69b0b68d-e83e-5b79-b234-585f71fca729
+		summarizeBy: none
+		sourceColumn: candidate
+
+	/// Model with the lowest score.
+	column is_preferred
+		dataType: boolean
+		lineageTag: 078764c6-93b2-548d-918b-abac5b9daa46
+		summarizeBy: none
+		sourceColumn: is_preferred
+
+	partition analysis_forecast_accuracy = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\data\processed\analysis_forecast_accuracy.csv"), [Delimiter = ",", Columns = 20, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"model", type text}, {"mape_pct", type number}, {"rmse_usd_mn", type number}, {"bias_pct", type number}, {"mean_error_usd_mn", type number}, {"too_low", type number}, {"n", type number}, {"coverage80_pct", type number}, {"coverage95_pct", type number}, {"coverage80_raw_pct", type number}, {"coverage95_raw_pct", type number}, {"rolling_mape_pct", type number}, {"rolling_rmse_usd_mn", type number}, {"rolling_bias_pct", type number}, {"rolling_coverage80_pct", type number}, {"rolling_coverage95_pct", type number}, {"rolling_n", type number}, {"score", type number}, {"candidate", type text}, {"is_preferred", type logical}}, "en-US")
+				in
+				    Typed

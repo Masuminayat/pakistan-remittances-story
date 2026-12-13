@@ -1,0 +1,72 @@
+/// Corridor concentration per FY. Grain: fy_end_year.
+table fact_remit_concentration_fy
+	lineageTag: e30ab195-c70e-55e3-a188-1048217924ba
+
+	/// Pakistan fiscal year identified by its ending calendar year (FY2025-26 → 2026).
+	column fy_end_year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a6f61acd-e268-58fc-a4b8-dee80e8fd110
+		summarizeBy: none
+		sourceColumn: fy_end_year
+
+	/// Number of top-level corridors in the period.
+	column n_corridors
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0e60a60b-98e1-537a-a5bc-c1cb1739ecfd
+		summarizeBy: none
+		sourceColumn: n_corridors
+
+	/// Sum of the three largest top-level corridor shares (%).
+	column top3_share_pct
+		dataType: double
+		isHidden
+		lineageTag: 8e50c518-791d-5e66-95d8-1c332d5ab985
+		summarizeBy: none
+		sourceColumn: top3_share_pct
+
+	/// Herfindahl–Hirschman index Σ share_i² over top-level corridors (shares in %; 0–10,000). 'Other countries' is treated as one corridor; the Jul 2018 split of 3 new corridors mechanically lowers HHI.
+	column hhi
+		dataType: double
+		isHidden
+		lineageTag: fc955dfb-0c1f-5970-a2d5-157f32006820
+		summarizeBy: none
+		sourceColumn: hhi
+
+	/// Largest top-level corridor.
+	column top_corridor
+		dataType: string
+		isHidden
+		lineageTag: 6e1b20ad-9e6c-5010-81d3-c3712739f9ce
+		summarizeBy: none
+		sourceColumn: top_corridor
+
+	/// Share of the largest corridor (%).
+	column top_corridor_share_pct
+		dataType: double
+		isHidden
+		lineageTag: fb22a9e2-7e4d-5ba2-a6fb-0fce58ef8e4d
+		summarizeBy: none
+		sourceColumn: top_corridor_share_pct
+
+	/// FY has all 12 months.
+	column is_complete_fy
+		dataType: boolean
+		isHidden
+		lineageTag: c6a3279e-9053-5238-bbe0-2c460c11e7bf
+		summarizeBy: none
+		sourceColumn: is_complete_fy
+
+	partition fact_remit_concentration_fy = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\data\processed\fact_remit_concentration_fy.csv"), [Delimiter = ",", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"fy_end_year", Int64.Type}, {"n_corridors", Int64.Type}, {"top3_share_pct", type number}, {"hhi", type number}, {"top_corridor", type text}, {"top_corridor_share_pct", type number}, {"is_complete_fy", type logical}}, "en-US")
+				in
+				    Typed

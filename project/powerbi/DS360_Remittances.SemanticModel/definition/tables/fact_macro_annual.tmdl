@@ -1,0 +1,63 @@
+/// WB / OWID / derived annual indicators for PAK, peers and SAS. Grain: iso3 × indicator × year.
+table fact_macro_annual
+	lineageTag: 60962272-0bd9-5a94-ae66-3d249105808b
+
+	/// ISO 3166-1 alpha-3 code (or aggregate id: SAS, PEER_COMPOSITE, G505, G400, G200, G001).
+	column iso3
+		dataType: string
+		isHidden
+		lineageTag: 41517b26-1423-5191-8508-0ebb3c4bab27
+		summarizeBy: none
+		sourceColumn: iso3
+
+	/// Indicator code (WB code, OWID.*, DERIVED.*, or WEO.<id>); joins dim_indicator.
+	column indicator_code
+		dataType: string
+		isHidden
+		lineageTag: af44ae7d-08a9-5f66-ae1b-0bae9e029b1a
+		summarizeBy: none
+		sourceColumn: indicator_code
+
+	/// Calendar year.
+	column year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 65692635-ab1d-5c1d-a69f-d53f901bc8bb
+		summarizeBy: none
+		sourceColumn: year
+
+	/// Indicator value (unit in dim_indicator).
+	column value
+		dataType: double
+		isHidden
+		lineageTag: e91ced49-e57a-5e5a-93ce-6051685ce52c
+		summarizeBy: none
+		sourceColumn: value
+
+	/// Dataset of origin.
+	column source
+		dataType: string
+		isHidden
+		lineageTag: d05372a2-02ed-514d-ad99-885eaf2aff67
+		summarizeBy: none
+		sourceColumn: source
+
+	/// Computed in the pipeline from other indicators.
+	column is_derived
+		dataType: boolean
+		isHidden
+		lineageTag: fe6a2e07-0de9-53aa-8620-96a998b97112
+		summarizeBy: none
+		sourceColumn: is_derived
+
+	partition fact_macro_annual = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\data\processed\fact_macro_annual.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"iso3", type text}, {"indicator_code", type text}, {"year", Int64.Type}, {"value", type number}, {"source", type text}, {"is_derived", type logical}}, "en-US")
+				in
+				    Typed

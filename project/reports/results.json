@@ -1,0 +1,2584 @@
+{
+ "_meta": {
+  "generated": "2026-12-13",
+  "generator": "src/results.py via notebooks/*.ipynb",
+  "rule": "every number shown in Power BI, the web story or the report must trace to this file"
+ },
+ "forecast": {
+  "ets_band_factor80": {
+   "source": "width factor for the final forecast",
+   "unit": "×",
+   "value": 1.952163
+  },
+  "ets_band_factor95": {
+   "source": "width factor for the final forecast",
+   "unit": "×",
+   "value": 1.900157
+  },
+  "ets_bias_pct": {
+   "source": "hold-out, mean % error; negative = too low",
+   "unit": "%",
+   "value": -8.713433
+  },
+  "ets_coverage80_pct": {
+   "source": "hold-out months inside the calibrated 80% band",
+   "unit": "%",
+   "value": 100.0
+  },
+  "ets_coverage80_raw_pct": {
+   "source": "hold-out months inside the model's own 80% band",
+   "unit": "%",
+   "value": 83.333333
+  },
+  "ets_coverage95_pct": {
+   "source": "hold-out months inside the calibrated 95% band",
+   "unit": "%",
+   "value": 100.0
+  },
+  "ets_coverage95_raw_pct": {
+   "source": "hold-out months inside the model's own 95% band",
+   "unit": "%",
+   "value": 100.0
+  },
+  "ets_mape_pct": {
+   "source": "24-month hold-out",
+   "unit": "%",
+   "value": 9.068974
+  },
+  "ets_rmse_usd_mn": {
+   "source": "24-month hold-out",
+   "unit": "US$ mn",
+   "value": 371.262128
+  },
+  "ets_rolling_bias_pct": {
+   "source": "rolling test",
+   "unit": "%",
+   "value": 0.146561
+  },
+  "ets_rolling_coverage80_pct": {
+   "source": "rolling test, model's own 80% band",
+   "unit": "%",
+   "value": 48.177083
+  },
+  "ets_rolling_coverage95_pct": {
+   "source": "rolling test, model's own 95% band",
+   "unit": "%",
+   "value": 68.75
+  },
+  "ets_rolling_mape_pct": {
+   "source": "rolling test",
+   "unit": "%",
+   "value": 12.980827
+  },
+  "ets_score": {
+   "source": "MAPE + |bias|, mean of both tests",
+   "unit": "points",
+   "value": 15.454897
+  },
+  "ets_too_low": {
+   "source": "hold-out months with a forecast below the actual value",
+   "unit": "months of 24",
+   "value": 23
+  },
+  "ets_variant": {
+   "source": "lowest score in its family",
+   "unit": "variant",
+   "value": "ETS after Eid correction"
+  },
+  "figures": {
+   "source": "this notebook",
+   "unit": "paths",
+   "value": [
+    "reports/figures/08_forecast_backtest.png",
+    "reports/figures/08_forecast_fan.png",
+    "reports/figures/08_forecast_accuracy.png",
+    "reports/figures/08_forecast_candidates.png"
+   ]
+  },
+  "first_rolling_origin": {
+   "source": "rolling test",
+   "unit": "date",
+   "value": "2017-12-01"
+  },
+  "first_version_bias_pct": {
+   "source": "hold-out, mean % error",
+   "unit": "%",
+   "value": -7.85139
+  },
+  "first_version_mape_pct": {
+   "source": "hold-out",
+   "unit": "%",
+   "value": 8.138157
+  },
+  "first_version_rolling_mape_pct": {
+   "source": "rolling test",
+   "unit": "%",
+   "value": 10.668847
+  },
+  "first_version_start_gap_pct": {
+   "source": "first version vs final model, first 6 hold-out months",
+   "unit": "%",
+   "value": -8.271377
+  },
+  "first_version_too_low": {
+   "source": "hold-out",
+   "unit": "months of 24",
+   "value": 23
+  },
+  "forecast_end": {
+   "source": "end of dim_date",
+   "unit": "date",
+   "value": "2028-06-01"
+  },
+  "fy2026_actual_usd_mn": {
+   "source": "SBP FY2025-26",
+   "unit": "US$ mn",
+   "value": 41583.912374
+  },
+  "growth_y1_actual_pct": {
+   "source": "hold-out, 12-month blocks",
+   "unit": "%",
+   "value": 18.30791
+  },
+  "growth_y1_final_pct": {
+   "source": "hold-out, 12-month blocks",
+   "unit": "%",
+   "value": 19.526328
+  },
+  "growth_y1_first_version_pct": {
+   "source": "hold-out, 12-month blocks",
+   "unit": "%",
+   "value": 10.341084
+  },
+  "growth_y2_actual_pct": {
+   "source": "hold-out, 12-month blocks",
+   "unit": "%",
+   "value": 10.125223
+  },
+  "growth_y2_final_pct": {
+   "source": "hold-out, 12-month blocks",
+   "unit": "%",
+   "value": 11.605941
+  },
+  "growth_y2_first_version_pct": {
+   "source": "hold-out, 12-month blocks",
+   "unit": "%",
+   "value": 7.225214
+  },
+  "holdout_start": {
+   "source": "24-month hold-out",
+   "unit": "date",
+   "value": "2024-11-01"
+  },
+  "n_candidates": {
+   "source": "all variants and the benchmark",
+   "unit": "models",
+   "value": 16
+  },
+  "n_rolling_origins": {
+   "source": "every 3 months, 12 months ahead",
+   "unit": "origins",
+   "value": 32
+  },
+  "preferred_model": {
+   "source": "lowest MAPE + |bias| over both tests",
+   "unit": "model",
+   "value": "SARIMA"
+  },
+  "prophet_band_factor80": {
+   "source": "width factor for the final forecast",
+   "unit": "×",
+   "value": 3.904993
+  },
+  "prophet_band_factor95": {
+   "source": "width factor for the final forecast",
+   "unit": "×",
+   "value": 3.93598
+  },
+  "prophet_bias_pct": {
+   "source": "hold-out, mean % error; negative = too low",
+   "unit": "%",
+   "value": 11.960889
+  },
+  "prophet_coverage80_pct": {
+   "source": "hold-out months inside the calibrated 80% band",
+   "unit": "%",
+   "value": 100.0
+  },
+  "prophet_coverage80_raw_pct": {
+   "source": "hold-out months inside the model's own 80% band",
+   "unit": "%",
+   "value": 33.333333
+  },
+  "prophet_coverage95_pct": {
+   "source": "hold-out months inside the calibrated 95% band",
+   "unit": "%",
+   "value": 100.0
+  },
+  "prophet_coverage95_raw_pct": {
+   "source": "hold-out months inside the model's own 95% band",
+   "unit": "%",
+   "value": 45.833333
+  },
+  "prophet_fy2027_usd_mn": {
+   "source": "4 actual + 8 forecast months",
+   "unit": "US$ mn",
+   "value": 45926.333288
+  },
+  "prophet_fy2028_usd_mn": {
+   "source": "12 forecast months",
+   "unit": "US$ mn",
+   "value": 49902.312833
+  },
+  "prophet_jun2028_hi95_usd_mn": {
+   "source": "95% interval",
+   "unit": "US$ mn",
+   "value": 7661.464581
+  },
+  "prophet_jun2028_lo95_usd_mn": {
+   "source": "95% interval",
+   "unit": "US$ mn",
+   "value": 2391.067728
+  },
+  "prophet_jun2028_yhat_usd_mn": {
+   "source": "point forecast",
+   "unit": "US$ mn",
+   "value": 4361.982873
+  },
+  "prophet_mape_pct": {
+   "source": "24-month hold-out",
+   "unit": "%",
+   "value": 12.82797
+  },
+  "prophet_rmse_usd_mn": {
+   "source": "24-month hold-out",
+   "unit": "US$ mn",
+   "value": 535.466869
+  },
+  "prophet_rolling_bias_pct": {
+   "source": "rolling test",
+   "unit": "%",
+   "value": -0.108077
+  },
+  "prophet_rolling_coverage80_pct": {
+   "source": "rolling test, model's own 80% band",
+   "unit": "%",
+   "value": 26.302083
+  },
+  "prophet_rolling_coverage95_pct": {
+   "source": "rolling test, model's own 95% band",
+   "unit": "%",
+   "value": 37.5
+  },
+  "prophet_rolling_mape_pct": {
+   "source": "rolling test",
+   "unit": "%",
+   "value": 13.038491
+  },
+  "prophet_score": {
+   "source": "MAPE + |bias|, mean of both tests",
+   "unit": "points",
+   "value": 18.967713
+  },
+  "prophet_too_low": {
+   "source": "hold-out months with a forecast below the actual value",
+   "unit": "months of 24",
+   "value": 4
+  },
+  "prophet_variant": {
+   "source": "lowest score in its family",
+   "unit": "variant",
+   "value": "Prophet, multiplicative, range 0.95, prior 0.3"
+  },
+  "sarima_band_factor80": {
+   "source": "width factor for the final forecast",
+   "unit": "×",
+   "value": 1.649901
+  },
+  "sarima_band_factor95": {
+   "source": "width factor for the final forecast",
+   "unit": "×",
+   "value": 1.611929
+  },
+  "sarima_bias_pct": {
+   "source": "hold-out, mean % error; negative = too low",
+   "unit": "%",
+   "value": 1.887
+  },
+  "sarima_coverage80_pct": {
+   "source": "hold-out months inside the calibrated 80% band",
+   "unit": "%",
+   "value": 100.0
+  },
+  "sarima_coverage80_raw_pct": {
+   "source": "hold-out months inside the model's own 80% band",
+   "unit": "%",
+   "value": 100.0
+  },
+  "sarima_coverage95_pct": {
+   "source": "hold-out months inside the calibrated 95% band",
+   "unit": "%",
+   "value": 100.0
+  },
+  "sarima_coverage95_raw_pct": {
+   "source": "hold-out months inside the model's own 95% band",
+   "unit": "%",
+   "value": 100.0
+  },
+  "sarima_fy2027_usd_mn": {
+   "source": "4 actual + 8 forecast months",
+   "unit": "US$ mn",
+   "value": 46880.176506
+  },
+  "sarima_fy2028_usd_mn": {
+   "source": "12 forecast months",
+   "unit": "US$ mn",
+   "value": 51534.893653
+  },
+  "sarima_jun2028_hi95_usd_mn": {
+   "source": "95% interval",
+   "unit": "US$ mn",
+   "value": 7796.649848
+  },
+  "sarima_jun2028_lo95_usd_mn": {
+   "source": "95% interval",
+   "unit": "US$ mn",
+   "value": 2421.005083
+  },
+  "sarima_jun2028_yhat_usd_mn": {
+   "source": "point forecast",
+   "unit": "US$ mn",
+   "value": 4344.620687
+  },
+  "sarima_mape_pct": {
+   "source": "24-month hold-out",
+   "unit": "%",
+   "value": 4.026215
+  },
+  "sarima_order": {
+   "source": "AIC grid, s = 12",
+   "unit": "(p,d,q,P,D,Q)",
+   "value": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "sarima_rmse_usd_mn": {
+   "source": "24-month hold-out",
+   "unit": "US$ mn",
+   "value": 175.688524
+  },
+  "sarima_rolling_bias_pct": {
+   "source": "rolling test",
+   "unit": "%",
+   "value": -0.366892
+  },
+  "sarima_rolling_coverage80_pct": {
+   "source": "rolling test, model's own 80% band",
+   "unit": "%",
+   "value": 58.333333
+  },
+  "sarima_rolling_coverage95_pct": {
+   "source": "rolling test, model's own 95% band",
+   "unit": "%",
+   "value": 76.041667
+  },
+  "sarima_rolling_mape_pct": {
+   "source": "rolling test",
+   "unit": "%",
+   "value": 10.991754
+  },
+  "sarima_score": {
+   "source": "MAPE + |bias|, mean of both tests",
+   "unit": "points",
+   "value": 8.63593
+  },
+  "sarima_too_low": {
+   "source": "hold-out months with a forecast below the actual value",
+   "unit": "months of 24",
+   "value": 8
+  },
+  "sarima_variant": {
+   "source": "lowest score in its family",
+   "unit": "variant",
+   "value": "SARIMA with drift"
+  },
+  "seasonal_naive_bias_pct": {
+   "source": "hold-out, mean % error; negative = too low",
+   "unit": "%",
+   "value": 17.170804
+  },
+  "seasonal_naive_mape_pct": {
+   "source": "24-month hold-out",
+   "unit": "%",
+   "value": 18.496216
+  },
+  "seasonal_naive_rmse_usd_mn": {
+   "source": "24-month hold-out",
+   "unit": "US$ mn",
+   "value": 787.308685
+  },
+  "seasonal_naive_rolling_bias_pct": {
+   "source": "rolling test",
+   "unit": "%",
+   "value": 1.106074
+  },
+  "seasonal_naive_rolling_mape_pct": {
+   "source": "rolling test",
+   "unit": "%",
+   "value": 16.636781
+  },
+  "seasonal_naive_score": {
+   "source": "MAPE + |bias|, mean of both tests",
+   "unit": "points",
+   "value": 26.704937
+  },
+  "seasonal_naive_too_low": {
+   "source": "hold-out months with a forecast below the actual value",
+   "unit": "months of 24",
+   "value": 4
+  },
+  "step_final_pct": {
+   "source": "first forecast month vs last actual month",
+   "unit": "%",
+   "value": -4.077989
+  },
+  "step_first_version_pct": {
+   "source": "first forecast month vs last actual month",
+   "unit": "%",
+   "value": -8.472591
+  },
+  "step_usual_max_pct": {
+   "source": "last 5 years",
+   "unit": "%",
+   "value": -3.318515
+  },
+  "step_usual_min_pct": {
+   "source": "last 5 years",
+   "unit": "%",
+   "value": -8.305457
+  },
+  "step_usual_pct": {
+   "source": "mean change between these two months, last 5 years",
+   "unit": "%",
+   "value": -5.873807
+  },
+  "train_end": {
+   "source": "SBP",
+   "unit": "date",
+   "value": "2026-10-01"
+  },
+  "train_start": {
+   "source": "SBP",
+   "unit": "date",
+   "value": "2012-01-01"
+  }
+ },
+ "kpi": {
+  "cpi_period": {
+   "source": "latest actual",
+   "unit": "period",
+   "value": "Nov 2026"
+  },
+  "cpi_status": {
+   "source": "src/kpi.py",
+   "unit": "status",
+   "value": "critical"
+  },
+  "cpi_value": {
+   "note": "On track: inside SBP's medium-term target (5–7%). Watch: within 2 points of it. Alert: further away.",
+   "source": "SBP monetary policy statements 2026 (medium-term target 5–7%): https://www.sbp.org.pk",
+   "unit": "% YoY",
+   "value": 9.7
+  },
+  "ext_debt_period": {
+   "source": "latest actual",
+   "unit": "period",
+   "value": "2025"
+  },
+  "ext_debt_status": {
+   "source": "src/kpi.py",
+   "unit": "status",
+   "value": "warning"
+  },
+  "ext_debt_value": {
+   "note": "On track: at or below the median of the five peers (26.1%). Watch: up to their upper quartile (45.0%). Alert: above it.",
+   "source": "Project calculation from the processed tables",
+   "unit": "% of GDP",
+   "value": 33.170741
+  },
+  "gdp_growth_period": {
+   "source": "latest actual",
+   "unit": "period",
+   "value": "2025"
+  },
+  "gdp_growth_status": {
+   "source": "src/kpi.py",
+   "unit": "status",
+   "value": "critical"
+  },
+  "gdp_growth_value": {
+   "note": "On track: at or above the South Asia composite (7.3%). Watch: above its own 10-year average (3.5%). Alert: below it. World Bank 3.7% = Watch.",
+   "source": "Project calculation from the processed tables",
+   "unit": "%",
+   "value": 3.181
+  },
+  "gov_debt_period": {
+   "source": "latest actual",
+   "unit": "period",
+   "value": "2026"
+  },
+  "gov_debt_status": {
+   "source": "src/kpi.py",
+   "unit": "status",
+   "value": "warning"
+  },
+  "gov_debt_value": {
+   "note": "On track: up to 60% (IMF early-warning level for emerging markets). Watch: up to 70% (IMF benchmark). Alert: above it.",
+   "source": "IMF (2013) Staff Guidance Note for Public DSA in Market-Access Countries, Table 7 and Annex II: https://www.imf.org/external/np/pp/eng/2013/050913.pdf",
+   "unit": "% of GDP",
+   "value": 69.848
+  },
+  "hhi_period": {
+   "source": "latest actual",
+   "unit": "period",
+   "value": "FY2025-26"
+  },
+  "hhi_status": {
+   "source": "src/kpi.py",
+   "unit": "status",
+   "value": "warning"
+  },
+  "hhi_value": {
+   "note": "On track: up to 1,000 (unconcentrated). Watch: up to 1,800 (moderately concentrated). Alert: above it.",
+   "source": "US DOJ & FTC (2023) Merger Guidelines, Guideline 1 (HHI bands used as an analogy for corridor concentration)",
+   "unit": "index 0–10,000",
+   "value": 1575.854789
+  },
+  "pkr_depr_period": {
+   "source": "latest actual",
+   "unit": "period",
+   "value": "Nov 2026"
+  },
+  "pkr_depr_status": {
+   "source": "src/kpi.py",
+   "unit": "status",
+   "value": "good"
+  },
+  "pkr_depr_value": {
+   "note": "On track: at or below the average since Jul 2000 (7.1%). Watch: up to 25%. Alert: above 25% (currency-crash threshold).",
+   "source": "Frankel & Rose (1996) Currency crashes in emerging markets, Journal of International Economics 41",
+   "unit": "% YoY",
+   "value": -1.425511
+  },
+  "remit_gdp_period": {
+   "source": "latest actual",
+   "unit": "period",
+   "value": "2025"
+  },
+  "remit_gdp_status": {
+   "source": "src/kpi.py",
+   "unit": "status",
+   "value": "good"
+  },
+  "remit_gdp_value": {
+   "note": "On track: at or above the previous 10-year average (7.4%). Watch: above the 10-year low (5.9%). Alert: below it.",
+   "source": "Project calculation from the processed tables",
+   "unit": "% of GDP",
+   "value": 9.937953
+  },
+  "remit_growth_period": {
+   "source": "latest actual",
+   "unit": "period",
+   "value": "FY2025-26"
+  },
+  "remit_growth_status": {
+   "source": "src/kpi.py",
+   "unit": "status",
+   "value": "good"
+  },
+  "remit_growth_value": {
+   "note": "On track: at or above the previous 10-year average (8.0%). Watch: positive but below it. Alert: falling.",
+   "source": "Project calculation from the processed tables",
+   "unit": "%",
+   "value": 8.576571
+  }
+ },
+ "q1": {
+  "cagr_pct": {
+   "source": "SBP FY totals",
+   "unit": "% per year",
+   "value": 15.695031
+  },
+  "covid_fy_growth_pct": {
+   "source": "SBP FY2020-21 vs FY2019-20",
+   "unit": "%",
+   "value": 27.310708
+  },
+  "decline_fys": {
+   "source": "SBP FY totals",
+   "unit": "labels",
+   "value": [
+    "FY2003-04",
+    "FY2016-17",
+    "FY2022-23"
+   ]
+  },
+  "figures": {
+   "source": "this notebook",
+   "unit": "paths",
+   "value": [
+    "reports/figures/01_q1_fy_totals.png",
+    "reports/figures/01_q1_rolling12.png",
+    "reports/figures/01_q1_pct_gdp.png",
+    "reports/figures/01_q1_fy_growth.png"
+   ]
+  },
+  "first_fy_label": {
+   "source": "SBP",
+   "unit": "label",
+   "value": "FY2000-01"
+  },
+  "first_fy_usd_mn": {
+   "source": "SBP FY total",
+   "unit": "US$ mn",
+   "value": 1086.57
+  },
+  "fx_crisis_fy_growth_pct": {
+   "source": "SBP FY2022-23 vs FY2021-22",
+   "unit": "%",
+   "value": -12.615553
+  },
+  "fytd_current_usd_mn": {
+   "source": "SBP FYTD",
+   "unit": "US$ mn",
+   "value": 14767.034312
+  },
+  "fytd_growth_pct": {
+   "source": "SBP FYTD vs same months previous FY",
+   "unit": "%",
+   "value": 13.97459
+  },
+  "growth_multiple": {
+   "source": "SBP FY totals",
+   "unit": "x",
+   "value": 38.270808
+  },
+  "last_month": {
+   "source": "SBP",
+   "unit": "date",
+   "value": "2026-10-01"
+  },
+  "latest_fy_label": {
+   "source": "SBP",
+   "unit": "label",
+   "value": "FY2025-26"
+  },
+  "latest_fy_usd_mn": {
+   "source": "SBP FY total",
+   "unit": "US$ mn",
+   "value": 41583.912374
+  },
+  "max_growth_fy": {
+   "source": "SBP",
+   "unit": "label",
+   "value": "FY2001-02"
+  },
+  "max_growth_pct": {
+   "source": "SBP FY totals",
+   "unit": "%",
+   "value": 119.870786
+  },
+  "min_growth_fy": {
+   "source": "SBP",
+   "unit": "label",
+   "value": "FY2022-23"
+  },
+  "min_growth_pct": {
+   "source": "SBP FY totals",
+   "unit": "%",
+   "value": -12.615553
+  },
+  "n_fy_declines": {
+   "source": "SBP FY totals",
+   "unit": "fiscal years",
+   "value": 3
+  },
+  "roll12_covid_growth_pct": {
+   "source": "SBP 12-month rolling sum, Mar 2020 → Jun 2021",
+   "unit": "%",
+   "value": 29.636649
+  },
+  "roll12_fx_drop_pct": {
+   "source": "SBP 12-month rolling sum, peak (2021–22) to trough (2022–24)",
+   "unit": "%",
+   "value": -17.844045
+  },
+  "roll12_fx_trough_month": {
+   "source": "SBP",
+   "unit": "date",
+   "value": "2023-09-01"
+  },
+  "roll12_fx_trough_usd_mn": {
+   "source": "SBP",
+   "unit": "US$ mn",
+   "value": 25767.293341
+  },
+  "roll12_latest_usd_mn": {
+   "source": "SBP, 12 months to Oct 2026",
+   "unit": "US$ mn",
+   "value": 43394.519866
+  },
+  "roll12_pre_fx_peak_month": {
+   "source": "SBP",
+   "unit": "date",
+   "value": "2022-04-01"
+  },
+  "wb_remit_gdp_2000_pct": {
+   "source": "WB BX.TRF.PWKR.DT.GD.ZS",
+   "unit": "% of GDP",
+   "value": 1.080567
+  },
+  "wb_remit_gdp_latest_pct": {
+   "source": "WB BX.TRF.PWKR.DT.GD.ZS",
+   "unit": "% of GDP",
+   "value": 9.937953
+  },
+  "wb_remit_gdp_latest_year": {
+   "source": "WB",
+   "unit": "year",
+   "value": 2025
+  },
+  "wb_remit_gdp_peak_pct": {
+   "source": "WB",
+   "unit": "% of GDP",
+   "value": 9.937953
+  },
+  "wb_remit_gdp_peak_year": {
+   "source": "WB",
+   "unit": "year",
+   "value": 2025
+  },
+  "wb_remit_usd_latest_mn": {
+   "source": "WB BX.TRF.PWKR.CD.DT",
+   "unit": "US$ mn",
+   "value": 40478.0
+  }
+ },
+ "q2": {
+  "base_fy_label": {
+   "source": "SBP",
+   "unit": "label",
+   "value": "FY2000-01"
+  },
+  "biggest_share_gainer": {
+   "source": "FY2000-01 → FY2025-26",
+   "unit": "name",
+   "value": "EU"
+  },
+  "biggest_share_loser": {
+   "source": "FY2000-01 → FY2025-26",
+   "unit": "name",
+   "value": "Other GCC"
+  },
+  "europe_share_change_pp": {
+   "source": "SBP UK + EU, FY2000-01 → FY2025-26",
+   "unit": "pp",
+   "value": 17.709353
+  },
+  "figures": {
+   "source": "this notebook",
+   "unit": "paths",
+   "value": [
+    "reports/figures/02_q2_corridor_ranking.png",
+    "reports/figures/02_q2_shares_area.png",
+    "reports/figures/02_q2_concentration.png",
+    "reports/figures/02_q2_share_dumbbell.png"
+   ]
+  },
+  "gcc_share_base_pct": {
+   "source": "SBP",
+   "unit": "%",
+   "value": 67.856968
+  },
+  "gcc_share_latest_pct": {
+   "source": "SBP: Saudi + UAE + Other GCC",
+   "unit": "%",
+   "value": 54.163498
+  },
+  "gulf_share_change_pp": {
+   "source": "SBP Saudi + UAE + Other GCC, FY2000-01 → FY2025-26",
+   "unit": "pp",
+   "value": -13.69347
+  },
+  "hhi_base": {
+   "source": "fact_remit_concentration_fy",
+   "unit": "index 0–10,000",
+   "value": 1899.561054
+  },
+  "hhi_latest": {
+   "source": "fact_remit_concentration_fy",
+   "unit": "index 0–10,000",
+   "value": 1575.854789
+  },
+  "hhi_min": {
+   "source": "since FY1972-73",
+   "unit": "index",
+   "value": 1504.304252
+  },
+  "hhi_min_fy": {
+   "source": "SBP",
+   "unit": "label",
+   "value": "FY2022-23"
+  },
+  "hhi_peak": {
+   "source": "since FY1972-73",
+   "unit": "index",
+   "value": 3379.426903
+  },
+  "hhi_peak_fy": {
+   "source": "SBP",
+   "unit": "label",
+   "value": "FY1972-73"
+  },
+  "latest_fy_label": {
+   "source": "SBP",
+   "unit": "label",
+   "value": "FY2025-26"
+  },
+  "rank1_corridor": {
+   "source": "SBP top-level corridors, latest FY",
+   "unit": "name",
+   "value": "Saudi Arabia"
+  },
+  "rank1_share_pct": {
+   "source": "SBP",
+   "unit": "%",
+   "value": 23.526537
+  },
+  "rank1_usd_mn": {
+   "source": "SBP",
+   "unit": "US$ mn",
+   "value": 9783.254422
+  },
+  "rank2_corridor": {
+   "source": "SBP top-level corridors, latest FY",
+   "unit": "name",
+   "value": "UAE"
+  },
+  "rank2_share_pct": {
+   "source": "SBP",
+   "unit": "%",
+   "value": 21.176679
+  },
+  "rank2_usd_mn": {
+   "source": "SBP",
+   "unit": "US$ mn",
+   "value": 8806.091712
+  },
+  "rank3_corridor": {
+   "source": "SBP top-level corridors, latest FY",
+   "unit": "name",
+   "value": "UK"
+  },
+  "rank3_share_pct": {
+   "source": "SBP",
+   "unit": "%",
+   "value": 15.212031
+  },
+  "rank3_usd_mn": {
+   "source": "SBP",
+   "unit": "US$ mn",
+   "value": 6325.757828
+  },
+  "rank4_corridor": {
+   "source": "SBP top-level corridors, latest FY",
+   "unit": "name",
+   "value": "EU"
+  },
+  "rank4_share_pct": {
+   "source": "SBP",
+   "unit": "%",
+   "value": 12.568877
+  },
+  "rank4_usd_mn": {
+   "source": "SBP",
+   "unit": "US$ mn",
+   "value": 5226.63082
+  },
+  "rank5_corridor": {
+   "source": "SBP top-level corridors, latest FY",
+   "unit": "name",
+   "value": "Other GCC"
+  },
+  "rank5_share_pct": {
+   "source": "SBP",
+   "unit": "%",
+   "value": 9.460282
+  },
+  "rank5_usd_mn": {
+   "source": "SBP",
+   "unit": "US$ mn",
+   "value": 3933.955507
+  },
+  "share_eu_base_pct": {
+   "source": "SBP FY2000-01",
+   "unit": "%",
+   "value": 2.104562
+  },
+  "share_eu_latest_pct": {
+   "source": "SBP FY2025-26",
+   "unit": "%",
+   "value": 12.568877
+  },
+  "share_malaysia_base_pct": {
+   "source": "SBP FY2000-01",
+   "unit": "%",
+   "value": 0.0
+  },
+  "share_malaysia_latest_pct": {
+   "source": "SBP FY2025-26",
+   "unit": "%",
+   "value": 0.402963
+  },
+  "share_other_gcc_base_pct": {
+   "source": "SBP FY2000-01",
+   "unit": "%",
+   "value": 19.454967
+  },
+  "share_other_gcc_latest_pct": {
+   "source": "SBP FY2025-26",
+   "unit": "%",
+   "value": 9.460282
+  },
+  "share_saudi_arabia_base_pct": {
+   "source": "SBP FY2000-01",
+   "unit": "%",
+   "value": 29.799626
+  },
+  "share_saudi_arabia_latest_pct": {
+   "source": "SBP FY2025-26",
+   "unit": "%",
+   "value": 23.526537
+  },
+  "share_uae_base_pct": {
+   "source": "SBP FY2000-01",
+   "unit": "%",
+   "value": 18.602375
+  },
+  "share_uae_latest_pct": {
+   "source": "SBP FY2025-26",
+   "unit": "%",
+   "value": 21.176679
+  },
+  "share_uk_base_pct": {
+   "source": "SBP FY2000-01",
+   "unit": "%",
+   "value": 7.966993
+  },
+  "share_uk_latest_pct": {
+   "source": "SBP FY2025-26",
+   "unit": "%",
+   "value": 15.212031
+  },
+  "share_usa_base_pct": {
+   "source": "SBP FY2000-01",
+   "unit": "%",
+   "value": 13.196096
+  },
+  "share_usa_latest_pct": {
+   "source": "SBP FY2025-26",
+   "unit": "%",
+   "value": 8.7137
+  },
+  "top3_base_pct": {
+   "source": "fact_remit_concentration_fy",
+   "unit": "%",
+   "value": 67.856968
+  },
+  "top3_latest_pct": {
+   "source": "fact_remit_concentration_fy",
+   "unit": "%",
+   "value": 59.915247
+  },
+  "top_corridor_latest": {
+   "source": "SBP",
+   "unit": "name",
+   "value": "Saudi Arabia"
+  }
+ },
+ "q3": {
+  "feb_daycount_effect_pct": {
+   "source": "Feb days / average month days − 1",
+   "unit": "%",
+   "value": -7.237717
+  },
+  "figures": {
+   "source": "this notebook",
+   "unit": "paths",
+   "value": [
+    "reports/figures/03_q3_heatmap_eid.png",
+    "reports/figures/03_q3_month_index.png",
+    "reports/figures/03_q3_stl.png",
+    "reports/figures/03_q3_eid_effects.png"
+   ]
+  },
+  "n_months": {
+   "source": "regression",
+   "unit": "months",
+   "value": 256
+  },
+  "post_adha_effect_high_pct": {
+   "source": "OLS + HAC, main spec",
+   "unit": "%",
+   "value": -1.026927
+  },
+  "post_adha_effect_low_pct": {
+   "source": "OLS + HAC, main spec",
+   "unit": "%",
+   "value": -10.450647
+  },
+  "post_adha_effect_pct": {
+   "source": "OLS + HAC, main spec",
+   "unit": "%",
+   "value": -5.856627
+  },
+  "post_adha_p_value": {
+   "source": "OLS + HAC, main spec",
+   "unit": "p",
+   "value": 0.018061
+  },
+  "post_fitr_effect_high_pct": {
+   "source": "OLS + HAC, main spec",
+   "unit": "%",
+   "value": -4.559092
+  },
+  "post_fitr_effect_low_pct": {
+   "source": "OLS + HAC, main spec",
+   "unit": "%",
+   "value": -13.432032
+  },
+  "post_fitr_effect_pct": {
+   "source": "OLS + HAC, main spec",
+   "unit": "%",
+   "value": -9.103765
+  },
+  "post_fitr_p_value": {
+   "source": "OLS + HAC, main spec",
+   "unit": "p",
+   "value": 0.000126
+  },
+  "pre_adha_effect_high_pct": {
+   "source": "OLS + HAC, main spec",
+   "unit": "%",
+   "value": 17.979678
+  },
+  "pre_adha_effect_low_pct": {
+   "source": "OLS + HAC, main spec",
+   "unit": "%",
+   "value": 8.533426
+  },
+  "pre_adha_effect_pct": {
+   "source": "OLS + HAC, main spec",
+   "unit": "%",
+   "value": 13.158026
+  },
+  "pre_adha_p_value": {
+   "source": "OLS + HAC, main spec",
+   "unit": "p",
+   "value": 0.0
+  },
+  "pre_fitr_effect_high_pct": {
+   "source": "OLS + HAC, main spec",
+   "unit": "%",
+   "value": 20.069993
+  },
+  "pre_fitr_effect_low_pct": {
+   "source": "OLS + HAC, main spec",
+   "unit": "%",
+   "value": 8.395466
+  },
+  "pre_fitr_effect_pct": {
+   "source": "OLS + HAC, main spec",
+   "unit": "%",
+   "value": 14.083491
+  },
+  "pre_fitr_p_value": {
+   "source": "OLS + HAC, main spec",
+   "unit": "p",
+   "value": 0.0
+  },
+  "r_squared": {
+   "source": "regression",
+   "unit": "share",
+   "value": 0.475549
+  },
+  "raw_peak_month": {
+   "source": "raw index",
+   "unit": "month",
+   "value": "Mar"
+  },
+  "raw_peak_pct": {
+   "source": "raw index",
+   "unit": "%",
+   "value": 6.512546
+  },
+  "raw_trough_month": {
+   "source": "raw index",
+   "unit": "month",
+   "value": "Feb"
+  },
+  "raw_trough_pct": {
+   "source": "raw index",
+   "unit": "%",
+   "value": -9.266435
+  },
+  "robust_max_p_pre": {
+   "source": "6 specs",
+   "unit": "p",
+   "value": 0.000182
+  },
+  "robust_pre_adha_max_pct": {
+   "source": "6 specs",
+   "unit": "%",
+   "value": 37.322924
+  },
+  "robust_pre_adha_min_pct": {
+   "source": "6 specs",
+   "unit": "%",
+   "value": 13.158026
+  },
+  "robust_pre_fitr_max_pct": {
+   "source": "6 specs",
+   "unit": "%",
+   "value": 38.69135
+  },
+  "robust_pre_fitr_min_pct": {
+   "source": "6 specs",
+   "unit": "%",
+   "value": 13.863539
+  },
+  "sample_end": {
+   "source": "SBP",
+   "unit": "date",
+   "value": "2026-04-01"
+  },
+  "sample_start": {
+   "source": "SBP",
+   "unit": "date",
+   "value": "2005-01-01"
+  },
+  "stl_seasonal_strength": {
+   "source": "STL (Hyndman strength)",
+   "unit": "0–1",
+   "value": 0.426006
+  },
+  "strongest_before_eid_of": {
+   "source": "complete calendar years in the detrended sample",
+   "unit": "years",
+   "value": 21
+  },
+  "strongest_before_eid_years": {
+   "source": "strongest month of the year holds at least half of the 30 days before an Eid",
+   "unit": "years",
+   "value": 15
+  }
+ },
+ "q4": {
+  "annual_bgd_p_depr": {
+   "source": "Pearson",
+   "unit": "p",
+   "value": 0.564911
+  },
+  "annual_bgd_r_depr": {
+   "source": "WB 2001–2025",
+   "unit": "r",
+   "value": 0.120877
+  },
+  "annual_egy_p_depr": {
+   "source": "Pearson",
+   "unit": "p",
+   "value": 0.394795
+  },
+  "annual_egy_r_depr": {
+   "source": "WB 2001–2025",
+   "unit": "r",
+   "value": -0.177936
+  },
+  "annual_ind_p_depr": {
+   "source": "Pearson",
+   "unit": "p",
+   "value": 0.14777
+  },
+  "annual_ind_r_depr": {
+   "source": "WB 2001–2025",
+   "unit": "r",
+   "value": -0.298123
+  },
+  "annual_lka_p_depr": {
+   "source": "Pearson",
+   "unit": "p",
+   "value": 0.000226
+  },
+  "annual_lka_r_depr": {
+   "source": "WB 2001–2025",
+   "unit": "r",
+   "value": -0.673167
+  },
+  "annual_npl_p_depr": {
+   "source": "Pearson",
+   "unit": "p",
+   "value": 0.914731
+  },
+  "annual_npl_r_depr": {
+   "source": "WB 2001–2025",
+   "unit": "r",
+   "value": 0.022567
+  },
+  "annual_pak_p_depr": {
+   "source": "Pearson",
+   "unit": "p",
+   "value": 0.039848
+  },
+  "annual_pak_p_infl": {
+   "source": "Pearson",
+   "unit": "p",
+   "value": 0.095173
+  },
+  "annual_pak_r_depr": {
+   "source": "WB 2001–2025",
+   "unit": "r",
+   "value": -0.413624
+  },
+  "annual_pak_r_infl": {
+   "source": "WB 2001–2025",
+   "unit": "r",
+   "value": -0.341112
+  },
+  "annual_pooled_p_depr": {
+   "source": "Pearson",
+   "unit": "p",
+   "value": 0.004594
+  },
+  "annual_pooled_r_depr": {
+   "source": "6 countries",
+   "unit": "r",
+   "value": -0.230219
+  },
+  "annual_sig_countries_depr": {
+   "source": "p < 0.05",
+   "unit": "iso3",
+   "value": [
+    "LKA",
+    "PAK"
+   ]
+  },
+  "cpi_p_hac_lag0": {
+   "source": "HAC 12",
+   "unit": "p",
+   "value": 0.110778
+  },
+  "cpi_p_hac_lag1": {
+   "source": "HAC 12",
+   "unit": "p",
+   "value": 0.198417
+  },
+  "cpi_p_hac_lag2": {
+   "source": "HAC 12",
+   "unit": "p",
+   "value": 0.310742
+  },
+  "cpi_p_hac_lag3": {
+   "source": "HAC 12",
+   "unit": "p",
+   "value": 0.439359
+  },
+  "cpi_p_hac_lag4": {
+   "source": "HAC 12",
+   "unit": "p",
+   "value": 0.660153
+  },
+  "cpi_p_hac_lag5": {
+   "source": "HAC 12",
+   "unit": "p",
+   "value": 0.872982
+  },
+  "cpi_p_hac_lag6": {
+   "source": "HAC 12",
+   "unit": "p",
+   "value": 0.945386
+  },
+  "cpi_r_lag0": {
+   "source": "remit_dlog12 vs cpi_dlog12",
+   "unit": "r",
+   "value": -0.273376
+  },
+  "cpi_r_lag1": {
+   "source": "remit_dlog12 vs cpi_dlog12",
+   "unit": "r",
+   "value": -0.242904
+  },
+  "cpi_r_lag2": {
+   "source": "remit_dlog12 vs cpi_dlog12",
+   "unit": "r",
+   "value": -0.208834
+  },
+  "cpi_r_lag3": {
+   "source": "remit_dlog12 vs cpi_dlog12",
+   "unit": "r",
+   "value": -0.170333
+  },
+  "cpi_r_lag4": {
+   "source": "remit_dlog12 vs cpi_dlog12",
+   "unit": "r",
+   "value": -0.102992
+  },
+  "cpi_r_lag5": {
+   "source": "remit_dlog12 vs cpi_dlog12",
+   "unit": "r",
+   "value": -0.038157
+  },
+  "cpi_r_lag6": {
+   "source": "remit_dlog12 vs cpi_dlog12",
+   "unit": "r",
+   "value": 0.016338
+  },
+  "figures": {
+   "source": "this notebook",
+   "unit": "paths",
+   "value": [
+    "reports/figures/04_q4_growth_lines.png",
+    "reports/figures/04_q4_ccf.png",
+    "reports/figures/04_q4_rolling_corr.png",
+    "reports/figures/04_q4_peers_annual.png"
+   ]
+  },
+  "fx_best_lag": {
+   "source": "max |r|",
+   "unit": "months",
+   "value": 0
+  },
+  "fx_p_hac_lag0": {
+   "source": "HAC 12",
+   "unit": "p",
+   "value": 0.0
+  },
+  "fx_p_hac_lag1": {
+   "source": "HAC 12",
+   "unit": "p",
+   "value": 0.0
+  },
+  "fx_p_hac_lag2": {
+   "source": "HAC 12",
+   "unit": "p",
+   "value": 5e-06
+  },
+  "fx_p_hac_lag3": {
+   "source": "HAC 12",
+   "unit": "p",
+   "value": 0.000165
+  },
+  "fx_p_hac_lag4": {
+   "source": "HAC 12",
+   "unit": "p",
+   "value": 0.001801
+  },
+  "fx_p_hac_lag5": {
+   "source": "HAC 12",
+   "unit": "p",
+   "value": 0.015015
+  },
+  "fx_p_hac_lag6": {
+   "source": "HAC 12",
+   "unit": "p",
+   "value": 0.070199
+  },
+  "fx_p_lag0_excl_2022_23": {
+   "source": "HAC",
+   "unit": "p",
+   "value": 0.003314
+  },
+  "fx_p_lag0_pre2020": {
+   "source": "HAC",
+   "unit": "p",
+   "value": 0.147623
+  },
+  "fx_r_lag0": {
+   "source": "remit_dlog12 vs fx_dlog12",
+   "unit": "r",
+   "value": -0.510964
+  },
+  "fx_r_lag0_excl_2022_23": {
+   "source": "excl. Jan 2022–Dec 2023",
+   "unit": "r",
+   "value": -0.274697
+  },
+  "fx_r_lag0_pre2020": {
+   "source": "to Dec 2019",
+   "unit": "r",
+   "value": -0.172804
+  },
+  "fx_r_lag1": {
+   "source": "remit_dlog12 vs fx_dlog12",
+   "unit": "r",
+   "value": -0.506486
+  },
+  "fx_r_lag2": {
+   "source": "remit_dlog12 vs fx_dlog12",
+   "unit": "r",
+   "value": -0.47854
+  },
+  "fx_r_lag3": {
+   "source": "remit_dlog12 vs fx_dlog12",
+   "unit": "r",
+   "value": -0.440434
+  },
+  "fx_r_lag4": {
+   "source": "remit_dlog12 vs fx_dlog12",
+   "unit": "r",
+   "value": -0.396869
+  },
+  "fx_r_lag5": {
+   "source": "remit_dlog12 vs fx_dlog12",
+   "unit": "r",
+   "value": -0.341844
+  },
+  "fx_r_lag6": {
+   "source": "remit_dlog12 vs fx_dlog12",
+   "unit": "r",
+   "value": -0.273004
+  },
+  "fx_slope_lag0": {
+   "source": "OLS HAC",
+   "unit": "log pts per log pt",
+   "value": -0.725515
+  },
+  "gap_main_avg": {
+   "source": "average effect in the window (OLS with interaction, HAC)",
+   "unit": "log points",
+   "value": -24.290061
+  },
+  "gap_main_avg_high": {
+   "source": "95% CI",
+   "unit": "log points",
+   "value": -11.811193
+  },
+  "gap_main_avg_low": {
+   "source": "95% CI",
+   "unit": "log points",
+   "value": -36.768929
+  },
+  "gap_main_avg_p": {
+   "source": "HAC",
+   "unit": "p",
+   "value": 0.000136
+  },
+  "gap_main_coef": {
+   "source": "effect at zero depreciation, not the average; OLS HAC",
+   "unit": "log points",
+   "value": -32.390178
+  },
+  "gap_main_p": {
+   "source": "HAC",
+   "unit": "p",
+   "value": 1.2e-05
+  },
+  "gap_short_avg": {
+   "source": "average effect in the window (OLS with interaction, HAC)",
+   "unit": "log points",
+   "value": -21.41085
+  },
+  "gap_short_avg_high": {
+   "source": "95% CI",
+   "unit": "log points",
+   "value": -10.023604
+  },
+  "gap_short_avg_low": {
+   "source": "95% CI",
+   "unit": "log points",
+   "value": -32.798095
+  },
+  "gap_short_avg_p": {
+   "source": "HAC",
+   "unit": "p",
+   "value": 0.000229
+  },
+  "gap_short_coef": {
+   "source": "effect at zero depreciation",
+   "unit": "log points",
+   "value": -31.660793
+  },
+  "gap_short_p": {
+   "source": "HAC",
+   "unit": "p",
+   "value": 0.000129
+  },
+  "gap_wide_avg": {
+   "source": "average effect in the window (OLS with interaction, HAC)",
+   "unit": "log points",
+   "value": -21.594632
+  },
+  "gap_wide_avg_high": {
+   "source": "95% CI",
+   "unit": "log points",
+   "value": -9.010526
+  },
+  "gap_wide_avg_low": {
+   "source": "95% CI",
+   "unit": "log points",
+   "value": -34.178738
+  },
+  "gap_wide_avg_p": {
+   "source": "HAC",
+   "unit": "p",
+   "value": 0.00077
+  },
+  "gap_wide_coef": {
+   "source": "effect at zero depreciation",
+   "unit": "log points",
+   "value": -5.78457
+  },
+  "gap_wide_p": {
+   "source": "HAC",
+   "unit": "p",
+   "value": 0.200295
+  },
+  "mom_lag_min_p": {
+   "source": "MoM",
+   "unit": "months",
+   "value": 2
+  },
+  "mom_min_p_hac": {
+   "source": "MoM with month dummies, lags 0–6",
+   "unit": "p",
+   "value": 0.005998
+  },
+  "rolling_r_max": {
+   "source": "36-month",
+   "unit": "r",
+   "value": 0.405666
+  },
+  "rolling_r_min": {
+   "source": "36-month",
+   "unit": "r",
+   "value": -0.865345
+  },
+  "rolling_share_negative_pct": {
+   "source": "36-month windows",
+   "unit": "%",
+   "value": 81.976744
+  },
+  "sample_end": {
+   "source": "fact_pk_monthly",
+   "unit": "date",
+   "value": "2026-10-01"
+  },
+  "sample_start": {
+   "source": "fact_pk_monthly",
+   "unit": "date",
+   "value": "2009-08-01"
+  }
+ },
+ "q5": {
+  "ext_debt_usd_bn_pak": {
+   "source": "DT.DOD.DECT.CD",
+   "unit": "US$ bn",
+   "value": 135.10682
+  },
+  "extdebt_gdp_bgd_2025": {
+   "source": "DERIVED.DEBT_GDP_PCT",
+   "unit": "% of GDP",
+   "value": 24.859314
+  },
+  "extdebt_gdp_egy_2025": {
+   "source": "DERIVED.DEBT_GDP_PCT",
+   "unit": "% of GDP",
+   "value": 44.973026
+  },
+  "extdebt_gdp_ind_2025": {
+   "source": "DERIVED.DEBT_GDP_PCT",
+   "unit": "% of GDP",
+   "value": 19.299874
+  },
+  "extdebt_gdp_lka_2025": {
+   "source": "DERIVED.DEBT_GDP_PCT",
+   "unit": "% of GDP",
+   "value": 52.982176
+  },
+  "extdebt_gdp_npl_2025": {
+   "source": "DERIVED.DEBT_GDP_PCT",
+   "unit": "% of GDP",
+   "value": 26.09241
+  },
+  "extdebt_gdp_pak_2000": {
+   "source": "DERIVED.DEBT_GDP_PCT",
+   "unit": "% of GDP",
+   "value": 33.272421
+  },
+  "extdebt_gdp_pak_2025": {
+   "source": "DERIVED.DEBT_GDP_PCT",
+   "unit": "% of GDP",
+   "value": 33.170741
+  },
+  "extdebt_gdp_pak_rank_2025": {
+   "source": "1 = best",
+   "unit": "rank of 6",
+   "value": 4
+  },
+  "extdebt_gdp_pak_rank_avg5": {
+   "source": "2021–2025 average",
+   "unit": "rank of 6",
+   "value": 4
+  },
+  "extdebt_gdp_sas_2025": {
+   "source": "DERIVED.DEBT_GDP_PCT",
+   "unit": "% of GDP",
+   "value": 20.851583
+  },
+  "figures": {
+   "source": "this notebook",
+   "unit": "paths",
+   "value": [
+    "reports/figures/05_q5_small_multiples.png",
+    "reports/figures/05_q5_rank_table.png",
+    "reports/figures/05_q5_external_debt.png",
+    "reports/figures/05_q5_remit_vs_income.png"
+   ]
+  },
+  "fx_idx_bgd_2025": {
+   "source": "FX_IDX",
+   "unit": "2000 = 100, ↑ = weaker",
+   "value": 233.826121
+  },
+  "fx_idx_egy_2025": {
+   "source": "FX_IDX",
+   "unit": "2000 = 100, ↑ = weaker",
+   "value": 1417.829692
+  },
+  "fx_idx_ind_2025": {
+   "source": "FX_IDX",
+   "unit": "2000 = 100, ↑ = weaker",
+   "value": 193.937106
+  },
+  "fx_idx_lka_2025": {
+   "source": "FX_IDX",
+   "unit": "2000 = 100, ↑ = weaker",
+   "value": 390.690868
+  },
+  "fx_idx_npl_2025": {
+   "source": "FX_IDX",
+   "unit": "2000 = 100, ↑ = weaker",
+   "value": 195.678731
+  },
+  "fx_idx_pak_2000": {
+   "source": "FX_IDX",
+   "unit": "2000 = 100, ↑ = weaker",
+   "value": 100.0
+  },
+  "fx_idx_pak_2025": {
+   "source": "FX_IDX",
+   "unit": "2000 = 100, ↑ = weaker",
+   "value": 524.049403
+  },
+  "fx_idx_pak_rank_2025": {
+   "source": "1 = best",
+   "unit": "rank of 6",
+   "value": 5
+  },
+  "fx_idx_pak_rank_avg5": {
+   "source": "2021–2025 average",
+   "unit": "rank of 6",
+   "value": 5
+  },
+  "gdppc_ppp_bgd_2025": {
+   "source": "OWID.GDPPC_PPP_2021",
+   "unit": "const. 2021 int'l $",
+   "value": 8676.756
+  },
+  "gdppc_ppp_egy_2025": {
+   "source": "OWID.GDPPC_PPP_2021",
+   "unit": "const. 2021 int'l $",
+   "value": 17265.148
+  },
+  "gdppc_ppp_ind_2025": {
+   "source": "OWID.GDPPC_PPP_2021",
+   "unit": "const. 2021 int'l $",
+   "value": 10039.071
+  },
+  "gdppc_ppp_lka_2025": {
+   "source": "OWID.GDPPC_PPP_2021",
+   "unit": "const. 2021 int'l $",
+   "value": 14582.761
+  },
+  "gdppc_ppp_npl_2025": {
+   "source": "OWID.GDPPC_PPP_2021",
+   "unit": "const. 2021 int'l $",
+   "value": 5276.924
+  },
+  "gdppc_ppp_pak_2000": {
+   "source": "OWID.GDPPC_PPP_2021",
+   "unit": "const. 2021 int'l $",
+   "value": 3531.713
+  },
+  "gdppc_ppp_pak_2025": {
+   "source": "OWID.GDPPC_PPP_2021",
+   "unit": "const. 2021 int'l $",
+   "value": 5617.251
+  },
+  "gdppc_ppp_pak_rank_2025": {
+   "source": "1 = best",
+   "unit": "rank of 6",
+   "value": 5
+  },
+  "gdppc_ppp_pak_rank_avg5": {
+   "source": "2021–2025 average",
+   "unit": "rank of 6",
+   "value": 5
+  },
+  "growth_bgd_2025": {
+   "source": "NY.GDP.MKTP.KD.ZG",
+   "unit": "annual %",
+   "value": 3.489907
+  },
+  "growth_egy_2025": {
+   "source": "NY.GDP.MKTP.KD.ZG",
+   "unit": "annual %",
+   "value": 4.392011
+  },
+  "growth_ind_2025": {
+   "source": "NY.GDP.MKTP.KD.ZG",
+   "unit": "annual %",
+   "value": 7.566662
+  },
+  "growth_lka_2025": {
+   "source": "NY.GDP.MKTP.KD.ZG",
+   "unit": "annual %",
+   "value": 4.953434
+  },
+  "growth_npl_2025": {
+   "source": "NY.GDP.MKTP.KD.ZG",
+   "unit": "annual %",
+   "value": 4.430732
+  },
+  "growth_pak_2000": {
+   "source": "NY.GDP.MKTP.KD.ZG",
+   "unit": "annual %",
+   "value": 4.260088
+  },
+  "growth_pak_2025": {
+   "source": "NY.GDP.MKTP.KD.ZG",
+   "unit": "annual %",
+   "value": 3.698427
+  },
+  "growth_pak_rank_2025": {
+   "source": "1 = best",
+   "unit": "rank of 6",
+   "value": 5
+  },
+  "growth_pak_rank_avg5": {
+   "source": "2021–2025 average",
+   "unit": "rank of 6",
+   "value": 5
+  },
+  "growth_sas_2025": {
+   "source": "NY.GDP.MKTP.KD.ZG",
+   "unit": "annual %",
+   "value": 7.123814
+  },
+  "inflation_bgd_2025": {
+   "source": "FP.CPI.TOTL.ZG",
+   "unit": "annual %",
+   "value": 8.768763
+  },
+  "inflation_egy_2025": {
+   "source": "FP.CPI.TOTL.ZG",
+   "unit": "annual %",
+   "value": 14.073514
+  },
+  "inflation_ind_2025": {
+   "source": "FP.CPI.TOTL.ZG",
+   "unit": "annual %",
+   "value": 2.39885
+  },
+  "inflation_lka_2025": {
+   "source": "FP.CPI.TOTL.ZG",
+   "unit": "annual %",
+   "value": -4.76386
+  },
+  "inflation_npl_2025": {
+   "source": "FP.CPI.TOTL.ZG",
+   "unit": "annual %",
+   "value": 2.653343
+  },
+  "inflation_pak_2000": {
+   "source": "FP.CPI.TOTL.ZG",
+   "unit": "annual %",
+   "value": 4.366665
+  },
+  "inflation_pak_2025": {
+   "source": "FP.CPI.TOTL.ZG",
+   "unit": "annual %",
+   "value": 3.545552
+  },
+  "inflation_pak_rank_2025": {
+   "source": "1 = best",
+   "unit": "rank of 6",
+   "value": 4
+  },
+  "inflation_pak_rank_avg5": {
+   "source": "2021–2025 average",
+   "unit": "rank of 6",
+   "value": 5
+  },
+  "inflation_sas_2025": {
+   "source": "FP.CPI.TOTL.ZG",
+   "unit": "annual %",
+   "value": 3.10424
+  },
+  "latest_year": {
+   "source": "WB WDI",
+   "unit": "year",
+   "value": 2025
+  },
+  "pak_best_on": {
+   "source": "rank #1",
+   "unit": "indicators",
+   "value": []
+  },
+  "pak_best_rank": {
+   "source": "latest year",
+   "unit": "rank of 6",
+   "value": 3
+  },
+  "pak_worst_on": {
+   "source": "rank #6",
+   "unit": "indicators",
+   "value": []
+  },
+  "pak_worst_rank": {
+   "source": "latest year",
+   "unit": "rank of 6",
+   "value": 5
+  },
+  "remit_gdp_bgd_2025": {
+   "source": "BX.TRF.PWKR.DT.GD.ZS",
+   "unit": "% of GDP",
+   "value": 7.424418
+  },
+  "remit_gdp_egy_2025": {
+   "source": "BX.TRF.PWKR.DT.GD.ZS",
+   "unit": "% of GDP",
+   "value": 11.366701
+  },
+  "remit_gdp_ind_2025": {
+   "source": "BX.TRF.PWKR.DT.GD.ZS",
+   "unit": "% of GDP",
+   "value": 3.809632
+  },
+  "remit_gdp_lka_2025": {
+   "source": "BX.TRF.PWKR.DT.GD.ZS",
+   "unit": "% of GDP",
+   "value": 7.632084
+  },
+  "remit_gdp_multiple_pak": {
+   "source": "2000 → latest",
+   "unit": "x",
+   "value": 9.19698
+  },
+  "remit_gdp_npl_2025": {
+   "source": "BX.TRF.PWKR.DT.GD.ZS",
+   "unit": "% of GDP",
+   "value": 32.312208
+  },
+  "remit_gdp_pak_2000": {
+   "source": "BX.TRF.PWKR.DT.GD.ZS",
+   "unit": "% of GDP",
+   "value": 1.080567
+  },
+  "remit_gdp_pak_2025": {
+   "source": "BX.TRF.PWKR.DT.GD.ZS",
+   "unit": "% of GDP",
+   "value": 9.937953
+  },
+  "remit_gdp_pak_rank_2025": {
+   "source": "1 = best",
+   "unit": "rank of 6",
+   "value": 3
+  },
+  "remit_gdp_pak_rank_avg5": {
+   "source": "2021–2025 average",
+   "unit": "rank of 6",
+   "value": 2
+  },
+  "remit_gdp_sas_2025": {
+   "source": "BX.TRF.PWKR.DT.GD.ZS",
+   "unit": "% of GDP",
+   "value": 4.538279
+  },
+  "remit_gdp_top_multiple_country": {
+   "source": "2000 → latest",
+   "unit": "iso3",
+   "value": "NPL"
+  }
+ },
+ "q6": {
+  "current_account_avg2026_31_bgd": {
+   "source": "WEO BCA_NGDPD, mean 2026–31",
+   "unit": "% of GDP",
+   "value": -1.662167
+  },
+  "current_account_avg2026_31_egy": {
+   "source": "WEO BCA_NGDPD, mean 2026–31",
+   "unit": "% of GDP",
+   "value": -3.6455
+  },
+  "current_account_avg2026_31_g400": {
+   "source": "WEO BCA_NGDPD, mean 2026–31",
+   "unit": "% of GDP",
+   "value": 0.300667
+  },
+  "current_account_avg2026_31_g505": {
+   "source": "WEO BCA_NGDPD, mean 2026–31",
+   "unit": "% of GDP",
+   "value": 2.378333
+  },
+  "current_account_avg2026_31_ind": {
+   "source": "WEO BCA_NGDPD, mean 2026–31",
+   "unit": "% of GDP",
+   "value": -1.530167
+  },
+  "current_account_avg2026_31_lka": {
+   "source": "WEO BCA_NGDPD, mean 2026–31",
+   "unit": "% of GDP",
+   "value": -0.518
+  },
+  "current_account_avg2026_31_npl": {
+   "source": "WEO BCA_NGDPD, mean 2026–31",
+   "unit": "% of GDP",
+   "value": -0.02
+  },
+  "current_account_avg2026_31_pak": {
+   "source": "WEO BCA_NGDPD, mean 2026–31",
+   "unit": "% of GDP",
+   "value": -0.746667
+  },
+  "current_account_avg2026_31_peer_composite": {
+   "source": "WEO BCA_NGDPD, mean 2026–31",
+   "unit": "% of GDP",
+   "value": -1.506108
+  },
+  "current_account_pak_2026": {
+   "source": "WEO BCA_NGDPD",
+   "unit": "% of GDP",
+   "value": -0.031
+  },
+  "current_account_pak_2031": {
+   "source": "WEO BCA_NGDPD",
+   "unit": "% of GDP",
+   "value": -0.958
+  },
+  "figures": {
+   "source": "this notebook",
+   "unit": "paths",
+   "value": [
+    "reports/figures/06_q6_outlook_lines.png",
+    "reports/figures/06_q6_peer_dots.png",
+    "reports/figures/06_q6_growth_gap.png"
+   ]
+  },
+  "fiscal_balance_avg2026_31_bgd": {
+   "source": "WEO GGXCNL_NGDP, mean 2026–31",
+   "unit": "% of GDP, net lending",
+   "value": -4.989167
+  },
+  "fiscal_balance_avg2026_31_egy": {
+   "source": "WEO GGXCNL_NGDP, mean 2026–31",
+   "unit": "% of GDP, net lending",
+   "value": -6.504167
+  },
+  "fiscal_balance_avg2026_31_g400": {
+   "source": "WEO GGXCNL_NGDP, mean 2026–31",
+   "unit": "% of GDP, net lending",
+   "value": -2.402667
+  },
+  "fiscal_balance_avg2026_31_g505": {
+   "source": "WEO GGXCNL_NGDP, mean 2026–31",
+   "unit": "% of GDP, net lending",
+   "value": -7.1705
+  },
+  "fiscal_balance_avg2026_31_ind": {
+   "source": "WEO GGXCNL_NGDP, mean 2026–31",
+   "unit": "% of GDP, net lending",
+   "value": -7.024667
+  },
+  "fiscal_balance_avg2026_31_lka": {
+   "source": "WEO GGXCNL_NGDP, mean 2026–31",
+   "unit": "% of GDP, net lending",
+   "value": -3.4175
+  },
+  "fiscal_balance_avg2026_31_npl": {
+   "source": "WEO GGXCNL_NGDP, mean 2026–31",
+   "unit": "% of GDP, net lending",
+   "value": -3.341167
+  },
+  "fiscal_balance_avg2026_31_pak": {
+   "source": "WEO GGXCNL_NGDP, mean 2026–31",
+   "unit": "% of GDP, net lending",
+   "value": -3.460667
+  },
+  "fiscal_balance_avg2026_31_peer_composite": {
+   "source": "WEO GGXCNL_NGDP, mean 2026–31",
+   "unit": "% of GDP, net lending",
+   "value": -6.707337
+  },
+  "fiscal_balance_pak_2026": {
+   "source": "WEO GGXCNL_NGDP",
+   "unit": "% of GDP, net lending",
+   "value": -2.596
+  },
+  "fiscal_balance_pak_2031": {
+   "source": "WEO GGXCNL_NGDP",
+   "unit": "% of GDP, net lending",
+   "value": -4.76
+  },
+  "gov_debt_avg2026_31_bgd": {
+   "source": "WEO GGXWDG_NGDP, mean 2026–31",
+   "unit": "% of GDP",
+   "value": 44.376167
+  },
+  "gov_debt_avg2026_31_egy": {
+   "source": "WEO GGXWDG_NGDP, mean 2026–31",
+   "unit": "% of GDP",
+   "value": 78.783333
+  },
+  "gov_debt_avg2026_31_g400": {
+   "source": "WEO GGXWDG_NGDP, mean 2026–31",
+   "unit": "% of GDP",
+   "value": 48.875833
+  },
+  "gov_debt_avg2026_31_g505": {
+   "source": "WEO GGXWDG_NGDP, mean 2026–31",
+   "unit": "% of GDP",
+   "value": 98.949167
+  },
+  "gov_debt_avg2026_31_ind": {
+   "source": "WEO GGXWDG_NGDP, mean 2026–31",
+   "unit": "% of GDP",
+   "value": 79.105667
+  },
+  "gov_debt_avg2026_31_lka": {
+   "source": "WEO GGXWDG_NGDP, mean 2026–31",
+   "unit": "% of GDP",
+   "value": 88.614833
+  },
+  "gov_debt_avg2026_31_npl": {
+   "source": "WEO GGXWDG_NGDP, mean 2026–31",
+   "unit": "% of GDP",
+   "value": 49.5595
+  },
+  "gov_debt_avg2026_31_pak": {
+   "source": "WEO GGXWDG_NGDP, mean 2026–31",
+   "unit": "% of GDP",
+   "value": 63.386167
+  },
+  "gov_debt_avg2026_31_peer_composite": {
+   "source": "WEO GGXWDG_NGDP, mean 2026–31",
+   "unit": "% of GDP",
+   "value": 75.554776
+  },
+  "gov_debt_pak_2026": {
+   "source": "WEO GGXWDG_NGDP",
+   "unit": "% of GDP",
+   "value": 69.848
+  },
+  "gov_debt_pak_2031": {
+   "source": "WEO GGXWDG_NGDP",
+   "unit": "% of GDP",
+   "value": 57.35
+  },
+  "growth_actual_years_compared": {
+   "source": "actual years",
+   "unit": "years",
+   "value": 21
+  },
+  "growth_avg2026_31_bgd": {
+   "source": "WEO NGDP_RPCH, mean 2026–31",
+   "unit": "annual %",
+   "value": 2.948333
+  },
+  "growth_avg2026_31_egy": {
+   "source": "WEO NGDP_RPCH, mean 2026–31",
+   "unit": "annual %",
+   "value": 5.001333
+  },
+  "growth_avg2026_31_g400": {
+   "source": "WEO NGDP_RPCH, mean 2026–31",
+   "unit": "annual %",
+   "value": 3.7215
+  },
+  "growth_avg2026_31_g505": {
+   "source": "WEO NGDP_RPCH, mean 2026–31",
+   "unit": "annual %",
+   "value": 4.744167
+  },
+  "growth_avg2026_31_ind": {
+   "source": "WEO NGDP_RPCH, mean 2026–31",
+   "unit": "annual %",
+   "value": 6.911
+  },
+  "growth_avg2026_31_lka": {
+   "source": "WEO NGDP_RPCH, mean 2026–31",
+   "unit": "annual %",
+   "value": 3.606167
+  },
+  "growth_avg2026_31_npl": {
+   "source": "WEO NGDP_RPCH, mean 2026–31",
+   "unit": "annual %",
+   "value": 4.7115
+  },
+  "growth_avg2026_31_pak": {
+   "source": "WEO NGDP_RPCH, mean 2026–31",
+   "unit": "annual %",
+   "value": 4.15
+  },
+  "growth_avg2026_31_peer_composite": {
+   "source": "WEO NGDP_RPCH, mean 2026–31",
+   "unit": "annual %",
+   "value": 6.515723
+  },
+  "growth_gap_pak_vs_composite_proj_pp": {
+   "source": "mean of projected years",
+   "unit": "pp",
+   "value": -2.365723
+  },
+  "growth_pak_2026": {
+   "source": "WEO NGDP_RPCH",
+   "unit": "annual %",
+   "value": 3.6
+  },
+  "growth_pak_2031": {
+   "source": "WEO NGDP_RPCH",
+   "unit": "annual %",
+   "value": 4.5
+  },
+  "growth_rank_pak_of6": {
+   "source": "mean 2026–31 growth, 1 = fastest",
+   "unit": "rank",
+   "value": 4
+  },
+  "growth_years_below_composite": {
+   "source": "actual years 2005–2025",
+   "unit": "years",
+   "value": 18
+  },
+  "inflation_avg2026_31_bgd": {
+   "source": "WEO PCPIPCH, mean 2026–31",
+   "unit": "annual %",
+   "value": 8.279833
+  },
+  "inflation_avg2026_31_egy": {
+   "source": "WEO PCPIPCH, mean 2026–31",
+   "unit": "annual %",
+   "value": 9.131167
+  },
+  "inflation_avg2026_31_g400": {
+   "source": "WEO PCPIPCH, mean 2026–31",
+   "unit": "annual %",
+   "value": 8.361
+  },
+  "inflation_avg2026_31_g505": {
+   "source": "WEO PCPIPCH, mean 2026–31",
+   "unit": "annual %",
+   "value": 2.716167
+  },
+  "inflation_avg2026_31_ind": {
+   "source": "WEO PCPIPCH, mean 2026–31",
+   "unit": "annual %",
+   "value": 4.216667
+  },
+  "inflation_avg2026_31_lka": {
+   "source": "WEO PCPIPCH, mean 2026–31",
+   "unit": "annual %",
+   "value": 5.133167
+  },
+  "inflation_avg2026_31_npl": {
+   "source": "WEO PCPIPCH, mean 2026–31",
+   "unit": "annual %",
+   "value": 4.809333
+  },
+  "inflation_avg2026_31_pak": {
+   "source": "WEO PCPIPCH, mean 2026–31",
+   "unit": "annual %",
+   "value": 7.247333
+  },
+  "inflation_avg2026_31_peer_composite": {
+   "source": "WEO PCPIPCH, mean 2026–31",
+   "unit": "annual %",
+   "value": 4.563826
+  },
+  "inflation_pak_2026": {
+   "source": "WEO PCPIPCH",
+   "unit": "annual %",
+   "value": 7.054
+  },
+  "inflation_pak_2031": {
+   "source": "WEO PCPIPCH",
+   "unit": "annual %",
+   "value": 6.497
+  },
+  "missing_projection_cells": {
+   "source": "WEO Oct 2026",
+   "unit": "cells",
+   "value": [
+    "PAK NGDPD 2027",
+    "PAK NGDPD 2028",
+    "PAK NGDPD 2029",
+    "PAK NGDPD 2030",
+    "PAK NGDPD 2031"
+   ]
+  },
+  "pak_latest_actual_growth_year": {
+   "source": "WEO LATEST_ACTUAL",
+   "unit": "year",
+   "value": 2025
+  },
+  "projection_window": {
+   "source": "WEO Oct 2026",
+   "unit": "years",
+   "value": "2026–2031"
+  }
+ },
+ "q7": {
+  "cluster_pc_ari": {
+   "source": "clusters vs dominant PC",
+   "unit": "ARI",
+   "value": 0.294942
+  },
+  "compact_subset": {
+   "source": "one per leading PC, |r| ≤ 0.7",
+   "unit": "indicator codes",
+   "value": [
+    "FS.AST.CGOV.GD.ZS",
+    "BN.CAB.XOKA.GD.ZS",
+    "NE.CON.PRVT.PC.KD.ZG",
+    "FM.LBL.BMNY.GD.ZS",
+    "FM.LBL.BMNY.IR.ZS",
+    "DT.TDS.DPPG.GN.ZS",
+    "NV.AGR.TOTL.KD.ZG",
+    "BM.KLT.DINV.WD.GD.ZS",
+    "NE.EXP.GNFS.KD.ZG"
+   ]
+  },
+  "compact_subset_max_r": {
+   "source": "within subset",
+   "unit": "|r|",
+   "value": 0.628131
+  },
+  "compact_subset_overlap_r090": {
+   "source": "shared with 0.90 run",
+   "unit": "indicators",
+   "value": 2
+  },
+  "dev_2000": {
+   "source": "development index",
+   "unit": "0–100",
+   "value": 0.0
+  },
+  "dev_latest": {
+   "source": "development index",
+   "unit": "0–100",
+   "value": 100.0
+  },
+  "dev_n_kept": {
+   "source": "|r| ≤ 0.95, levels included",
+   "unit": "indicators",
+   "value": 235
+  },
+  "dev_pc1_var_pct": {
+   "source": "PCA of levels",
+   "unit": "%",
+   "value": 37.537995
+  },
+  "dev_r_gdppc": {
+   "source": "orientation anchor",
+   "unit": "r",
+   "value": 0.982841
+  },
+  "dev_r_life_exp": {
+   "source": "orientation anchor",
+   "unit": "r",
+   "value": 0.976225
+  },
+  "dev_r_u5_mortality": {
+   "source": "orientation anchor",
+   "unit": "r",
+   "value": -0.99486
+  },
+  "dev_r_year": {
+   "source": "development index vs year",
+   "unit": "r",
+   "value": 0.995784
+  },
+  "dev_years_up": {
+   "source": "development index rose vs previous year",
+   "unit": "years",
+   "value": 23
+  },
+  "ehi_2000": {
+   "source": "EHI",
+   "unit": "0–100",
+   "value": 55.363043
+  },
+  "ehi_anchor_loadings": {
+   "source": "expected signs in src/pca.py ANCHORS",
+   "unit": "loading on PC1",
+   "value": {
+    "DT.DOD.DECT.GN.ZS": -0.148939,
+    "DT.TDS.DECT.EX.ZS": -0.190949,
+    "FI.RES.TOTL.MO": 0.148159,
+    "FP.CPI.TOTL.ZG": -0.132867,
+    "NY.GDP.MKTP.KD.ZG": 0.157401,
+    "SL.UEM.TOTL.ZS": -0.22884
+   }
+  },
+  "ehi_corr_no_unemployment": {
+   "source": "EHI robustness",
+   "unit": "r",
+   "value": 0.998565
+  },
+  "ehi_corr_r095_r090": {
+   "source": "EHI robustness",
+   "unit": "r",
+   "value": 0.997378
+  },
+  "ehi_corr_with_percapita": {
+   "source": "9 real per-capita levels added",
+   "unit": "r",
+   "value": 0.997949
+  },
+  "ehi_detrended_r": {
+   "source": "index vs PC1 of de-trended indicators",
+   "unit": "|r|",
+   "value": 0.739222
+  },
+  "ehi_first_year": {
+   "source": "EHI",
+   "unit": "year",
+   "value": 2000
+  },
+  "ehi_last_year": {
+   "source": "EHI",
+   "unit": "year",
+   "value": 2024
+  },
+  "ehi_latest": {
+   "source": "EHI",
+   "unit": "0–100",
+   "value": 18.357002
+  },
+  "ehi_loading_current_account": {
+   "source": "not an anchor: no clear direction in Pakistan",
+   "unit": "loading on PC1",
+   "value": 0.00598
+  },
+  "ehi_loading_remit_gdp": {
+   "source": "co-movement, not a cause",
+   "unit": "loading on PC1",
+   "value": -0.219868
+  },
+  "ehi_loo_min_r": {
+   "source": "leave one year out",
+   "unit": "|r|",
+   "value": 0.984501
+  },
+  "ehi_low_year": {
+   "source": "EHI = 0",
+   "unit": "year",
+   "value": 2023
+  },
+  "ehi_lowest_years": {
+   "source": "three lowest EHI values",
+   "unit": "years",
+   "value": [
+    2020,
+    2022,
+    2023
+   ]
+  },
+  "ehi_n_debt_inflation": {
+   "source": "debt and inflation measures in the PCA",
+   "unit": "indicators",
+   "value": 11
+  },
+  "ehi_n_debt_inflation_neg": {
+   "source": "of these, negative loading",
+   "unit": "indicators",
+   "value": 11
+  },
+  "ehi_n_poverty": {
+   "source": "SI.POV.NAHC",
+   "unit": "years",
+   "value": 10
+  },
+  "ehi_peak_year": {
+   "source": "EHI = 100",
+   "unit": "year",
+   "value": 2006
+  },
+  "ehi_r_debt_service": {
+   "source": "anchor, expected −",
+   "unit": "r",
+   "value": -0.710329
+  },
+  "ehi_r_extdebt": {
+   "source": "anchor, expected −",
+   "unit": "r",
+   "value": -0.554053
+  },
+  "ehi_r_gdppc": {
+   "source": "NY.GDP.PCAP.KD, not in the index",
+   "unit": "r",
+   "value": -0.789414
+  },
+  "ehi_r_growth": {
+   "source": "anchor, expected +",
+   "unit": "r",
+   "value": 0.585533
+  },
+  "ehi_r_inflation": {
+   "source": "anchor, expected −",
+   "unit": "r",
+   "value": -0.494266
+  },
+  "ehi_r_poverty": {
+   "source": "SI.POV.NAHC, survey years only",
+   "unit": "r",
+   "value": 0.728647
+  },
+  "ehi_r_reserves": {
+   "source": "anchor, expected +",
+   "unit": "r",
+   "value": 0.551151
+  },
+  "ehi_r_unemployment": {
+   "source": "anchor, expected −",
+   "unit": "r",
+   "value": -0.851284
+  },
+  "ehi_r_year": {
+   "source": "how much is trend",
+   "unit": "r",
+   "value": -0.846351
+  },
+  "ehi_years_up": {
+   "source": "EHI rose vs previous year",
+   "unit": "years",
+   "value": 11
+  },
+  "figures": {
+   "source": "this notebook",
+   "unit": "paths",
+   "value": [
+    "reports/figures/07_q7_funnel.png",
+    "reports/figures/07_q7_scree.png",
+    "reports/figures/07_q7_loadings.png",
+    "reports/figures/07_q7_ehi.png",
+    "reports/figures/07_q7_dendrogram.png"
+   ]
+  },
+  "n_after_coverage": {
+   "source": "≥80% 2000–2024",
+   "unit": "indicators",
+   "value": 850
+  },
+  "n_after_edge": {
+   "source": "interior interpolation only",
+   "unit": "indicators",
+   "value": 591
+  },
+  "n_after_macro": {
+   "source": "growth rates, inflation, unemployment, ratios to macro totals",
+   "unit": "indicators",
+   "value": 66
+  },
+  "n_after_nzv": {
+   "source": "variance screen",
+   "unit": "indicators",
+   "value": 580
+  },
+  "n_after_scale_free": {
+   "source": "no amounts, counts or price levels",
+   "unit": "indicators",
+   "value": 315
+  },
+  "n_clusters": {
+   "source": "Ward",
+   "unit": "clusters",
+   "value": 9
+  },
+  "n_imputed_cells": {
+   "source": "docs/pca_imputation_log.csv",
+   "unit": "cells",
+   "value": 28
+  },
+  "n_indicators_input": {
+   "source": "WB Pakistan all-indicators file",
+   "unit": "indicators",
+   "value": 1498
+  },
+  "n_kept_r090": {
+   "source": "|r| ≤ 0.90 sensitivity",
+   "unit": "indicators",
+   "value": 41
+  },
+  "n_kept_r095": {
+   "source": "|r| ≤ 0.95",
+   "unit": "indicators",
+   "value": 46
+  },
+  "n_pcs_90pct": {
+   "source": "cumulative ≥ 90%",
+   "unit": "PCs",
+   "value": 9
+  },
+  "n_pcs_90pct_r090": {
+   "source": "sensitivity",
+   "unit": "PCs",
+   "value": 10
+  },
+  "pc1_var_pct": {
+   "source": "PCA",
+   "unit": "%",
+   "value": 30.08346
+  },
+  "pc1_var_pct_r090": {
+   "source": "PCA sensitivity",
+   "unit": "%",
+   "value": 29.950285
+  },
+  "pc2_var_pct": {
+   "source": "PCA",
+   "unit": "%",
+   "value": 16.81386
+  },
+  "pc3_var_pct": {
+   "source": "PCA",
+   "unit": "%",
+   "value": 15.56252
+  },
+  "scale_free_only_r_year": {
+   "source": "PC1 of 154 scale-free indicators without step 5",
+   "unit": "|r|",
+   "value": 0.992633
+  },
+  "subset_clusters_covered": {
+   "source": "compact subset",
+   "unit": "clusters",
+   "value": 6
+  }
+ }
+}

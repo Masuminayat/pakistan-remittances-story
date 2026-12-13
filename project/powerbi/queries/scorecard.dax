@@ -1,0 +1,2 @@
+EVALUATE SUMMARIZECOLUMNS(dim_kpi[sort_order], dim_kpi[kpi_id], "v", [KPI Value], "disp", [KPI Display], "per", [KPI Period], "st", [KPI Status], "lab", [KPI Status Label])
+ORDER BY dim_kpi[sort_order]

@@ -1,0 +1,39 @@
+iso3,country,role,imf_region,sort_order,wb_region,wb_region_note,lon,lat,color_hex,is_pakistan
+PAK,Pakistan,Pakistan,Middle East and Central Asia,1,Middle East & North Africa,WB metadata (reclassified; not in SAS aggregate),68.545632,29.328389,#257de0,True
+IND,India,Peer,Emerging and Developing Asia,2,South Asia,member of WB SAS aggregate (verified),79.358105,22.686852,#f47230,False
+BGD,Bangladesh,Peer,Emerging and Developing Asia,3,South Asia,member of WB SAS aggregate (verified),89.684963,24.214956,#00b894,False
+LKA,Sri Lanka,Peer,Emerging and Developing Asia,4,South Asia,member of WB SAS aggregate (verified),80.704823,7.581097,#f2a600,False
+NPL,Nepal,Peer,Emerging and Developing Asia,5,South Asia,member of WB SAS aggregate (verified),83.639914,28.297925,#ee7fac,False
+EGY,Egypt,Peer,Middle East and Central Asia,6,,,29.445837,26.186173,#008a17,False
+SAS,WB South Asia aggregate (excl. Pakistan),Aggregate,,7,,,,,#666666,False
+PEER_COMPOSITE,"South Asia peer composite (PPP-weighted IND, BGD, LKA, NPL)",Aggregate,,8,,,,,#6a4ce2,False
+G505,Emerging and Developing Asia (IMF),Aggregate,,9,,,,,#8c8c8c,False
+G400,Middle East and Central Asia (IMF),Aggregate,,10,,,,,#b3b3b3,False
+G200,Emerging Market and Developing Economies (IMF),Aggregate,,11,,,,,,False
+G001,World (IMF),Aggregate,,12,,,,,,False
+ARE,United Arab Emirates,Host corridor,,20,,,54.547256,23.466285,,False
+AUS,Australia,Host corridor,,21,,,134.04972,-24.129522,,False
+BEL,Belgium,Host corridor,,22,,,4.800448,50.785392,,False
+BHR,Bahrain,Host corridor,,23,,,50.554816,26.055972,,False
+CAN,Canada,Host corridor,,24,,,-101.9107,60.324287,,False
+CHE,Switzerland,Host corridor,,25,,,7.463965,46.719114,,False
+DEU,Germany,Host corridor,,26,,,9.678348,50.961733,,False
+DNK,Denmark,Host corridor,,27,,,9.018163,55.966965,,False
+ESP,Spain,Host corridor,,28,,,-3.464718,40.090953,,False
+FRA,France,Host corridor,,29,,,2.552275,46.696113,,False
+GBR,United Kingdom,Host corridor,,30,,,-2.116346,54.402739,,False
+GRC,Greece,Host corridor,,31,,,21.72568,39.492763,,False
+IRL,Ireland,Host corridor,,32,,,-7.798588,53.078726,,False
+ITA,Italy,Host corridor,,33,,,11.076907,44.732482,,False
+JPN,Japan,Host corridor,,34,,,138.44217,36.142538,,False
+KOR,South Korea,Host corridor,,35,,,128.129504,36.384924,,False
+KWT,Kuwait,Host corridor,,36,,,47.313999,29.413628,,False
+MYS,Malaysia,Host corridor,,37,,,113.83708,2.528667,,False
+NLD,Netherlands,Host corridor,,38,,,5.61144,52.422211,,False
+NOR,Norway,Host corridor,,39,,,9.679975,61.357092,,False
+OMN,Oman,Host corridor,,40,,,57.336553,22.120427,,False
+QAT,Qatar,Host corridor,,41,,,51.143509,25.237383,,False
+SAU,Saudi Arabia,Host corridor,,42,,,44.6996,23.806908,,False
+SWE,Sweden,Host corridor,,43,,,19.01705,65.85918,,False
+USA,United States of America,Host corridor,,44,,,-97.482602,39.538479,,False
+ZAF,South Africa,Host corridor,,45,,,23.665734,-29.708776,,False

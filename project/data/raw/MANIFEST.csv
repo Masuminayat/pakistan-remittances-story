@@ -1,0 +1,16 @@
+filename,source_url,download_date,size_bytes,sha256,row_count,row_count_unit
+ne_50m_admin_0_countries.geojson,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson,2026-12-12,3083490,3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb,242,features
+October 2026 WEO Database Appendix.pdf,https://data.imf.org/-/media/iData/External-Storage/Documents/C4182C5C54794FC48892DE8F6C74FF82/en/October-2026-WEO-Database-Appendix.pdf,2026-12-09,985701,cd4e2829d7e621d43134728bfc128547f776e909e08ef1d38b837e2d39e5ae2a,31,pages
+owid_gdp_per_capita_ppp.csv,https://ourworldindata.org/grapher/gdp-per-capita-worldbank.csv?v=1&csvType=full,2026-12-08,276698,18018aea4360d625b274c8a773ebd7a54b7e22e1d79e19587d5af4f0eedac111,7445,data rows
+owid_inflation.csv,https://ourworldindata.org/grapher/inflation-of-consumer-prices.csv?v=1&csvType=full,2026-12-08,288189,a632b8fdcf044a4e11265a3034b460140655eef4f43d95ad72cbae734e291b09,9795,data rows
+sbp_cpi_monthly_base2008.csv,https://easydata.sbp.org.pk/,2026-12-11,141555,bfe82a5d5f1ef0a830526e93cb73af991707e35bf51da7d29da126cc7ac53019,710,data rows
+sbp_cpi_monthly_base2016.csv,https://easydata.sbp.org.pk/,2026-12-11,1582563,4aa9a85f39ac2a941a42f72c55f0cd86cdc0283ffd36f81a6c73555c0250536c,7375,data rows
+sbp_pkr_usd_monthly.xls,https://www.sbp.org.pk/assets/document/IBF_Arch.xls,2026-12-08,3266560,dabecfd61afbd62e7c2199609e7cf2b3d18dd39ff0d64ade8763632212f97651,3425,non-empty rows (all sheets)
+sbp_remittances_by_country_monthly.xlsx,https://www.sbp.org.pk/assets/document/Homeremit_Arch.xlsx,2026-12-08,213473,a8a3f8c523953927479ec09921149d6cbbd6477be13ba7e0e6bbcc81f4e27866,118,non-empty rows (all sheets)
+sources.txt,(provenance notes written by the team),2026-12-11,3261,8fe987b11833aa357395f91bd42f560325f9b91acecbe9c7d6d1a5074f37c6de,55,lines
+sources_added.txt,(provenance notes for files added during the build),2026-12-12,778,a573d2002c51f0ba3356d7f708492646f7983787aeab7a0e224b658f4f0c0dc7,9,lines
+wb_pakistan_all_indicators/API_PAK_DS2_en_csv_v2_259999.csv,https://api.worldbank.org/v2/en/country/PAK?downloadformat=csv,2026-12-08,996697,4526f4292e2a6cd1484571be098efb32638fc0342fc14aafd7143d15355882f6,1498,data rows
+wb_pakistan_all_indicators/Metadata_Country_API_PAK_DS2_en_csv_v2_259999.csv,https://api.worldbank.org/v2/en/country/PAK?downloadformat=csv,2026-12-08,467,a57d491176d2823415c0c417c6493656bf02b3206ed799dd970901253c23953f,1,data rows
+wb_pakistan_all_indicators/Metadata_Indicator_API_PAK_DS2_en_csv_v2_259999.csv,https://api.worldbank.org/v2/en/country/PAK?downloadformat=csv,2026-12-08,1206305,cd15f07f858ae8feb89812e2dc447f1b453b731df0599504554d83bdee74d006,1498,data rows
+wb_peers_core_indicators.csv,https://api.worldbank.org/v2/country/PAK;IND;BGD;LKA;NPL;EGY;SAS/indicator/<code>?format=json&date=2000:2025&per_page=20000,2026-12-08,147890,9fa037da7f4852846b2b5e35b248a2960e08e8d746cecb8818755568a9b8e112,1430,data rows
+WEOOct2026all.xlsx,https://data.imf.org/-/media/iData/External-Storage/Documents/0FA3DC49A04D446E9D69DBEB29979E1C/en/WEOOct2026all.xlsx,2026-12-09,5480592,2aa4f70a05931197b41ed7e0202dc56eee8d816858ac14521e4f8f5dbc38696c,10074,non-empty rows (all sheets)

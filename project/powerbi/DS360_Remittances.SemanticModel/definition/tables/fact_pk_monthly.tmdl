@@ -1,0 +1,184 @@
+/// Pakistan monthly macro panel: remittances (US$, PKR, real), PKR/USD, CPI. Grain: month.
+table fact_pk_monthly
+	lineageTag: ef3f826f-6727-5c7d-9ca1-9cd950978f2d
+
+	/// Integer month key YYYYMM (relationship key to dim_date).
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3129f6a5-70f4-5bf1-bdfc-71594d96554b
+		summarizeBy: none
+		sourceColumn: date_key
+
+	/// First day of the month (YYYY-MM-01); joins dim_date.date.
+	column month
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 45a5a9f9-74d1-568e-825f-318d2fa44b42
+		summarizeBy: none
+		sourceColumn: month
+
+	/// PKR per US$, monthly average (SBP).
+	column pkr_per_usd
+		dataType: double
+		isHidden
+		lineageTag: fca80171-e849-5110-b040-09346bb567b6
+		summarizeBy: none
+		sourceColumn: pkr_per_usd
+
+	/// PKR per US$, end of month (SBP).
+	column pkr_per_usd_eop
+		dataType: double
+		isHidden
+		lineageTag: f64083d2-99ac-5596-b97d-231cbd9ca251
+		summarizeBy: none
+		sourceColumn: pkr_per_usd_eop
+
+	/// PKR depreciation vs US$, month-on-month: (PKR/USD_t / PKR/USD_{t−1} − 1) × 100 (+ = weaker PKR).
+	column pkr_depr_mom_pct
+		dataType: double
+		isHidden
+		lineageTag: 914b2d2f-b420-578f-9881-f1fece44bd45
+		summarizeBy: none
+		sourceColumn: pkr_depr_mom_pct
+
+	/// PKR depreciation vs US$, year-on-year (+ = weaker PKR).
+	column pkr_depr_yoy_pct
+		dataType: double
+		isHidden
+		lineageTag: 91d62bcd-e478-54f5-8cdc-9bfca02bbd33
+		summarizeBy: none
+		sourceColumn: pkr_depr_yoy_pct
+
+	/// 100 × ln(PKR/USD_t / PKR/USD_{t−12}).
+	column fx_dlog12
+		dataType: double
+		isHidden
+		lineageTag: e5ac3b12-9945-5209-8d5b-3925decb0843
+		summarizeBy: none
+		sourceColumn: fx_dlog12
+
+	/// Pakistan national CPI, year-on-year % (spliced 2007-08 / 2015-16 bases at Jul 2016).
+	column cpi_yoy_pct
+		dataType: double
+		isHidden
+		lineageTag: cafed443-b32b-503c-93a6-91921595d9e4
+		summarizeBy: none
+		sourceColumn: cpi_yoy_pct
+
+	/// Pakistan national CPI, month-on-month %.
+	column cpi_mom_pct
+		dataType: double
+		isHidden
+		lineageTag: ee810105-2d2f-5ee3-a0da-54de68db3fc8
+		summarizeBy: none
+		sourceColumn: cpi_mom_pct
+
+	/// Chain-linked CPI index, FY2015-16 = 100 (from MoM changes).
+	column cpi_index_fy2016
+		dataType: double
+		isHidden
+		lineageTag: 9be687c8-f3a8-59d3-aa1c-d06b47834679
+		summarizeBy: none
+		sourceColumn: cpi_index_fy2016
+
+	/// CPI base year of the published figure (2007-08 or 2015-16).
+	column cpi_base
+		dataType: string
+		isHidden
+		lineageTag: 3b09a327-7642-5747-a2c2-9feb1e4064b8
+		summarizeBy: none
+		sourceColumn: cpi_base
+
+	/// 100 × ln(CPI index_t / index_{t−12}).
+	column cpi_dlog12
+		dataType: double
+		isHidden
+		lineageTag: c823b56e-b2e7-5370-b59b-19694cc23f18
+		summarizeBy: none
+		sourceColumn: cpi_dlog12
+
+	/// SBP total workers' remittances, US$ million.
+	column remit_total_usd_mn
+		dataType: double
+		isHidden
+		lineageTag: ccf0b144-f729-566b-b781-6845134a74d7
+		summarizeBy: none
+		sourceColumn: remit_total_usd_mn
+
+	/// YoY % of total remittances.
+	column remit_yoy_pct
+		dataType: double
+		isHidden
+		lineageTag: a17686e6-a211-58ab-a2ab-72d396bebc17
+		summarizeBy: none
+		sourceColumn: remit_yoy_pct
+
+	/// MoM % of total remittances.
+	column remit_mom_pct
+		dataType: double
+		isHidden
+		lineageTag: 948a1092-1067-5a9a-9237-63e24ac10f68
+		summarizeBy: none
+		sourceColumn: remit_mom_pct
+
+	/// 12-month rolling sum of total remittances.
+	column remit_roll12_usd_mn
+		dataType: double
+		isHidden
+		lineageTag: d1a718b6-fe7a-588f-a9c2-1ea6362f2839
+		summarizeBy: none
+		sourceColumn: remit_roll12_usd_mn
+
+	/// FYTD total remittances.
+	column remit_fytd_usd_mn
+		dataType: double
+		isHidden
+		lineageTag: b58c7938-c69c-5a1c-9d0a-d85ef129629d
+		summarizeBy: none
+		sourceColumn: remit_fytd_usd_mn
+
+	/// 100 × ln(x_t / x_{t−12}) for total US$ remittances (log-difference growth, used in Q4).
+	column remit_dlog12
+		dataType: double
+		isHidden
+		lineageTag: 93586e20-a287-520e-a70d-5cab711909eb
+		summarizeBy: none
+		sourceColumn: remit_dlog12
+
+	/// Total remittances converted to PKR billion at the monthly average PKR/USD rate.
+	column remit_total_pkr_bn
+		dataType: double
+		isHidden
+		lineageTag: 65d6d42b-09b2-5305-9c5c-0ab903a9a1e9
+		summarizeBy: none
+		sourceColumn: remit_total_pkr_bn
+
+	/// remit_total_pkr_bn deflated by the chained CPI index (FY2015-16 = 100): constant FY2015-16 PKR.
+	column remit_real_pkr_bn_fy2016
+		dataType: double
+		isHidden
+		lineageTag: df2133ec-fe02-51d6-8fe6-5250c1d4155b
+		summarizeBy: none
+		sourceColumn: remit_real_pkr_bn_fy2016
+
+	/// YoY % of real (CPI-deflated) PKR remittances.
+	column remit_real_yoy_pct
+		dataType: double
+		isHidden
+		lineageTag: 4188431f-79b9-5f46-b713-d48895f7e075
+		summarizeBy: none
+		sourceColumn: remit_real_yoy_pct
+
+	partition fact_pk_monthly = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\data\processed\fact_pk_monthly.csv"), [Delimiter = ",", Columns = 21, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"date_key", Int64.Type}, {"month", type date}, {"pkr_per_usd", type number}, {"pkr_per_usd_eop", type number}, {"pkr_depr_mom_pct", type number}, {"pkr_depr_yoy_pct", type number}, {"fx_dlog12", type number}, {"cpi_yoy_pct", type number}, {"cpi_mom_pct", type number}, {"cpi_index_fy2016", type number}, {"cpi_base", type text}, {"cpi_dlog12", type number}, {"remit_total_usd_mn", type number}, {"remit_yoy_pct", type number}, {"remit_mom_pct", type number}, {"remit_roll12_usd_mn", type number}, {"remit_fytd_usd_mn", type number}, {"remit_dlog12", type number}, {"remit_total_pkr_bn", type number}, {"remit_real_pkr_bn_fy2016", type number}, {"remit_real_yoy_pct", type number}}, "en-US")
+				in
+				    Typed

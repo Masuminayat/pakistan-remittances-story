@@ -1,0 +1,12 @@
+metric_id,metric_name,sort_order,indicator_code,dataset,unit,higher_is_better,decimals
+remit_gdp,"Remittances, % of GDP",1,BX.TRF.PWKR.DT.GD.ZS,World Bank / OWID,% of GDP,True,1
+inflation,"CPI inflation, %",2,FP.CPI.TOTL.ZG,World Bank / OWID,annual %,False,1
+gdppc_ppp,"GDP per capita, PPP",3,OWID.GDPPC_PPP_2021,World Bank / OWID,constant 2021 int'l $,True,0
+extdebt_gdp,"External debt, % of GDP",4,DERIVED.DEBT_GDP_PCT,World Bank / OWID,% of GDP,False,1
+growth,"Real GDP growth, %",5,NY.GDP.MKTP.KD.ZG,World Bank / OWID,annual %,True,1
+fx_idx,Exchange-rate index (up = weaker),6,PA.NUS.FCRF,World Bank / OWID,"LCU per US$, 2000 = 100",False,0
+weo_growth,"Real GDP growth, % (IMF)",7,WEO.NGDP_RPCH,IMF WEO,annual %,True,1
+weo_inflation,"CPI inflation, % (IMF)",8,WEO.PCPIPCH,IMF WEO,annual %,False,1
+weo_debt,"Government debt, % of GDP",9,WEO.GGXWDG_NGDP,IMF WEO,% of GDP,False,1
+weo_fiscal,"Fiscal balance, % of GDP",10,WEO.GGXCNL_NGDP,IMF WEO,% of GDP,True,1
+weo_ca,"Current account, % of GDP",11,WEO.BCA_NGDPD,IMF WEO,% of GDP,True,1

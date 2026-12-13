@@ -1,0 +1,76 @@
+/// Metric selector for the peer and IMF outlook pages (disconnected). Key: metric_id.
+table dim_metric
+	lineageTag: cc1ea14c-b4ba-571d-8497-842cf2ddf5a9
+
+	/// Metric identifier.
+	column metric_id
+		dataType: string
+		isKey
+		lineageTag: 5ce9a409-9fe5-5695-990e-39cbfce75dec
+		summarizeBy: none
+		sourceColumn: metric_id
+
+	/// Metric display name.
+	column metric_name
+		dataType: string
+		lineageTag: c5fb8704-ea25-5f9c-baa3-d5a842f12a3e
+		summarizeBy: none
+		sourceColumn: metric_name
+		sortByColumn: sort_order
+
+	/// Display order.
+	column sort_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: df9e55d5-d803-5836-ab2e-e2ebcc3e7bbc
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	/// Indicator code (WB code, OWID.*, DERIVED.*, or WEO.<id>); joins dim_indicator.
+	column indicator_code
+		dataType: string
+		lineageTag: 40544b60-506e-5a44-afde-f0c6b6429a70
+		summarizeBy: none
+		sourceColumn: indicator_code
+
+	/// Dataset of origin.
+	column dataset
+		dataType: string
+		lineageTag: 2f6b2b06-9820-5fec-951c-36d53fa3a030
+		summarizeBy: none
+		sourceColumn: dataset
+
+	/// Unit of measure.
+	column unit
+		dataType: string
+		lineageTag: 66ea1c4b-6e4b-5d6f-b478-02397763de9d
+		summarizeBy: none
+		sourceColumn: unit
+
+	/// Ranking direction: True = the highest value ranks first.
+	column higher_is_better
+		dataType: boolean
+		lineageTag: 77c5d7dd-7fa7-5e57-8569-09e2b1c0e62f
+		summarizeBy: none
+		sourceColumn: higher_is_better
+
+	/// Decimals used when displaying the KPI.
+	column decimals
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d1e6e388-5afd-5b06-b34f-dc0adf97f560
+		summarizeBy: none
+		sourceColumn: decimals
+
+	partition dim_metric = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\data\processed\dim_metric.csv"), [Delimiter = ",", Columns = 8, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"metric_id", type text}, {"metric_name", type text}, {"sort_order", Int64.Type}, {"indicator_code", type text}, {"dataset", type text}, {"unit", type text}, {"higher_is_better", type logical}, {"decimals", Int64.Type}}, "en-US")
+				in
+				    Typed

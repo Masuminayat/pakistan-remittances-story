@@ -1,0 +1,37 @@
+/// Calendar years 1960–2031 for annual facts. Key: year.
+table dim_year
+	lineageTag: 960c8efb-adcb-5b58-8a2e-af1c67edcf14
+
+	/// Calendar year.
+	column year
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: aee4a822-203d-5a38-8efe-8ef7eaabf59d
+		summarizeBy: none
+		sourceColumn: year
+
+	/// Decade label.
+	column decade
+		dataType: string
+		lineageTag: a659c2c4-fec3-5128-969a-fd6051c8c40c
+		summarizeBy: none
+		sourceColumn: decade
+
+	/// Year lies in the WEO Oct 2026 projection window 2026–2031.
+	column weo_projection_window
+		dataType: boolean
+		lineageTag: 196330fc-ad9d-57e3-92fe-c0dba93895f8
+		summarizeBy: none
+		sourceColumn: weo_projection_window
+
+	partition dim_year = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\data\processed\dim_year.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"year", Int64.Type}, {"decade", type text}, {"weo_projection_window", type logical}}, "en-US")
+				in
+				    Typed

@@ -1,0 +1,62 @@
+/// One row per Pakistan fiscal year (Jul–Jun). Key: fy_end_year.
+table dim_fy
+	lineageTag: a78e6431-4aed-5101-bcd1-ca4042b8e720
+
+	/// Pakistan fiscal year identified by its ending calendar year (FY2025-26 → 2026).
+	column fy_end_year
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 40ae4a66-8941-5925-adec-0641f858425f
+		summarizeBy: none
+		sourceColumn: fy_end_year
+
+	/// Pakistan fiscal-year label, e.g. FY2025-26 (Jul 2025–Jun 2026).
+	column fy_label
+		dataType: string
+		lineageTag: e1c11434-5818-5380-9e84-4830eed4b0cb
+		summarizeBy: none
+		sourceColumn: fy_label
+		sortByColumn: fy_end_year
+
+	/// First month of the FY.
+	column fy_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 2bb56e0a-0b6c-5f99-9bd5-aabf8bb7a9d7
+		summarizeBy: none
+		sourceColumn: fy_start
+
+	/// Last month of the FY.
+	column fy_end
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 8f6d66a2-16e3-577b-8286-b2ec8e7783c5
+		summarizeBy: none
+		sourceColumn: fy_end
+
+	/// Number of months with SBP remittance data in the FY.
+	column remit_months
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ba6ae97-b391-59d0-85ed-611dd8a67853
+		summarizeBy: none
+		sourceColumn: remit_months
+
+	/// FY has all 12 months of remittance data.
+	column is_complete_remit_fy
+		dataType: boolean
+		lineageTag: 843fc4e2-f052-5109-a0b1-8ee7016d0a1c
+		summarizeBy: none
+		sourceColumn: is_complete_remit_fy
+
+	partition dim_fy = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\data\processed\dim_fy.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"fy_end_year", Int64.Type}, {"fy_label", type text}, {"fy_start", type date}, {"fy_end", type date}, {"remit_months", Int64.Type}, {"is_complete_remit_fy", type logical}}, "en-US")
+				in
+				    Typed

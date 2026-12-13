@@ -1,0 +1,36 @@
+# --- not part of the deliverable ---
+course_material/
+sandbox/
+sandbox_*.log
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+
+# --- Power BI local / cache files ---
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix.tmp
+
+# --- OS / editor / large temp ---
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+*.bak
+~$*
+node_modules/
+.netlify/
+
+# --- public copy: helper documents and PDFs stay local ---
+*.md
+*.pdf
+*.docx
+*.pbix
+!/README.md
+!/project/README.md

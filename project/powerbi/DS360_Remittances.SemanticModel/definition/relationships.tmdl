@@ -1,0 +1,75 @@
+relationship 6d9d92cb-f087-542e-83b6-39f09cfa1a01
+	fromColumn: dim_date.fy_end_year
+	toColumn: dim_fy.fy_end_year
+
+relationship 38450f34-9bc4-5eb7-a4ca-d21c1676468d
+	fromColumn: fact_remit_monthly.date_key
+	toColumn: dim_date.date_key
+
+relationship 88279199-fac0-589e-b9cb-9c161f1b57e6
+	fromColumn: fact_remit_monthly.corridor
+	toColumn: dim_corridor.corridor
+
+relationship 43b9c667-68e9-5bb3-93f8-8b6a31a7b158
+	fromColumn: fact_remit_fy.fy_end_year
+	toColumn: dim_fy.fy_end_year
+
+relationship 107888e1-0234-5a57-aef5-c43371e08a76
+	fromColumn: fact_remit_fy.corridor
+	toColumn: dim_corridor.corridor
+
+relationship 47392b80-8338-56c5-bf6d-207e648787df
+	fromColumn: fact_remit_concentration_monthly.date_key
+	toColumn: dim_date.date_key
+
+relationship 3d66aeb6-094a-5552-bbf0-3a6b2eaef72e
+	fromColumn: fact_remit_concentration_fy.fy_end_year
+	toColumn: dim_fy.fy_end_year
+
+relationship 407b268c-1afa-5b7d-824b-4b51460393a8
+	fromColumn: fact_pk_monthly.date_key
+	toColumn: dim_date.date_key
+
+relationship ab7f9350-9f5e-5be7-9cd9-f5e3398ea88b
+	fromColumn: fact_seasonality_monthly.date_key
+	toColumn: dim_date.date_key
+
+relationship 4dbdd1e9-9d66-596a-aabb-418254964ae8
+	fromColumn: fact_rolling_correlation.date_key
+	toColumn: dim_date.date_key
+
+relationship 7af2b6d6-8778-56a8-b6ab-e70227fb9068
+	fromColumn: fact_forecast.date_key
+	toColumn: dim_date.date_key
+
+relationship 86434d5f-2e6f-521c-acbb-300db0c8909c
+	fromColumn: fact_macro_annual.iso3
+	toColumn: dim_country.iso3
+
+relationship 8c7497f0-da0e-5801-bc91-3c454be819c1
+	fromColumn: fact_macro_annual.indicator_code
+	toColumn: dim_indicator.indicator_code
+
+relationship a95bb195-bca9-5578-83b1-7997792216e7
+	fromColumn: fact_macro_annual.year
+	toColumn: dim_year.year
+
+relationship 5db636cd-69c1-5209-b825-c951c63c528d
+	fromColumn: fact_weo.entity_id
+	toColumn: dim_country.iso3
+
+relationship f7c0e321-f6f7-5a57-b958-6e222ecdc913
+	fromColumn: fact_weo.indicator_code
+	toColumn: dim_indicator.indicator_code
+
+relationship 15997d09-d6b0-5ffb-a9e7-05b2188958a4
+	fromColumn: fact_weo.year
+	toColumn: dim_year.year
+
+relationship 4639856e-1b3d-5b57-a9e7-1e3d0747e25d
+	fromColumn: fact_pca_scores.year
+	toColumn: dim_year.year
+
+relationship 0289b6a2-d9f5-5aff-9023-fd78a4fdd557
+	fromColumn: pca_loadings.indicator_code
+	toColumn: pca_features.indicator_code

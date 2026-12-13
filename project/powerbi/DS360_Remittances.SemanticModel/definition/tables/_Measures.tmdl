@@ -1,0 +1,1240 @@
+/// Home of every DAX measure (no data).
+table _Measures
+	lineageTag: cb52e546-df1b-5b17-aabe-41a2ff4dd8a5
+
+	/// SBP workers' remittances, all corridors (Total I+II), US$ million, for the selected period.
+	measure 'Total Remittances' =
+			CALCULATE (
+			    SUM ( fact_remit_monthly[value_usd_mn] ),
+			    REMOVEFILTERS ( dim_corridor ),
+			    fact_remit_monthly[corridor] = "Total"
+			)
+		formatString: #,0
+		displayFolder: 1 Remittances
+		lineageTag: cd6d7e1e-7678-5bdf-9df2-7495ffb98343
+
+	/// Total remittances in US$ billion for the selected period.
+	measure 'Total Remittances (US$ bn)' = DIVIDE ( [Total Remittances], 1000 )
+		formatString: #,0.0
+		displayFolder: 1 Remittances
+		lineageTag: 24c5f098-d5aa-5d14-9d7e-7d3b74a8c97e
+
+	/// Latest complete fiscal year in the selection (end year); falls back to the latest complete FY overall.
+	measure 'Latest FY Key' =
+			COALESCE (
+			    CALCULATE ( MAX ( dim_fy[fy_end_year] ), dim_fy[is_complete_remit_fy] = TRUE () ),
+			    CALCULATE ( MAX ( dim_fy[fy_end_year] ), REMOVEFILTERS ( dim_fy ), dim_fy[is_complete_remit_fy] = TRUE () )
+			)
+		formatString: 0
+		isHidden
+		displayFolder: 1 Remittances
+		lineageTag: 7cfdef84-512c-5c4b-9210-4a261e42d0ca
+
+	/// Label of the latest complete fiscal year in the selection, e.g. FY2025-26.
+	measure 'Latest FY Label' =
+			VAR k = [Latest FY Key]
+			RETURN CALCULATE ( MAX ( dim_fy[fy_label] ), REMOVEFILTERS ( dim_fy ), dim_fy[fy_end_year] = k )
+		displayFolder: 1 Remittances
+		lineageTag: 136c7c1c-6bbd-5f73-a4c0-da90a383cf53
+
+	/// Remittances in the latest complete fiscal year of the selection, US$ billion.
+	measure 'Latest FY Remittances (US$ bn)' =
+			VAR k = [Latest FY Key]
+			RETURN
+			    CALCULATE (
+			        [Total Remittances (US$ bn)],
+			        REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ),
+			        dim_fy[fy_end_year] = k
+			    )
+		formatString: #,0.0
+		displayFolder: 1 Remittances
+		lineageTag: a1f79bd3-54e6-5b7d-8014-92e80d49a92e
+
+	/// Remittances in the fiscal year before the latest complete one, US$ billion.
+	measure 'Prior FY Remittances (US$ bn)' =
+			VAR k = [Latest FY Key] - 1
+			RETURN
+			    CALCULATE (
+			        [Total Remittances (US$ bn)],
+			        REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ),
+			        dim_fy[fy_end_year] = k
+			    )
+		formatString: #,0.0
+		displayFolder: 1 Remittances
+		lineageTag: 1682d935-421a-5f86-8db1-7ced6b8f1545
+
+	/// Growth of the latest complete fiscal year over the year before, %.
+	measure 'Latest FY YoY %' =
+			VAR c = [Latest FY Remittances (US$ bn)]
+			VAR p = [Prior FY Remittances (US$ bn)]
+			RETURN IF ( NOT ISBLANK ( p ), 100 * DIVIDE ( c - p, p ) )
+		formatString: +0.0"%";-0.0"%";0.0"%"
+		displayFolder: 1 Remittances
+		lineageTag: 95e12140-8085-5092-a76d-b6775f9d2a14
+
+	/// Total remittances in the same calendar months one year earlier, US$ million (like-for-like base).
+	measure 'Remittances Same Months Last Year' =
+			VAR cur =
+			    CALCULATETABLE ( VALUES ( dim_date[month_index] ), dim_date[is_actual_remit] = TRUE () )
+			VAR firstIdx =
+			    CALCULATE ( MIN ( dim_date[month_index] ), REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ) )
+			VAR prev =
+			    SELECTCOLUMNS ( cur, "mi", dim_date[month_index] - 12 )
+			RETURN
+			    IF (
+			        MINX ( prev, [mi] ) >= firstIdx,
+			        CALCULATE (
+			            [Total Remittances],
+			            REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ),
+			            TREATAS ( prev, dim_date[month_index] )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: 1 Remittances
+		lineageTag: 5f3007f7-d591-5765-87ed-f1d17199c884
+
+	/// Change vs the same months a year earlier, %. Works for a month, a fiscal year or year-to-date.
+	measure 'YoY %' =
+			VAR p = [Remittances Same Months Last Year]
+			RETURN IF ( NOT ISBLANK ( p ) && NOT ISBLANK ( [Total Remittances] ), 100 * DIVIDE ( [Total Remittances] - p, p ) )
+		formatString: +0.0"%";-0.0"%";0.0"%"
+		displayFolder: 1 Remittances
+		lineageTag: 502442d3-1742-5249-8861-3d4c6371d14d
+
+	/// Change vs the previous month, % (single month only).
+	measure 'MoM %' =
+			VAR i = MAX ( dim_date[month_index] )
+			VAR p =
+			    CALCULATE ( [Total Remittances], REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), dim_date[month_index] = i - 1 )
+			RETURN
+			    IF (
+			        HASONEVALUE ( dim_date[month_index] ) && NOT ISBLANK ( p ) && NOT ISBLANK ( [Total Remittances] ),
+			        100 * DIVIDE ( [Total Remittances] - p, p )
+			    )
+		formatString: +0.0"%";-0.0"%";0.0"%"
+		displayFolder: 1 Remittances
+		lineageTag: d323bb13-aad8-5b1c-b54c-5d25eec6b49b
+
+	/// Month counter of the last month with SBP remittance data in the selection.
+	measure 'Last Actual Month Index' = CALCULATE ( MAX ( dim_date[month_index] ), dim_date[is_actual_remit] = TRUE () )
+		formatString: 0
+		isHidden
+		displayFolder: 1 Remittances
+		lineageTag: 6f7d0ce4-c7ea-5652-b0a6-25d167659ac0
+
+	/// Last month with SBP remittance data in the selection, e.g. Oct 2026.
+	measure 'Last Actual Month' =
+			VAR i = [Last Actual Month Index]
+			RETURN CALCULATE ( MAX ( dim_date[year_month] ), REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), dim_date[month_index] = i )
+		displayFolder: 1 Remittances
+		lineageTag: c8a6df03-edd3-5d3b-bb3a-a502bffd299e
+
+	/// Sum of the 12 months ending at the last actual month in the selection, US$ million.
+	measure 'Remittances 12M Rolling' =
+			VAR i = [Last Actual Month Index]
+			VAR isFuture = MIN ( dim_date[month_index] ) > i
+			VAR t =
+			    CALCULATETABLE (
+			        VALUES ( fact_remit_monthly[date_key] ),
+			        REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), REMOVEFILTERS ( dim_corridor ),
+			        dim_date[month_index] > i - 12 && dim_date[month_index] <= i
+			    )
+			RETURN
+			    IF (
+			        NOT isFuture && COUNTROWS ( t ) = 12,
+			        CALCULATE (
+			            [Total Remittances],
+			            REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ),
+			            dim_date[month_index] > i - 12 && dim_date[month_index] <= i
+			        )
+			    )
+		formatString: #,0
+		displayFolder: 1 Remittances
+		lineageTag: 3f525ea9-0cb0-5f86-ae16-077b74c48082
+
+	/// 12-month rolling sum, US$ billion.
+	measure 'Remittances 12M Rolling (US$ bn)' = DIVIDE ( [Remittances 12M Rolling], 1000 )
+		formatString: #,0.0
+		displayFolder: 1 Remittances
+		lineageTag: dfd97202-ea79-5adc-92ba-1504782a91b2
+
+	/// Fiscal-year-to-date remittances (from July) up to the last actual month in the selection, US$ million.
+	measure 'FYTD Remittances' =
+			VAR i = [Last Actual Month Index]
+			VAR fy = CALCULATE ( MAX ( dim_date[fy_end_year] ), REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), dim_date[month_index] = i )
+			RETURN
+			    CALCULATE (
+			        [Total Remittances],
+			        REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ),
+			        dim_date[fy_end_year] = fy && dim_date[month_index] <= i
+			    )
+		formatString: #,0
+		displayFolder: 1 Remittances
+		lineageTag: 7ded3768-89ab-5e5f-b386-12f231acc023
+
+	/// Same fiscal-year-to-date months one year earlier, US$ million.
+	measure 'FYTD Prior Year' =
+			VAR i = [Last Actual Month Index] - 12
+			VAR fy = CALCULATE ( MAX ( dim_date[fy_end_year] ), REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), dim_date[month_index] = i )
+			RETURN
+			    CALCULATE (
+			        [Total Remittances],
+			        REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ),
+			        dim_date[fy_end_year] = fy && dim_date[month_index] <= i
+			    )
+		formatString: #,0
+		displayFolder: 1 Remittances
+		lineageTag: 3821db24-2ffd-533b-b1c5-e880b36880ab
+
+	/// Growth of fiscal-year-to-date remittances over the same months a year earlier, %.
+	measure 'FYTD YoY %' = 100 * DIVIDE ( [FYTD Remittances] - [FYTD Prior Year], [FYTD Prior Year] )
+		formatString: +0.0"%";-0.0"%";0.0"%"
+		displayFolder: 1 Remittances
+		lineageTag: 1eb99101-7e9c-5b88-a4b6-7490557d6245
+
+	/// Remittances converted at the monthly average PKR/US$ rate, PKR billion.
+	measure 'Remittances (PKR bn)' = SUM ( fact_pk_monthly[remit_total_pkr_bn] )
+		formatString: #,0
+		displayFolder: 1 Remittances
+		lineageTag: 80650aad-0c5e-5ff3-b135-d64185bf8a5a
+
+	/// Rupee remittances deflated with the spliced CPI index, PKR billion at FY2015-16 prices.
+	measure 'Real Remittances (PKR bn, FY2016 prices)' = SUM ( fact_pk_monthly[remit_real_pkr_bn_fy2016] )
+		formatString: #,0
+		displayFolder: 1 Remittances
+		lineageTag: 8b619d30-0e4f-50a1-91db-0101d90f0f6d
+
+	/// Remittances of the selected corridor(s), US$ million. Several corridors add up top-level corridors only, so groups and their members are never counted twice.
+	measure 'Corridor Remittances' =
+			IF (
+			    ISFILTERED ( dim_corridor[corridor] ) && HASONEVALUE ( dim_corridor[corridor] ),
+			    SUM ( fact_remit_monthly[value_usd_mn] ),
+			    CALCULATE ( SUM ( fact_remit_monthly[value_usd_mn] ), KEEPFILTERS ( fact_remit_monthly[is_top_level] = TRUE () ) )
+			)
+		formatString: #,0
+		displayFolder: 2 Corridors
+		lineageTag: 50332a6e-124c-5e39-85dc-8fcfdea3ee8c
+
+	/// Corridor remittances, US$ billion.
+	measure 'Corridor Remittances (US$ bn)' = DIVIDE ( [Corridor Remittances], 1000 )
+		formatString: #,0.0
+		displayFolder: 2 Corridors
+		lineageTag: 237be3e2-5a54-5b7b-8743-c4396fce0c1f
+
+	/// Remittances of located host countries (EU and other GCC shown by member country), US$ million; for the map only.
+	measure 'Map Remittances (US$ mn)' = CALCULATE ( SUM ( fact_remit_monthly[value_usd_mn] ), KEEPFILTERS ( dim_corridor[map_include] = TRUE () ) )
+		formatString: #,0
+		displayFolder: 2 Corridors
+		lineageTag: d479fcdb-97ab-58cf-9f99-37799c91781f
+
+	/// Countries inside one map bubble with their remittances in US$ million; for the map tooltip.
+	measure 'Map Members' =
+			VAR t =
+			    ADDCOLUMNS (
+			        CALCULATETABLE ( VALUES ( dim_corridor[corridor] ), KEEPFILTERS ( dim_corridor[map_include] = TRUE () ) ),
+			        "@v", [Map Remittances (US$ mn)]
+			    )
+			VAR f = FILTER ( t, NOT ISBLANK ( [@v] ) )
+			RETURN CONCATENATEX ( f, dim_corridor[corridor] & " " & FORMAT ( [@v], "#,0" ), ", ", [@v], DESC )
+		displayFolder: 2 Corridors
+		lineageTag: fa650597-74ce-506f-88f4-52fec3401791
+
+	/// Corridor share of cash remittances in the period, %.
+	measure 'Corridor Share %' =
+			VAR total =
+			    CALCULATE ( SUM ( fact_remit_monthly[value_usd_mn] ), REMOVEFILTERS ( dim_corridor ), fact_remit_monthly[corridor] = "Cash" )
+			RETURN 100 * DIVIDE ( [Corridor Remittances], total )
+		formatString: 0.0"%"
+		displayFolder: 2 Corridors
+		lineageTag: 70e2d4b1-05ee-5b40-98e2-730bfcf15778
+
+	/// Corridor change vs the same months a year earlier, %.
+	measure 'Corridor YoY %' =
+			VAR cur = CALCULATETABLE ( VALUES ( dim_date[month_index] ), dim_date[is_actual_remit] = TRUE () )
+			VAR prev = SELECTCOLUMNS ( cur, "mi", dim_date[month_index] - 12 )
+			VAR p =
+			    CALCULATE (
+			        [Corridor Remittances],
+			        REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ),
+			        TREATAS ( prev, dim_date[month_index] )
+			    )
+			RETURN IF ( p > 0, 100 * DIVIDE ( [Corridor Remittances] - p, p ) )
+		formatString: +0.0"%";-0.0"%";0.0"%"
+		displayFolder: 2 Corridors
+		lineageTag: ee0123c8-4e7b-5420-bc62-23d0ccace859
+
+	/// Share of the three largest top-level corridors in the period, %.
+	measure 'Top-3 Share %' =
+			VAR t =
+			    ADDCOLUMNS (
+			        CALCULATETABLE (
+			            VALUES ( fact_remit_monthly[corridor] ),
+			            REMOVEFILTERS ( dim_corridor ),
+			            fact_remit_monthly[is_top_level] = TRUE ()
+			        ),
+			        "@v", CALCULATE ( SUM ( fact_remit_monthly[value_usd_mn] ), REMOVEFILTERS ( dim_corridor ), fact_remit_monthly[is_top_level] = TRUE () )
+			    )
+			VAR s = SUMX ( t, [@v] )
+			RETURN 100 * DIVIDE ( SUMX ( TOPN ( 3, t, [@v], DESC ), [@v] ), s )
+		formatString: 0.0"%"
+		displayFolder: 2 Corridors
+		lineageTag: e7bbcf9a-ebc8-58a2-8e55-34bc28a97203
+
+	/// Herfindahl–Hirschman concentration index over top-level corridors (0–10,000); 'Other countries' counts as one corridor.
+	measure HHI =
+			VAR t =
+			    ADDCOLUMNS (
+			        CALCULATETABLE (
+			            VALUES ( fact_remit_monthly[corridor] ),
+			            REMOVEFILTERS ( dim_corridor ),
+			            fact_remit_monthly[is_top_level] = TRUE ()
+			        ),
+			        "@v", CALCULATE ( SUM ( fact_remit_monthly[value_usd_mn] ), REMOVEFILTERS ( dim_corridor ), fact_remit_monthly[is_top_level] = TRUE () )
+			    )
+			VAR s = SUMX ( t, [@v] )
+			RETURN IF ( s > 0, SUMX ( t, POWER ( 100 * DIVIDE ( [@v], s ), 2 ) ) )
+		formatString: #,0
+		displayFolder: 2 Corridors
+		lineageTag: d276d5d7-6582-585e-a2d3-e43b6ebbf92a
+
+	/// Largest top-level corridor in the period.
+	measure 'Top Corridor' =
+			VAR t =
+			    ADDCOLUMNS (
+			        CALCULATETABLE (
+			            VALUES ( fact_remit_monthly[corridor] ),
+			            REMOVEFILTERS ( dim_corridor ),
+			            fact_remit_monthly[is_top_level] = TRUE ()
+			        ),
+			        "@v", CALCULATE ( SUM ( fact_remit_monthly[value_usd_mn] ), REMOVEFILTERS ( dim_corridor ), fact_remit_monthly[is_top_level] = TRUE () )
+			    )
+			VAR s = SUMX ( t, [@v] )
+			RETURN MAXX ( TOPN ( 1, t, [@v], DESC ), fact_remit_monthly[corridor] )
+		displayFolder: 2 Corridors
+		lineageTag: 6aa31aaa-7779-5eb1-aaaa-23f16eead244
+
+	/// Rank of the selected corridor among top-level corridors (1 = largest); blank for totals and sub-regions.
+	measure 'Corridor Rank' =
+			VAR cur = [Corridor Remittances]
+			VAR t =
+			    ADDCOLUMNS (
+			        CALCULATETABLE ( VALUES ( fact_remit_monthly[corridor] ), REMOVEFILTERS ( dim_corridor ), fact_remit_monthly[is_top_level] = TRUE () ),
+			        "@v", CALCULATE ( SUM ( fact_remit_monthly[value_usd_mn] ), REMOVEFILTERS ( dim_corridor ), fact_remit_monthly[is_top_level] = TRUE () )
+			    )
+			VAR isTop = SELECTEDVALUE ( dim_corridor[corridor] ) IN SELECTCOLUMNS ( t, "c", fact_remit_monthly[corridor] )
+			RETURN IF ( isTop && NOT ISBLANK ( cur ), COUNTROWS ( FILTER ( t, [@v] > cur ) ) + 1 )
+		formatString: 0
+		displayFolder: 2 Corridors
+		lineageTag: 3f925bd8-068f-572d-90c2-2561dab6e062
+
+	/// Average of the monthly average PKR per US$ over the period (SBP).
+	measure 'Avg PKR/USD' = AVERAGE ( fact_pk_monthly[pkr_per_usd] )
+		formatString: #,0.0
+		displayFolder: 3 Pakistan macro
+		lineageTag: 157660a2-385c-5dad-ae74-b5ddd23f8676
+
+	/// Monthly average PKR per US$ in the last month of the selection.
+	measure 'PKR/USD (last month)' =
+			VAR k = CALCULATE ( MAX ( fact_pk_monthly[date_key] ), NOT ISBLANK ( fact_pk_monthly[pkr_per_usd] ) )
+			RETURN CALCULATE ( MAX ( fact_pk_monthly[pkr_per_usd] ), fact_pk_monthly[date_key] = k )
+		formatString: #,0.0
+		displayFolder: 3 Pakistan macro
+		lineageTag: 52c38626-db0c-54d6-8cd5-305dceaeae08
+
+	/// Rise in PKR per US$ vs a year earlier in the last month of the selection, % (positive = weaker rupee).
+	measure 'PKR Depreciation YoY %' =
+			VAR k = CALCULATE ( MAX ( fact_pk_monthly[date_key] ), NOT ISBLANK ( fact_pk_monthly[pkr_depr_yoy_pct] ) )
+			RETURN CALCULATE ( MAX ( fact_pk_monthly[pkr_depr_yoy_pct] ), fact_pk_monthly[date_key] = k )
+		formatString: +0.0"%";-0.0"%";0.0"%"
+		displayFolder: 3 Pakistan macro
+		lineageTag: 8d890b3e-729d-57fd-93d9-8b1da04af7ea
+
+	/// Headline CPI inflation, year on year, last month of the selection, % (SBP, spliced).
+	measure 'CPI YoY %' =
+			VAR k = CALCULATE ( MAX ( fact_pk_monthly[date_key] ), NOT ISBLANK ( fact_pk_monthly[cpi_yoy_pct] ) )
+			RETURN CALCULATE ( MAX ( fact_pk_monthly[cpi_yoy_pct] ), fact_pk_monthly[date_key] = k )
+		formatString: 0.0"%"
+		displayFolder: 3 Pakistan macro
+		lineageTag: 851aa2f9-ab39-5219-be1a-26e4a0a01b13
+
+	/// Last month with CPI data in the selection.
+	measure 'Last Macro Month' =
+			VAR k = CALCULATE ( MAX ( fact_pk_monthly[date_key] ), NOT ISBLANK ( fact_pk_monthly[cpi_yoy_pct] ) )
+			RETURN CALCULATE ( MAX ( dim_date[year_month] ), REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), dim_date[date_key] = k )
+		displayFolder: 3 Pakistan macro
+		lineageTag: 5bcf87a4-2f36-5337-9e84-da804a6ae16e
+
+	/// Personal remittances received, % of GDP (World Bank), latest year in the selection; Pakistan unless one country is selected.
+	measure 'Remittances % GDP' =
+			VAR iso = SELECTEDVALUE ( dim_country[iso3], "PAK" )
+			VAR y =
+			    CALCULATE ( MAX ( fact_macro_annual[year] ), REMOVEFILTERS ( dim_country ), fact_macro_annual[iso3] = iso, fact_macro_annual[indicator_code] = "BX.TRF.PWKR.DT.GD.ZS", NOT ISBLANK ( fact_macro_annual[value] ) )
+			RETURN
+			    CALCULATE ( MAX ( fact_macro_annual[value] ), REMOVEFILTERS ( dim_country ), fact_macro_annual[iso3] = iso, fact_macro_annual[indicator_code] = "BX.TRF.PWKR.DT.GD.ZS", fact_macro_annual[year] = y )
+		formatString: 0.0"%"
+		displayFolder: 4 Annual and peers
+		lineageTag: cb4f0ea3-35e8-5179-acfa-881c1d6a9c7e
+
+	/// Personal remittances received, US$ billion (World Bank), latest year in the selection; Pakistan unless one country is selected.
+	measure 'WB Remittances (US$ bn)' =
+			VAR iso = SELECTEDVALUE ( dim_country[iso3], "PAK" )
+			VAR y =
+			    CALCULATE ( MAX ( fact_macro_annual[year] ), REMOVEFILTERS ( dim_country ), fact_macro_annual[iso3] = iso, fact_macro_annual[indicator_code] = "BX.TRF.PWKR.CD.DT", NOT ISBLANK ( fact_macro_annual[value] ) )
+			RETURN
+			    CALCULATE ( MAX ( fact_macro_annual[value] ), REMOVEFILTERS ( dim_country ), fact_macro_annual[iso3] = iso, fact_macro_annual[indicator_code] = "BX.TRF.PWKR.CD.DT", fact_macro_annual[year] = y ) / 1e9
+		formatString: #,0.0
+		displayFolder: 4 Annual and peers
+		lineageTag: 64aad868-aedf-54a2-88d3-9591af7b1b0c
+
+	/// External debt stocks, % of GDP (derived from World Bank series), latest year in the selection; Pakistan unless one country is selected.
+	measure 'Debt % GDP' =
+			VAR iso = SELECTEDVALUE ( dim_country[iso3], "PAK" )
+			VAR y =
+			    CALCULATE ( MAX ( fact_macro_annual[year] ), REMOVEFILTERS ( dim_country ), fact_macro_annual[iso3] = iso, fact_macro_annual[indicator_code] = "DERIVED.DEBT_GDP_PCT", NOT ISBLANK ( fact_macro_annual[value] ) )
+			RETURN
+			    CALCULATE ( MAX ( fact_macro_annual[value] ), REMOVEFILTERS ( dim_country ), fact_macro_annual[iso3] = iso, fact_macro_annual[indicator_code] = "DERIVED.DEBT_GDP_PCT", fact_macro_annual[year] = y )
+		formatString: 0.0"%"
+		displayFolder: 4 Annual and peers
+		lineageTag: 00293d7e-de21-50e9-9d27-48c4decfd81a
+
+	/// External debt stocks, US$ billion (World Bank), latest year in the selection; Pakistan unless one country is selected.
+	measure 'External Debt (US$ bn)' =
+			VAR iso = SELECTEDVALUE ( dim_country[iso3], "PAK" )
+			VAR y =
+			    CALCULATE ( MAX ( fact_macro_annual[year] ), REMOVEFILTERS ( dim_country ), fact_macro_annual[iso3] = iso, fact_macro_annual[indicator_code] = "DT.DOD.DECT.CD", NOT ISBLANK ( fact_macro_annual[value] ) )
+			RETURN
+			    CALCULATE ( MAX ( fact_macro_annual[value] ), REMOVEFILTERS ( dim_country ), fact_macro_annual[iso3] = iso, fact_macro_annual[indicator_code] = "DT.DOD.DECT.CD", fact_macro_annual[year] = y ) / 1e9
+		formatString: #,0.0
+		displayFolder: 4 Annual and peers
+		lineageTag: bd4f9a50-a1b3-55a3-acff-328c28d1062c
+
+	/// Annual average CPI inflation, % (World Bank), latest year in the selection; Pakistan unless one country is selected.
+	measure 'Inflation % (annual)' =
+			VAR iso = SELECTEDVALUE ( dim_country[iso3], "PAK" )
+			VAR y =
+			    CALCULATE ( MAX ( fact_macro_annual[year] ), REMOVEFILTERS ( dim_country ), fact_macro_annual[iso3] = iso, fact_macro_annual[indicator_code] = "FP.CPI.TOTL.ZG", NOT ISBLANK ( fact_macro_annual[value] ) )
+			RETURN
+			    CALCULATE ( MAX ( fact_macro_annual[value] ), REMOVEFILTERS ( dim_country ), fact_macro_annual[iso3] = iso, fact_macro_annual[indicator_code] = "FP.CPI.TOTL.ZG", fact_macro_annual[year] = y )
+		formatString: 0.0"%"
+		displayFolder: 4 Annual and peers
+		lineageTag: 3044935a-c70c-56ad-b57d-7f601a34ab1b
+
+	/// Real GDP growth, % (World Bank), latest year in the selection; Pakistan unless one country is selected.
+	measure 'GDP Growth % (annual)' =
+			VAR iso = SELECTEDVALUE ( dim_country[iso3], "PAK" )
+			VAR y =
+			    CALCULATE ( MAX ( fact_macro_annual[year] ), REMOVEFILTERS ( dim_country ), fact_macro_annual[iso3] = iso, fact_macro_annual[indicator_code] = "NY.GDP.MKTP.KD.ZG", NOT ISBLANK ( fact_macro_annual[value] ) )
+			RETURN
+			    CALCULATE ( MAX ( fact_macro_annual[value] ), REMOVEFILTERS ( dim_country ), fact_macro_annual[iso3] = iso, fact_macro_annual[indicator_code] = "NY.GDP.MKTP.KD.ZG", fact_macro_annual[year] = y )
+		formatString: 0.0"%"
+		displayFolder: 4 Annual and peers
+		lineageTag: 69f26e03-bebb-58b7-a860-2b830c3a1347
+
+	/// GDP per capita, PPP, constant 2021 international $ (OWID / World Bank), latest year in the selection; Pakistan unless one country is selected.
+	measure 'GDP per Capita PPP' =
+			VAR iso = SELECTEDVALUE ( dim_country[iso3], "PAK" )
+			VAR y =
+			    CALCULATE ( MAX ( fact_macro_annual[year] ), REMOVEFILTERS ( dim_country ), fact_macro_annual[iso3] = iso, fact_macro_annual[indicator_code] = "OWID.GDPPC_PPP_2021", NOT ISBLANK ( fact_macro_annual[value] ) )
+			RETURN
+			    CALCULATE ( MAX ( fact_macro_annual[value] ), REMOVEFILTERS ( dim_country ), fact_macro_annual[iso3] = iso, fact_macro_annual[indicator_code] = "OWID.GDPPC_PPP_2021", fact_macro_annual[year] = y )
+		formatString: #,0
+		displayFolder: 4 Annual and peers
+		lineageTag: 67648549-1ed7-5af1-85a6-404bec1d2e0f
+
+	/// Value of the metric chosen in the metric slicer for the selected country (default Pakistan), latest year in the selection. The exchange-rate metric is an index with 2000 = 100.
+	measure 'Metric Value' =
+			VAR code = IF ( ISCROSSFILTERED ( dim_metric ), SELECTEDVALUE ( dim_metric[indicator_code] ), "BX.TRF.PWKR.DT.GD.ZS" )
+			VAR isIdx = SELECTEDVALUE ( dim_metric[metric_id] ) = "fx_idx"
+
+			VAR iso = SELECTEDVALUE ( dim_country[iso3], "PAK" )
+			VAR y =
+			    CALCULATE ( MAX ( fact_macro_annual[year] ), REMOVEFILTERS ( dim_country ), fact_macro_annual[iso3] = iso, fact_macro_annual[indicator_code] = code )
+			VAR v =
+			    CALCULATE ( MAX ( fact_macro_annual[value] ), REMOVEFILTERS ( dim_country ), fact_macro_annual[iso3] = iso, fact_macro_annual[indicator_code] = code, fact_macro_annual[year] = y )
+			VAR base =
+			    CALCULATE ( MAX ( fact_macro_annual[value] ), REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_year ), fact_macro_annual[iso3] = iso, fact_macro_annual[indicator_code] = code, fact_macro_annual[year] = 2000 )
+			RETURN IF ( isIdx, 100 * DIVIDE ( v, base ), v )
+		formatString: #,0.0
+		displayFolder: 4 Annual and peers
+		lineageTag: e3cbc4cd-bead-5bc9-8b2f-a6393435ee6f
+
+	/// Selected metric for Pakistan.
+	measure 'Pakistan Value' = CALCULATE ( [Metric Value], REMOVEFILTERS ( dim_country ), dim_country[iso3] = "PAK" )
+		formatString: #,0.0
+		displayFolder: 4 Annual and peers
+		lineageTag: 44b11a07-e058-560d-b97f-7a08fb398723
+
+	/// Simple average of the selected metric over the five peers (IND, BGD, LKA, NPL, EGY).
+	measure 'Peer Average' =
+			AVERAGEX (
+			    CALCULATETABLE ( VALUES ( dim_country[iso3] ), REMOVEFILTERS ( dim_country ), dim_country[role] = "Peer" ),
+			    CALCULATE ( [Metric Value], ALLEXCEPT ( dim_country, dim_country[iso3] ) )
+			)
+		formatString: #,0.0
+		displayFolder: 4 Annual and peers
+		lineageTag: 7f1a08f2-291f-57f8-ba44-8f39f4369bcb
+
+	/// Pakistan minus the simple peer average, in the unit of the selected metric.
+	measure 'Pakistan vs Peer Gap' = [Pakistan Value] - [Peer Average]
+		formatString: +#,0.0;-#,0.0;0.0
+		displayFolder: 4 Annual and peers
+		lineageTag: e3046021-a4f5-5f3a-91f9-7308f88f2bb8
+
+	/// Rank of the selected country (default Pakistan) among the six economies on the selected metric; 1 = best, using the direction stored in dim_metric.
+	measure 'Rank among Peers' =
+			VAR up = SELECTEDVALUE ( dim_metric[higher_is_better], TRUE () )
+			VAR iso = SELECTEDVALUE ( dim_country[iso3], "PAK" )
+			VAR t =
+			    ADDCOLUMNS (
+			        CALCULATETABLE ( VALUES ( dim_country[iso3] ), REMOVEFILTERS ( dim_country ), dim_country[role] IN { "Pakistan", "Peer" } ),
+			        "@v", CALCULATE ( [Metric Value], ALLEXCEPT ( dim_country, dim_country[iso3] ) )
+			    )
+			VAR mine = MAXX ( FILTER ( t, dim_country[iso3] = iso ), [@v] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( mine ),
+			        COUNTROWS ( FILTER ( t, NOT ISBLANK ( [@v] ) && IF ( up, [@v] > mine, [@v] < mine ) ) ) + 1
+			    )
+		formatString: 0
+		displayFolder: 4 Annual and peers
+		lineageTag: 834e6b21-c474-5554-9010-81d406db416c
+
+	/// IMF WEO October 2026 value of the selected metric (actual or projection), latest year in the selection.
+	measure 'WEO Value' =
+			VAR code = SELECTEDVALUE ( dim_metric[indicator_code], "WEO.NGDP_RPCH" )
+			VAR iso = SELECTEDVALUE ( dim_country[iso3], "PAK" )
+
+			VAR y =
+			    CALCULATE ( MAX ( fact_weo[year] ), REMOVEFILTERS ( dim_country ), fact_weo[entity_id] = iso, fact_weo[indicator_code] = code, NOT ISBLANK ( fact_weo[value] ) )
+			RETURN
+			    CALCULATE ( MAX ( fact_weo[value] ), REMOVEFILTERS ( dim_country ), fact_weo[entity_id] = iso, fact_weo[indicator_code] = code, fact_weo[year] = y )
+		formatString: #,0.0
+		displayFolder: 5 IMF outlook
+		lineageTag: f250692b-4789-5c00-bb60-9d6cddfe6f9a
+
+	/// Last year that the IMF reports as actual for the selected metric and economy.
+	measure 'WEO Last Actual Year' =
+			VAR code = SELECTEDVALUE ( dim_metric[indicator_code], "WEO.NGDP_RPCH" )
+			VAR iso = SELECTEDVALUE ( dim_country[iso3], "PAK" )
+
+			RETURN
+			    CALCULATE (
+			        MAX ( fact_weo[year] ), REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_year ),
+			        fact_weo[entity_id] = iso, fact_weo[indicator_code] = code, fact_weo[is_projection] = FALSE (), NOT ISBLANK ( fact_weo[value] )
+			    )
+		formatString: 0
+		displayFolder: 5 IMF outlook
+		lineageTag: 0df25e65-ae22-5519-bf9d-31d7a6090eb0
+
+	/// Selected WEO metric, actual years only (solid line).
+	measure 'WEO Actual' = IF ( MAX ( dim_year[year] ) <= [WEO Last Actual Year], [WEO Value] )
+		formatString: #,0.0
+		displayFolder: 5 IMF outlook
+		lineageTag: aac5ca0c-62ea-5f3a-95e5-fc93e05d2ca7
+
+	/// Selected WEO metric, projected years (dashed line); starts at the last actual year so that the lines join.
+	measure 'WEO Projection' = IF ( MAX ( dim_year[year] ) >= [WEO Last Actual Year], [WEO Value] )
+		formatString: #,0.0
+		displayFolder: 5 IMF outlook
+		lineageTag: 9224ce04-287d-5ab4-83a4-bd08e3c61e4b
+
+	/// Average of the selected WEO metric over the 2026–2031 window.
+	measure 'WEO Avg 2026-31' =
+			VAR code = SELECTEDVALUE ( dim_metric[indicator_code], "WEO.NGDP_RPCH" )
+			VAR iso = SELECTEDVALUE ( dim_country[iso3], "PAK" )
+
+			RETURN
+			    CALCULATE (
+			        AVERAGE ( fact_weo[value] ), REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_year ),
+			        fact_weo[entity_id] = iso, fact_weo[indicator_code] = code, dim_year[weo_projection_window] = TRUE ()
+			    )
+		formatString: #,0.0
+		displayFolder: 5 IMF outlook
+		lineageTag: cb0c4a07-c1c8-5d41-89cb-d1e8603b1e62
+
+	/// Pakistan minus the PPP-weighted South Asia peer composite, percentage points.
+	measure 'WEO Pakistan vs Composite (pp)' =
+			CALCULATE ( [WEO Value], REMOVEFILTERS ( dim_country ), dim_country[iso3] = "PAK" )
+			    - CALCULATE ( [WEO Value], REMOVEFILTERS ( dim_country ), dim_country[iso3] = "PEER_COMPOSITE" )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 5 IMF outlook
+		lineageTag: 0c9b169c-a5f3-5da4-b78e-09f1184a1474
+
+	/// Pakistan general government gross debt, % of GDP, latest year the IMF reports as actual.
+	measure 'Government Debt % GDP (latest actual)' =
+			VAR y =
+			    CALCULATE (
+			        MAX ( fact_weo[year] ), REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_year ),
+			        fact_weo[entity_id] = "PAK", fact_weo[indicator_code] = "WEO.GGXWDG_NGDP", fact_weo[is_projection] = FALSE (), NOT ISBLANK ( fact_weo[value] )
+			    )
+			RETURN
+			    CALCULATE (
+			        MAX ( fact_weo[value] ), REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_year ),
+			        fact_weo[entity_id] = "PAK", fact_weo[indicator_code] = "WEO.GGXWDG_NGDP", fact_weo[year] = y
+			    )
+		formatString: 0.0"%"
+		displayFolder: 5 IMF outlook
+		lineageTag: a9ed8025-3cce-5623-a8b2-a3f8e90cfa39
+
+	/// Latest actual value of the scorecard KPI in context (not affected by period or country slicers).
+	measure 'KPI Value' =
+			VAR k = SELECTEDVALUE ( dim_kpi[kpi_id] )
+			VAR gy =
+			    MAXX (
+			        FILTER (
+			            CALCULATETABLE ( VALUES ( fact_weo[year] ), REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), REMOVEFILTERS ( dim_year ), REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_corridor ) ),
+			            VAR yy = fact_weo[year]
+			            RETURN
+			                CALCULATE ( COUNTROWS ( fact_weo ), REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), REMOVEFILTERS ( dim_year ), REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_corridor ), fact_weo[year] = yy, fact_weo[indicator_code] = "WEO.NGDP_RPCH", fact_weo[entity_id] IN { "PAK", "PEER_COMPOSITE" }, fact_weo[is_projection] = FALSE (), NOT ISBLANK ( fact_weo[value] ) ) = 2
+			        ),
+			        fact_weo[year]
+			    )
+			RETURN
+			    SWITCH (
+			        k,
+			        "remit_growth", CALCULATE ( [Latest FY YoY %], REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), REMOVEFILTERS ( dim_year ), REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_corridor ) ),
+			        "remit_gdp", CALCULATE ( [Remittances % GDP], REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), REMOVEFILTERS ( dim_year ), REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_corridor ) ),
+			        "pkr_depr", CALCULATE ( [PKR Depreciation YoY %], REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), REMOVEFILTERS ( dim_year ), REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_corridor ) ),
+			        "cpi", CALCULATE ( [CPI YoY %], REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), REMOVEFILTERS ( dim_year ), REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_corridor ) ),
+			        "gdp_growth", CALCULATE ( MAX ( fact_weo[value] ), REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), REMOVEFILTERS ( dim_year ), REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_corridor ), fact_weo[entity_id] = "PAK", fact_weo[indicator_code] = "WEO.NGDP_RPCH", fact_weo[year] = gy ),
+			        "gov_debt", [Government Debt % GDP (latest actual)],
+			        "ext_debt", CALCULATE ( [Debt % GDP], REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), REMOVEFILTERS ( dim_year ), REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_corridor ) ),
+			        "hhi", VAR fy = CALCULATE ( [Latest FY Key], REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), REMOVEFILTERS ( dim_year ), REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_corridor ) ) RETURN CALCULATE ( [HHI], REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), REMOVEFILTERS ( dim_year ), REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_corridor ), dim_fy[fy_end_year] = fy )
+			    )
+		formatString: #,0.0
+		displayFolder: 6 Scorecard (traffic lights)
+		lineageTag: 8f1fdf83-e287-5f41-9d43-856e942abb1c
+
+	/// Period of the latest actual KPI value.
+	measure 'KPI Period' =
+			VAR k = SELECTEDVALUE ( dim_kpi[kpi_id] )
+			VAR gy =
+			    MAXX (
+			        FILTER (
+			            CALCULATETABLE ( VALUES ( fact_weo[year] ), REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), REMOVEFILTERS ( dim_year ), REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_corridor ) ),
+			            VAR yy = fact_weo[year]
+			            RETURN
+			                CALCULATE ( COUNTROWS ( fact_weo ), REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), REMOVEFILTERS ( dim_year ), REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_corridor ), fact_weo[year] = yy, fact_weo[indicator_code] = "WEO.NGDP_RPCH", fact_weo[entity_id] IN { "PAK", "PEER_COMPOSITE" }, fact_weo[is_projection] = FALSE (), NOT ISBLANK ( fact_weo[value] ) ) = 2
+			        ),
+			        fact_weo[year]
+			    )
+			RETURN
+			    SWITCH (
+			        k,
+			        "remit_growth", CALCULATE ( [Latest FY Label], REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), REMOVEFILTERS ( dim_year ), REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_corridor ) ),
+			        "hhi", CALCULATE ( [Latest FY Label], REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), REMOVEFILTERS ( dim_year ), REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_corridor ) ),
+			        "pkr_depr", CALCULATE ( [Last Macro Month], REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), REMOVEFILTERS ( dim_year ), REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_corridor ) ),
+			        "cpi", CALCULATE ( [Last Macro Month], REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), REMOVEFILTERS ( dim_year ), REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_corridor ) ),
+			        "gdp_growth", FORMAT ( gy, "0" ),
+			        "remit_gdp", FORMAT ( CALCULATE ( MAX ( fact_macro_annual[year] ), REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), REMOVEFILTERS ( dim_year ), REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_corridor ), fact_macro_annual[iso3] = "PAK", fact_macro_annual[indicator_code] = "BX.TRF.PWKR.DT.GD.ZS" ), "0" ),
+			        "ext_debt", FORMAT ( CALCULATE ( MAX ( fact_macro_annual[year] ), REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), REMOVEFILTERS ( dim_year ), REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_corridor ), fact_macro_annual[iso3] = "PAK", fact_macro_annual[indicator_code] = "DERIVED.DEBT_GDP_PCT" ), "0" ),
+			        "gov_debt", FORMAT ( CALCULATE ( MAX ( fact_weo[year] ), REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), REMOVEFILTERS ( dim_year ), REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_corridor ), fact_weo[entity_id] = "PAK", fact_weo[indicator_code] = "WEO.GGXWDG_NGDP", fact_weo[is_projection] = FALSE () ), "0" )
+			    )
+		displayFolder: 6 Scorecard (traffic lights)
+		lineageTag: 29905548-ac40-5c25-a3de-9784d7347587
+
+	/// Traffic-light status of the KPI in context: good, warning or critical, from the bounds in dim_kpi.
+	measure 'KPI Status' =
+			VAR v = [KPI Value]
+			VAR gl = SELECTEDVALUE ( dim_kpi[good_min] )
+			VAR gh = SELECTEDVALUE ( dim_kpi[good_max] )
+			VAR wl = SELECTEDVALUE ( dim_kpi[warn_min] )
+			VAR wh = SELECTEDVALUE ( dim_kpi[warn_max] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( v ), BLANK (),
+			        ( ISBLANK ( gl ) || v >= gl ) && ( ISBLANK ( gh ) || v <= gh ), "good",
+			        ( ISBLANK ( wl ) || v >= wl ) && ( ISBLANK ( wh ) || v <= wh ), "warning",
+			        "critical"
+			    )
+		displayFolder: 6 Scorecard (traffic lights)
+		lineageTag: aabcb4ce-140c-53e8-826b-dc0d936eb59c
+
+	/// Status as icon + word, so the meaning never depends on colour alone.
+	measure 'KPI Status Label' = SWITCH ( [KPI Status], "good", "● On track", "warning", "▲ Watch", "critical", "■ Alert" )
+		displayFolder: 6 Scorecard (traffic lights)
+		lineageTag: 073bbc5d-fda4-514b-a52c-4e1b8ba1f9fc
+
+	/// Status colour (hex) for conditional formatting; colours from src/style.py.
+	measure 'KPI Colour' = SWITCH ( [KPI Status], "good", "#0aac23", "warning", "#fbb315", "critical", "#dc3c3d", "#8c8c8c" )
+		displayFolder: 6 Scorecard (traffic lights)
+		lineageTag: 211ed0a6-3b34-59da-b226-2c03c0b77c6e
+
+	/// KPI value as formatted text for cards.
+	measure 'KPI Display' =
+			VAR v = [KPI Value]
+			VAR d = SELECTEDVALUE ( dim_kpi[decimals], 1 )
+			VAR u = SELECTEDVALUE ( dim_kpi[unit] )
+			RETURN IF ( NOT ISBLANK ( v ), FORMAT ( v, IF ( d = 0, "#,0", "#,0.0" ) ) & IF ( LEFT ( u, 1 ) = "%", "%" ) )
+		displayFolder: 6 Scorecard (traffic lights)
+		lineageTag: 23a7e24f-e847-5867-b8a3-110483fd9d70
+
+	/// Threshold rule in words (tooltip).
+	measure 'KPI Rule' = SELECTEDVALUE ( dim_kpi[rule_text] )
+		displayFolder: 6 Scorecard (traffic lights)
+		lineageTag: bdf17d74-18f8-5116-bb2c-a26eb50df342
+
+	/// Where the benchmark comes from (tooltip).
+	measure 'KPI Benchmark Source' = SELECTEDVALUE ( dim_kpi[benchmark_source] )
+		displayFolder: 6 Scorecard (traffic lights)
+		lineageTag: ddc243d6-08b1-56d2-b6a7-5aef57896273
+
+	/// Traffic-light status of the 'Remittance Growth' KPI.
+	measure 'Remittance Growth Status' = CALCULATE ( [KPI Status], REMOVEFILTERS ( dim_kpi ), dim_kpi[kpi_id] = "remit_growth" )
+		displayFolder: 6 Scorecard (traffic lights)
+		lineageTag: 704e2feb-a1c6-5dcc-99ed-550296f6700f
+
+	/// Traffic-light status of the 'Remittances % GDP' KPI.
+	measure 'Remittances % GDP Status' = CALCULATE ( [KPI Status], REMOVEFILTERS ( dim_kpi ), dim_kpi[kpi_id] = "remit_gdp" )
+		displayFolder: 6 Scorecard (traffic lights)
+		lineageTag: 896084e4-571e-53f3-9fb4-c1911b7f4c0d
+
+	/// Traffic-light status of the 'PKR Depreciation' KPI.
+	measure 'PKR Depreciation Status' = CALCULATE ( [KPI Status], REMOVEFILTERS ( dim_kpi ), dim_kpi[kpi_id] = "pkr_depr" )
+		displayFolder: 6 Scorecard (traffic lights)
+		lineageTag: 22916c36-51e5-5d63-a67f-5676cd424a9f
+
+	/// Traffic-light status of the 'Inflation' KPI.
+	measure 'Inflation Status' = CALCULATE ( [KPI Status], REMOVEFILTERS ( dim_kpi ), dim_kpi[kpi_id] = "cpi" )
+		displayFolder: 6 Scorecard (traffic lights)
+		lineageTag: 58374c17-9e37-50a5-b5a3-ddc8cb792ad0
+
+	/// Traffic-light status of the 'GDP Growth' KPI.
+	measure 'GDP Growth Status' = CALCULATE ( [KPI Status], REMOVEFILTERS ( dim_kpi ), dim_kpi[kpi_id] = "gdp_growth" )
+		displayFolder: 6 Scorecard (traffic lights)
+		lineageTag: 464a4426-4f8c-5ec4-b956-0e061682524a
+
+	/// Traffic-light status of the 'Government Debt' KPI.
+	measure 'Government Debt Status' = CALCULATE ( [KPI Status], REMOVEFILTERS ( dim_kpi ), dim_kpi[kpi_id] = "gov_debt" )
+		displayFolder: 6 Scorecard (traffic lights)
+		lineageTag: 7f94b5eb-8bc7-504c-b1d9-896f91ef2145
+
+	/// Traffic-light status of the 'External Debt' KPI.
+	measure 'External Debt Status' = CALCULATE ( [KPI Status], REMOVEFILTERS ( dim_kpi ), dim_kpi[kpi_id] = "ext_debt" )
+		displayFolder: 6 Scorecard (traffic lights)
+		lineageTag: d918af22-284b-52b6-a2b9-85e2b7d6bf5c
+
+	/// Traffic-light status of the 'Concentration' KPI.
+	measure 'Concentration Status' = CALCULATE ( [KPI Status], REMOVEFILTERS ( dim_kpi ), dim_kpi[kpi_id] = "hhi" )
+		displayFolder: 6 Scorecard (traffic lights)
+		lineageTag: 25572b6b-3d4f-5025-9654-1796f399a411
+
+	/// Number of KPIs with status good.
+	measure 'KPIs On Track' = COUNTROWS ( FILTER ( VALUES ( dim_kpi[kpi_id] ), [KPI Status] = "good" ) ) + 0
+		formatString: 0
+		displayFolder: 6 Scorecard (traffic lights)
+		lineageTag: c5f63d95-24a9-52ed-ad6e-f6cbcffbaa24
+
+	/// Number of KPIs with status warning.
+	measure 'KPIs On Watch' = COUNTROWS ( FILTER ( VALUES ( dim_kpi[kpi_id] ), [KPI Status] = "warning" ) ) + 0
+		formatString: 0
+		displayFolder: 6 Scorecard (traffic lights)
+		lineageTag: 310dce84-80d5-5617-8ce8-fd0b8a15b1b9
+
+	/// Number of KPIs with status critical.
+	measure 'KPIs On Alert' = COUNTROWS ( FILTER ( VALUES ( dim_kpi[kpi_id] ), [KPI Status] = "critical" ) ) + 0
+		formatString: 0
+		displayFolder: 6 Scorecard (traffic lights)
+		lineageTag: e0fadf89-fb07-5570-8aa0-4bd3c3cddd2c
+
+	/// Remittances relative to their 12-month centred trend, % (average when several months are selected).
+	measure 'Deviation from Trend %' = AVERAGE ( fact_seasonality_monthly[deviation_pct] )
+		formatString: +0.0"%";-0.0"%";0.0"%"
+		displayFolder: 7 Seasonality and Eid
+		lineageTag: 7fabe912-360f-5c3d-9ab4-a724b7bb2193
+
+	/// F = Eid-ul-Fitr falls in the month, A = Eid-ul-Adha (Umm al-Qura dates).
+	measure 'Eid Marker' =
+			VAR f = CALCULATE ( COUNTROWS ( dim_date ), dim_date[eid_fitr_in_month] = TRUE () ) > 0
+			VAR a = CALCULATE ( COUNTROWS ( dim_date ), dim_date[eid_adha_in_month] = TRUE () ) > 0
+			RETURN IF ( HASONEVALUE ( dim_date[date_key] ), IF ( f, "F" ) & IF ( a, "A" ) )
+		displayFolder: 7 Seasonality and Eid
+		lineageTag: 46d9f428-8014-5b93-b395-2bc29e1ebff8
+
+	/// Deviation from trend (%) with the Eid marker, for the heatmap matrix.
+	measure 'Heatmap Label' =
+			VAR d = [Deviation from Trend %]
+			VAR e = [Eid Marker]
+			RETURN IF ( NOT ISBLANK ( d ), FORMAT ( d, "+0;-0;0" ) & IF ( LEN ( e ) > 0, " " & e ) )
+		displayFolder: 7 Seasonality and Eid
+		lineageTag: 48f820dd-0404-56ce-8f12-4b90771ce7f1
+
+	/// Regression effect of a month entirely inside the Eid window, % (main specification).
+	measure 'Eid Effect %' = CALCULATE ( MAX ( analysis_eid_effects[effect_pct] ), KEEPFILTERS ( analysis_eid_effects[is_main_spec] = TRUE () ) )
+		formatString: +0.0"%";-0.0"%";0.0"%"
+		displayFolder: 7 Seasonality and Eid
+		lineageTag: fddad244-15ee-5d19-ac66-f979f75874cb
+
+	/// Lower 95% confidence limit of the Eid effect.
+	measure 'Eid Effect Low %' = CALCULATE ( MAX ( analysis_eid_effects[effect_low_pct] ), KEEPFILTERS ( analysis_eid_effects[is_main_spec] = TRUE () ) )
+		formatString: +0.0"%";-0.0"%";0.0"%"
+		displayFolder: 7 Seasonality and Eid
+		lineageTag: a2d7f259-77c0-5b72-934d-9fc9337ce53c
+
+	/// Upper 95% confidence limit of the Eid effect.
+	measure 'Eid Effect High %' = CALCULATE ( MAX ( analysis_eid_effects[effect_high_pct] ), KEEPFILTERS ( analysis_eid_effects[is_main_spec] = TRUE () ) )
+		formatString: +0.0"%";-0.0"%";0.0"%"
+		displayFolder: 7 Seasonality and Eid
+		lineageTag: c5518147-c068-5c56-98ad-8d2236a15a1a
+
+	/// Months by which the macro driver leads remittances (lag slicer).
+	measure 'Selected Lag' = SELECTEDVALUE ( param_lag[Lag (months)], 0 )
+		formatString: 0
+		displayFolder: 8 Macro sensitivity
+		lineageTag: d03abaf7-5ba3-52c1-8c9f-080723abddd9
+
+	/// 12-month log change of US$ remittances × 100 (≈ %).
+	measure 'Remittance Growth (log pts)' = AVERAGE ( fact_pk_monthly[remit_dlog12] )
+		formatString: #,0.0
+		displayFolder: 8 Macro sensitivity
+		lineageTag: f963e46b-8575-5390-8456-1aefaf5d83d7
+
+	/// 12-month log change × 100 of the selected driver, the chosen number of months earlier.
+	measure 'Lagged Driver (log pts)' =
+			VAR i = MAX ( dim_date[month_index] ) - [Selected Lag]
+			VAR d = SELECTEDVALUE ( analysis_lag_correlation[driver], "PKR depreciation" )
+			RETURN
+			    IF (
+			        HASONEVALUE ( dim_date[month_index] ),
+			        CALCULATE (
+			            IF ( d = "PKR depreciation", MAX ( fact_pk_monthly[fx_dlog12] ), MAX ( fact_pk_monthly[cpi_dlog12] ) ),
+			            REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ),
+			            dim_date[month_index] = i
+			        )
+			    )
+		formatString: #,0.0
+		displayFolder: 8 Macro sensitivity
+		lineageTag: 5836683f-eaf5-503f-b64b-ffd8561f8b4a
+
+	/// Pearson r between remittance growth and the lagged driver, calculated live for the selected period (sample from Aug 2009, as in notebook 04).
+	measure 'Correlation at Selected Lag' =
+			VAR k = [Selected Lag]
+			VAR startIdx = 2009 * 12 + 8
+			VAR t =
+			    FILTER (
+			        ADDCOLUMNS (
+			            CALCULATETABLE ( VALUES ( dim_date[month_index] ), dim_date[month_index] - k >= startIdx ),
+			            "@y", CALCULATE ( MAX ( fact_pk_monthly[remit_dlog12] ) ),
+			            "@x", [Lagged Driver (log pts)]
+			        ),
+			        NOT ISBLANK ( [@y] ) && NOT ISBLANK ( [@x] )
+			    )
+			VAR n = COUNTROWS ( t )
+			VAR mx = AVERAGEX ( t, [@x] )
+			VAR my = AVERAGEX ( t, [@y] )
+			VAR sxy = SUMX ( t, ( [@x] - mx ) * ( [@y] - my ) )
+			VAR sxx = SUMX ( t, POWER ( [@x] - mx, 2 ) )
+			VAR syy = SUMX ( t, POWER ( [@y] - my, 2 ) )
+			RETURN IF ( n >= 12, DIVIDE ( sxy, SQRT ( sxx * syy ) ) )
+		formatString: 0.00
+		displayFolder: 8 Macro sensitivity
+		lineageTag: e9312fb8-53bf-58ed-ac69-e21a616dade3
+
+	/// Correlation at each lag, main specification (notebook 04).
+	measure 'Lag Correlation r' = CALCULATE ( MAX ( analysis_lag_correlation[r] ), KEEPFILTERS ( analysis_lag_correlation[is_main_spec] = TRUE () ) )
+		formatString: 0.00
+		displayFolder: 8 Macro sensitivity
+		lineageTag: 21805f90-7dde-50cd-a65b-88f1c1fe3ca8
+
+	/// Newey–West p-value at each lag, main specification (notebook 04).
+	measure 'Lag Correlation p (HAC)' = CALCULATE ( MAX ( analysis_lag_correlation[p_hac] ), KEEPFILTERS ( analysis_lag_correlation[is_main_spec] = TRUE () ) )
+		formatString: 0.000
+		displayFolder: 8 Macro sensitivity
+		lineageTag: f7eaa473-50a8-5bb5-87e9-21d0209b2e13
+
+	/// 36-month rolling correlation of remittance growth with PKR depreciation.
+	measure 'Rolling Correlation 36M' = AVERAGE ( fact_rolling_correlation[rolling_r_36m] )
+		formatString: 0.00
+		displayFolder: 8 Macro sensitivity
+		lineageTag: 817a816c-da7e-5b14-978d-06836cc7a295
+
+	/// Macro stability of Pakistan, 0–100: PC1 of growth rates, inflation and ratios; higher = healthier. Latest year in the selection. It does not measure living standards.
+	measure 'Economic Health Index' =
+			VAR y = CALCULATE ( MAX ( fact_pca_scores[year] ), NOT ISBLANK ( fact_pca_scores[ehi_0_100] ) )
+			RETURN CALCULATE ( MAX ( fact_pca_scores[ehi_0_100] ), fact_pca_scores[year] = y )
+		formatString: 0.0
+		displayFolder: 9 Economic Health Index
+		lineageTag: a601eb36-40c0-556e-9e93-60c7f30c9a22
+
+	/// Long-run development index, 0–100: PC1 of all screened indicators with levels. Mostly a time trend, so it is not called health.
+	measure 'Development Index' =
+			VAR y = CALCULATE ( MAX ( fact_pca_scores[year] ), NOT ISBLANK ( fact_pca_scores[dev_index_0_100] ) )
+			RETURN CALCULATE ( MAX ( fact_pca_scores[dev_index_0_100] ), fact_pca_scores[year] = y )
+		formatString: 0.0
+		displayFolder: 9 Economic Health Index
+		lineageTag: 720513ec-0ffb-549b-86cd-1cda73f727d7
+
+	/// Bar colour: blue pushes the index up, red pushes it down.
+	measure 'Loading Colour' = IF ( [Loading] < 0, "#ec4647", "#257de0" )
+		isHidden
+		displayFolder: 9 Economic Health Index
+		lineageTag: 06b5a988-aa1a-52c5-8e46-45489baf9035
+
+	/// Variance explained by the principal component(s) in context, %.
+	measure 'Explained Variance %' = SUM ( pca_variance[explained_variance_pct] )
+		formatString: 0.0"%"
+		displayFolder: 9 Economic Health Index
+		lineageTag: 9b30bc56-4eb1-53de-bd25-600c47974012
+
+	/// Cumulative variance explained up to the component in context, %.
+	measure 'Cumulative Variance %' = MAX ( pca_variance[cumulative_variance_pct] )
+		formatString: 0.0"%"
+		displayFolder: 9 Economic Health Index
+		lineageTag: 44208d04-9f26-59ee-b6a2-27c60e2331c7
+
+	/// Loading of the indicator on the component in context.
+	measure Loading = SUM ( pca_loadings[loading] )
+		formatString: 0.000
+		displayFolder: 9 Economic Health Index
+		lineageTag: 28436721-6611-574d-8697-3164febbafdb
+
+	/// Macro balances that enter the PCA of the health index after all screens.
+	measure 'Indicators Kept' = CALCULATE ( COUNTROWS ( pca_features ), KEEPFILTERS ( pca_features[kept_final] = TRUE () ) )
+		formatString: #,0
+		displayFolder: 9 Economic Health Index
+		lineageTag: e9c3986c-3b5c-53ad-8e06-f8978fab0240
+
+	/// World Bank indicators available for Pakistan before screening.
+	measure 'Indicators Screened' = COUNTROWS ( pca_features )
+		formatString: #,0
+		displayFolder: 9 Economic Health Index
+		lineageTag: 7936e5c5-66e2-5e02-9d95-357522d0f08b
+
+	/// Model chosen in the slicer; by default the one with the lowest error and bias together.
+	measure 'Forecast Model' =
+			SELECTEDVALUE (
+			    analysis_forecast_accuracy[model],
+			    CALCULATE ( MAX ( analysis_forecast_accuracy[model] ), REMOVEFILTERS ( analysis_forecast_accuracy ), analysis_forecast_accuracy[is_preferred] = TRUE () )
+			)
+		displayFolder: A Forecast
+		lineageTag: 6d8d6ea5-4717-5a19-9df1-6025e8230023
+
+	/// Actual monthly remittances for the forecast chart, US$ million.
+	measure 'Actual Remittances (monthly)' = IF ( MAX ( dim_date[month_index] ) <= CALCULATE ( [Last Actual Month Index], REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ) ), [Total Remittances] )
+		formatString: #,0
+		displayFolder: A Forecast
+		lineageTag: 23640e07-ab01-5481-8098-3ec57c9e066c
+
+	/// Point forecast of the selected model, US$ million.
+	measure Forecast =
+			VAR md = [Forecast Model]
+			RETURN CALCULATE ( SUM ( fact_forecast[yhat_usd_mn] ), fact_forecast[model] = md, fact_forecast[run] = "forecast" )
+		formatString: #,0
+		displayFolder: A Forecast
+		lineageTag: 6aecb3d1-4336-5f93-b846-302faf7a933c
+
+	/// Lower 80% limit of the selected model, US$ million; meaningful for a single month only (limits do not add up).
+	measure 'Forecast Low 80' =
+			VAR md = [Forecast Model]
+			RETURN CALCULATE ( SUM ( fact_forecast[lo80_usd_mn] ), fact_forecast[model] = md, fact_forecast[run] = "forecast" )
+		formatString: #,0
+		displayFolder: A Forecast
+		lineageTag: e7cb0f5e-ae06-526e-9d9d-bdf3ed3b590a
+
+	/// Upper 80% limit of the selected model, US$ million; meaningful for a single month only (limits do not add up).
+	measure 'Forecast High 80' =
+			VAR md = [Forecast Model]
+			RETURN CALCULATE ( SUM ( fact_forecast[hi80_usd_mn] ), fact_forecast[model] = md, fact_forecast[run] = "forecast" )
+		formatString: #,0
+		displayFolder: A Forecast
+		lineageTag: 5da95b80-3367-5dd1-87de-5a5f4061c260
+
+	/// Lower 95% limit of the selected model, US$ million; meaningful for a single month only (limits do not add up).
+	measure 'Forecast Low 95' =
+			VAR md = [Forecast Model]
+			RETURN CALCULATE ( SUM ( fact_forecast[lo95_usd_mn] ), fact_forecast[model] = md, fact_forecast[run] = "forecast" )
+		formatString: #,0
+		displayFolder: A Forecast
+		lineageTag: d14162a7-a5bb-5dc3-aaa9-394e425c836a
+
+	/// Upper 95% limit of the selected model, US$ million; meaningful for a single month only (limits do not add up).
+	measure 'Forecast High 95' =
+			VAR md = [Forecast Model]
+			RETURN CALCULATE ( SUM ( fact_forecast[hi95_usd_mn] ), fact_forecast[model] = md, fact_forecast[run] = "forecast" )
+		formatString: #,0
+		displayFolder: A Forecast
+		lineageTag: 3d174773-8087-5700-976a-584a8aa75e04
+
+	/// Hold-out prediction of the selected model, US$ million.
+	measure 'Backtest Forecast' =
+			VAR md = [Forecast Model]
+			RETURN CALCULATE ( SUM ( fact_forecast[yhat_usd_mn] ), fact_forecast[model] = md, fact_forecast[run] = "backtest" )
+		formatString: #,0
+		displayFolder: A Forecast
+		lineageTag: 98365d75-75be-55f8-9f1e-85411b7c073c
+
+	/// Actual months plus point forecasts for the remaining months, US$ billion (fiscal-year totals).
+	measure 'Actual + Forecast (US$ bn)' = DIVIDE ( [Total Remittances] + [Forecast], 1000 )
+		formatString: #,0.0
+		displayFolder: A Forecast
+		lineageTag: 113aa397-ff41-56de-8ff7-d76c210f574c
+
+	/// Mean absolute percentage error of the selected model on the 24-month hold-out, %.
+	measure 'Forecast MAPE %' =
+			VAR md = [Forecast Model]
+			RETURN CALCULATE ( MAX ( analysis_forecast_accuracy[mape_pct] ), REMOVEFILTERS ( analysis_forecast_accuracy ), analysis_forecast_accuracy[model] = md )
+		formatString: 0.0"%"
+		displayFolder: A Forecast
+		lineageTag: d41a8e08-2edd-5691-9fa9-60f26770e263
+
+	/// Headline for the overview page.
+	measure 'Title Headline' =
+			"Workers' remittances reached US$ " & FORMAT ( [Latest FY Remittances (US$ bn)], "0.0" ) & " bn in " & [Latest FY Label] & " ("
+			    & FORMAT ( [Latest FY YoY %], "+0.0;-0.0" ) & "% on the year before)"
+		displayFolder: B Dynamic titles
+		lineageTag: 625622af-1bb3-5d1d-92fd-c059bf8bdc50
+
+	/// Insight title for the corridor page; follows the period slicer.
+	measure 'Title Corridors' =
+			[Top Corridor] & " is the largest corridor; the top three send " & FORMAT ( [Top-3 Share %], "0" ) & "% of remittances (HHI "
+			    & FORMAT ( [HHI], "#,0" ) & ")"
+		displayFolder: B Dynamic titles
+		lineageTag: 9a9a4e25-f425-54f9-88f6-6b66c170498d
+
+	/// Insight title for the peer page; follows the metric and year slicers.
+	measure 'Title Peers' =
+			"Pakistan ranks #" & CALCULATE ( [Rank among Peers], REMOVEFILTERS ( dim_country ) ) & " of 6 on "
+			    & SELECTEDVALUE ( dim_metric[metric_name], "Remittances, % of GDP" ) & " (1 = best)"
+		displayFolder: B Dynamic titles
+		lineageTag: 1b744e07-0b4f-5981-9b8c-26efcb6d589f
+
+	/// Insight title for the sensitivity page; follows the lag and driver slicers.
+	measure 'Title Sensitivity' =
+			"At a lag of " & [Selected Lag] & " month(s), remittance growth and "
+			    & SELECTEDVALUE ( analysis_lag_correlation[driver], "PKR depreciation" ) & " have r = " & FORMAT ( [Correlation at Selected Lag], "0.00" )
+		displayFolder: B Dynamic titles
+		lineageTag: 88224e26-a50f-5fd6-8b2b-eb6113c7008d
+
+	/// Insight title for the forecast page.
+	measure 'Title Forecast' =
+			VAR fy = CALCULATE ( MAX ( dim_fy[fy_end_year] ), REMOVEFILTERS ( dim_fy ) )
+			RETURN
+			    [Forecast Model] & " projects US$ "
+			        & FORMAT ( CALCULATE ( [Actual + Forecast (US$ bn)], REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), dim_fy[fy_end_year] = fy ), "0.0" )
+			        & " bn for " & CALCULATE ( MAX ( dim_fy[fy_label] ), REMOVEFILTERS ( dim_fy ), dim_fy[fy_end_year] = fy )
+			        & " (hold-out error " & FORMAT ( [Forecast MAPE %], "0.0" ) & "%)"
+		displayFolder: B Dynamic titles
+		lineageTag: 7cc3678d-663a-5391-ad1c-810c1a242723
+
+	/// Insight title for the scorecard page.
+	measure 'Title Scorecard' =
+			[KPIs On Track] & " of " & COUNTROWS ( ALL ( dim_kpi ) ) & " indicators are on track, " & [KPIs On Watch] & " need watching and "
+			    & [KPIs On Alert] & " are on alert"
+		displayFolder: B Dynamic titles
+		lineageTag: 6c6cae95-2ca1-56a4-9cae-f8f5d83125ae
+
+	/// Corridor remittances in the latest complete fiscal year of the selection, US$ billion.
+	measure 'Latest FY Corridor (US$ bn)' =
+			VAR k = [Latest FY Key]
+			RETURN
+			    CALCULATE ( [Corridor Remittances (US$ bn)], REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), dim_fy[fy_end_year] = k )
+		formatString: #,0.0
+		displayFolder: C Report helpers
+		lineageTag: d772b021-b4b3-5aa7-ba45-c522d3f1d4db
+
+	/// Insight title for the corridor ranking on the overview page.
+	measure 'Title Top Corridor' =
+			VAR k = [Latest FY Key]
+			RETURN
+			    CALCULATE ( [Top Corridor] & " leads; top three corridors = " & FORMAT ( [Top-3 Share %], "0" ) & "%", REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), dim_fy[fy_end_year] = k )
+			        & " (" & [Latest FY Label] & ")"
+		displayFolder: C Report helpers
+		lineageTag: 0d4bba26-3f3b-5a14-bde6-bb020de584d3
+
+	/// Selected IMF WEO metric for Pakistan, actual years (solid line).
+	measure 'Pakistan Actual' = CALCULATE ( [WEO Actual], REMOVEFILTERS ( dim_country ), dim_country[iso3] = "PAK" )
+		formatString: #,0.0
+		displayFolder: C Report helpers
+		lineageTag: 7f00fe97-363d-5fe9-bbb4-953230cee3b3
+
+	/// Selected IMF WEO metric for Pakistan, projected years (dashed line).
+	measure 'Pakistan Projection' = CALCULATE ( [WEO Projection], REMOVEFILTERS ( dim_country ), dim_country[iso3] = "PAK" )
+		formatString: #,0.0
+		displayFolder: C Report helpers
+		lineageTag: 4e573422-89f1-5bd6-ae9c-34ed0256974f
+
+	/// Selected IMF WEO metric for South Asia Composite, actual years (solid line).
+	measure 'South Asia Composite Actual' = CALCULATE ( [WEO Actual], REMOVEFILTERS ( dim_country ), dim_country[iso3] = "PEER_COMPOSITE" )
+		formatString: #,0.0
+		displayFolder: C Report helpers
+		lineageTag: 84f4150d-01c5-581c-a982-0365e3198833
+
+	/// Selected IMF WEO metric for South Asia Composite, projected years (dashed line).
+	measure 'South Asia Composite Projection' = CALCULATE ( [WEO Projection], REMOVEFILTERS ( dim_country ), dim_country[iso3] = "PEER_COMPOSITE" )
+		formatString: #,0.0
+		displayFolder: C Report helpers
+		lineageTag: f0c8bdde-8292-51ea-a8f9-04a09c916ade
+
+	/// Insight title for the IMF outlook page; follows the metric slicer.
+	measure 'Title Outlook' =
+			VAR p = CALCULATE ( [WEO Avg 2026-31], REMOVEFILTERS ( dim_country ), dim_country[iso3] = "PAK" )
+			VAR c = CALCULATE ( [WEO Avg 2026-31], REMOVEFILTERS ( dim_country ), dim_country[iso3] = "PEER_COMPOSITE" )
+			RETURN
+			    SELECTEDVALUE ( dim_metric[metric_name], "Real GDP growth, % (IMF)" ) & ": Pakistan averages " & FORMAT ( p, "0.0" ) & " in 2026-31, the South Asia composite "
+			        & FORMAT ( c, "0.0" )
+		displayFolder: C Report helpers
+		lineageTag: 5b4df15a-ac84-551b-92f8-cce384365688
+
+	/// Insight title for the Economic Health Index chart.
+	measure 'Title EHI' =
+			VAR hi = MAXX ( TOPN ( 1, ALL ( fact_pca_scores ), fact_pca_scores[ehi_0_100], DESC ), fact_pca_scores[year] )
+			VAR lo = MAXX ( TOPN ( 1, ALL ( fact_pca_scores ), fact_pca_scores[ehi_0_100], ASC ), fact_pca_scores[year] )
+			RETURN "Economic health peaked in " & hi & " and was lowest in " & lo
+		displayFolder: C Report helpers
+		lineageTag: 1109c2b9-7432-5fe4-83ed-f37c5e606816
+
+	/// Insight title for the development index chart.
+	measure 'Title Development' =
+			VAR t = ALL ( fact_pca_scores[year], fact_pca_scores[dev_index_0_100] )
+			VAR ups =
+			    COUNTROWS (
+			        FILTER (
+			            t,
+			            VAR y = fact_pca_scores[year]
+			            VAR prior_year = FILTER ( t, fact_pca_scores[year] = y - 1 )
+			            RETURN NOT ISEMPTY ( prior_year ) && fact_pca_scores[dev_index_0_100] > MAXX ( prior_year, fact_pca_scores[dev_index_0_100] )
+			        )
+			    )
+			RETURN "Long-run development rose in " & ups & " of " & COUNTROWS ( t ) - 1 & " years: a trend, not health"
+		displayFolder: C Report helpers
+		lineageTag: bf4747b6-412f-5dbf-bd04-1cc431bc822a
+
+	/// Insight title for the scree chart.
+	measure 'Title PCA' =
+			[Indicators Kept] & " of " & FORMAT ( [Indicators Screened], "#,0" ) & " indicators kept; PC1 explains "
+			    & FORMAT ( CALCULATE ( [Explained Variance %], pca_variance[component_num] = 1 ), "0" ) & "% of their variance"
+		displayFolder: C Report helpers
+		lineageTag: d87f66ba-d0f1-5dcd-add0-214cdabb098e
+
+	/// Insight title for the remittances-to-GDP chart.
+	measure 'Title % GDP' =
+			VAR f = CALCULATE ( [Remittances % GDP], REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_year ), dim_country[iso3] = "PAK", dim_year[year] = 2000 )
+			VAR l = CALCULATE ( [Remittances % GDP], REMOVEFILTERS ( dim_country ), REMOVEFILTERS ( dim_year ), dim_country[iso3] = "PAK" )
+			RETURN "Remittances grew from " & FORMAT ( f, "0.0" ) & "% to " & FORMAT ( l, "0.0" ) & "% of GDP since 2000"
+		displayFolder: C Report helpers
+		lineageTag: eed361c0-d3e1-5145-892d-2fc56e8be68f
+
+	/// Insight title for the Eid effect chart.
+	measure 'Title Eid' =
+			VAR b = CALCULATE ( [Eid Effect %], REMOVEFILTERS ( analysis_eid_effects ), analysis_eid_effects[regressor] = "pre_fitr" )
+			VAR a = CALCULATE ( [Eid Effect %], REMOVEFILTERS ( analysis_eid_effects ), analysis_eid_effects[regressor] = "post_fitr" )
+			RETURN "Remittances run " & FORMAT ( b, "+0;-0" ) & "% before Eid-ul-Fitr and " & FORMAT ( a, "+0;-0" ) & "% after it"
+		displayFolder: C Report helpers
+		lineageTag: b9860fc8-e6e8-5647-b091-393882439735
+
+	/// Width of the 95% interval, US$ million (single month).
+	measure 'Forecast Band 95 Width' = [Forecast High 95] - [Forecast Low 95]
+		formatString: #,0
+		isHidden
+		displayFolder: C Report helpers
+		lineageTag: b00980f7-53fa-50f6-b059-566e20677338
+
+	/// Value of one indicator for one country and year (World Bank, OWID or IMF); for the drill-through page.
+	measure 'Indicator Value' =
+			VAR code = SELECTEDVALUE ( dim_indicator[indicator_code] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( code ) && HASONEVALUE ( dim_country[iso3] ) && HASONEVALUE ( dim_year[year] ),
+			        COALESCE ( MAX ( fact_macro_annual[value] ), MAX ( fact_weo[value] ) )
+			    )
+		formatString: #,0.00
+		displayFolder: C Report helpers
+		lineageTag: 05eaf05b-07ff-5729-8669-d84f01568b7d
+
+	/// Title of the drill-through page: shows the corridor and country passed to it.
+	measure 'Drill Title' =
+			VAR c = IF ( ISFILTERED ( dim_corridor[corridor] ), SELECTEDVALUE ( dim_corridor[corridor], "several corridors" ), "all corridors" )
+			VAR k = IF ( ISFILTERED ( dim_country[country] ), SELECTEDVALUE ( dim_country[country], "several countries" ), "Pakistan and peers" )
+			RETURN "Time series for " & c & " | " & k
+		displayFolder: C Report helpers
+		lineageTag: 34621154-4592-5d9a-9c4a-35c984ad58f6
+
+	/// Latest data months, for the About page.
+	measure 'Data As Of' =
+			"Remittances to " & CALCULATE ( [Last Actual Month], REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ) ) & "; CPI and exchange rate to "
+			    & CALCULATE ( [Last Macro Month], REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ) )
+		displayFolder: C Report helpers
+		lineageTag: f8265099-f20f-536a-a23e-bca04adae889
+
+	/// Sum of the monthly point forecasts in the period, US$ billion.
+	measure 'Forecast FY (US$ bn)' = DIVIDE ( [Forecast], 1000 )
+		formatString: #,0.0
+		displayFolder: C Report helpers
+		lineageTag: 7fdd1b79-6f09-5d50-941a-9536817f33b0
+
+	/// Mean percentage error of the model in context on the hold-out, %; negative = forecasts too low.
+	measure 'Model Bias %' = MAX ( analysis_forecast_accuracy[bias_pct] )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: C Report helpers
+		lineageTag: 127111de-1a13-54ff-a6e8-051573aa2834
+
+	/// Hold-out error of the model in context, %.
+	measure 'Model MAPE %' = MAX ( analysis_forecast_accuracy[mape_pct] )
+		formatString: 0.0"%"
+		displayFolder: C Report helpers
+		lineageTag: 70d751bc-6242-5485-9355-feed8449e661
+
+	/// Indicator passed by drill-through (default: remittances, % of GDP) for the country and year in context.
+	measure 'Indicator or Default' = IF ( SELECTEDVALUE ( dim_metric[dataset], "World Bank / OWID" ) = "IMF WEO", [WEO Value], [Metric Value] )
+		formatString: #,0.0
+		displayFolder: C Report helpers
+		lineageTag: 4b557aca-d067-5735-b670-cb6261175a5c
+
+	/// Title of the indicator chart on the drill-through page.
+	measure 'Title Drill Indicator' = SELECTEDVALUE ( dim_metric[metric_name], "Remittances, % of GDP" )
+		displayFolder: C Report helpers
+		lineageTag: 72b446d6-e174-5621-bbe1-04ddb95effcd
+
+	/// Name and unit of the selected indicator, for axis titles and subtitles.
+	measure 'Selected Metric' = SELECTEDVALUE ( dim_metric[metric_name], "Remittances, % of GDP" )
+		displayFolder: C Report helpers
+		lineageTag: a676b1c9-33b3-5ef8-acf9-158641e8040c
+
+	/// Short unit of the selected indicator, for axis titles.
+	measure 'Selected Unit' =
+			VAR u = SELECTEDVALUE ( dim_metric[unit], "% of GDP" )
+			RETURN SWITCH ( u, "annual %", "% per year", "constant 2021 int'l $", "Intl. $ (2021)", "LCU per US$, 2000 = 100", "2000 = 100", u )
+		displayFolder: C Report helpers
+		lineageTag: 3094e6ef-e6b5-5210-b4e8-e23c95d71a10
+
+	/// Title of the small multiples; follows the metric slicer.
+	measure 'Title Multiples' = [Selected Metric] & ": one panel per country, same scale"
+		displayFolder: C Report helpers
+		lineageTag: d42f9b5a-f917-5386-adb7-07f601eb3192
+
+	/// Title of the slope chart; follows the metric slicer.
+	measure 'Title Slope' =
+			VAR y = CALCULATE ( MAX ( fact_macro_annual[year] ), REMOVEFILTERS (), fact_macro_annual[indicator_code] = "BX.TRF.PWKR.DT.GD.ZS" )
+			RETURN [Selected Metric] & ": change from 2000 to " & y
+		displayFolder: C Report helpers
+		lineageTag: c4f5f522-9c54-5362-92f8-1cbe10b57389
+
+	/// Insight title for the outlook gap chart; follows the metric slicer.
+	measure 'Title Outlook Gap' =
+			VAR p = CALCULATE ( [WEO Avg 2026-31], REMOVEFILTERS ( dim_country ), dim_country[iso3] = "PAK" )
+			VAR c = CALCULATE ( [WEO Avg 2026-31], REMOVEFILTERS ( dim_country ), dim_country[iso3] = "PEER_COMPOSITE" )
+			RETURN
+			    "Pakistan is projected " & FORMAT ( ABS ( p - c ), "0.0" ) & IF ( p < c, " below", " above" ) & " the composite on average"
+		displayFolder: C Report helpers
+		lineageTag: 3c109d0b-66fe-53a6-aca9-2ef8db2f0833
+
+	/// Insight title for the hold-out test chart.
+	measure 'Title Backtest' =
+			VAR t = FILTER ( ADDCOLUMNS ( VALUES ( dim_date[date_key] ), "@a", [Actual Remittances (monthly)], "@f", [Backtest Forecast] ), NOT ISBLANK ( [@f] ) && NOT ISBLANK ( [@a] ) )
+			RETURN
+			    [Forecast Model] & " was too low in " & COUNTROWS ( FILTER ( t, [@f] < [@a] ) ) + 0 & " of the last " & COUNTROWS ( t ) & " known months"
+		displayFolder: C Report helpers
+		lineageTag: 6881c97e-7894-5633-b761-4547e34d831c
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 8ff98769-5707-592a-9104-e24b24d7364a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+	partition _Measures = calculated
+		mode: import
+		source = DATATABLE ( "Placeholder", STRING, { { "" } } )

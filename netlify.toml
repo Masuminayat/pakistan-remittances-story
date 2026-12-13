@@ -1,0 +1,15 @@
+# Every push to main publishes project/web as it is: the page is built and tested before the commit, so there is no build step.
+[build]
+  publish = "project/web"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

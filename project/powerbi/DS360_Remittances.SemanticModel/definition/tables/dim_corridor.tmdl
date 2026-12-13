@@ -1,0 +1,173 @@
+/// Every SBP remittance corridor (canonical name) with hierarchy and map location. Key: corridor.
+table dim_corridor
+	lineageTag: c3c92c32-a062-57c2-a55e-c9fc1b66c0ff
+
+	/// Canonical SBP corridor name (raw spelling variants mapped, see raw_names).
+	column corridor
+		dataType: string
+		isKey
+		lineageTag: e77230c0-bbbf-5fd1-8ab9-9fe73194487a
+		summarizeBy: none
+		sourceColumn: corridor
+		sortByColumn: sort_order
+
+	/// Parent group for members (EU, Other GCC, UAE); blank for top level.
+	column parent_corridor
+		dataType: string
+		lineageTag: f2fb11c9-ca03-59cc-8c7a-9548f39a7af8
+		summarizeBy: none
+		sourceColumn: parent_corridor
+
+	/// Hierarchy level: total, cash, encashment, group, country, sub-region.
+	column level
+		dataType: string
+		lineageTag: 98c3a1d7-bfaf-565e-931e-cef073808a65
+		summarizeBy: none
+		sourceColumn: level
+
+	/// True for corridors that sum exactly to the SBP cash total (no double counting).
+	column is_top_level
+		dataType: boolean
+		lineageTag: c41cde87-c1d5-5fbb-a16d-cc163e9d3c47
+		summarizeBy: none
+		sourceColumn: is_top_level
+
+	/// First month with data.
+	column first_month
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 1a61fdd1-b8c4-5f3a-9696-cff37cb9ea87
+		summarizeBy: none
+		sourceColumn: first_month
+
+	/// Last month with data.
+	column last_month
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: e51a065c-ed2d-5aa2-8307-60f6a3fcad5d
+		summarizeBy: none
+		sourceColumn: last_month
+
+	/// Raw SBP spellings mapped to this canonical name.
+	column raw_names
+		dataType: string
+		isHidden
+		lineageTag: 33517403-2353-5ce9-bb53-c3d3e41dbb28
+		summarizeBy: none
+		sourceColumn: raw_names
+
+	/// Parent if any, else the corridor itself.
+	column corridor_group
+		dataType: string
+		lineageTag: 3caee4a0-7399-56f4-8b0d-abc114d63bf0
+		summarizeBy: none
+		sourceColumn: corridor_group
+
+	/// ISO 3166-1 alpha-3 code (or aggregate id: SAS, PEER_COMPOSITE, G505, G400, G200, G001).
+	column iso3
+		dataType: string
+		lineageTag: 6368914e-6517-5496-80d4-2f4750911be2
+		summarizeBy: none
+		sourceColumn: iso3
+
+	/// Broad host region (GCC, Europe, North America, Asia-Pacific, Africa, Other).
+	column region
+		dataType: string
+		lineageTag: 5fb269d7-d936-5028-9419-3033771e3fa9
+		summarizeBy: none
+		sourceColumn: region
+
+	/// Longitude of the Natural Earth 1:50m label point.
+	column lon
+		dataType: double
+		dataCategory: Longitude
+		lineageTag: 8e30b412-651f-5c2a-86d2-a27a1c09de8d
+		summarizeBy: none
+		sourceColumn: lon
+
+	/// Latitude of the Natural Earth 1:50m label point.
+	column lat
+		dataType: double
+		dataCategory: Latitude
+		lineageTag: c046d2fd-3ece-55a9-902d-aeb46b884c06
+		summarizeBy: none
+		sourceColumn: lat
+
+	/// Drawn on the flow map (non-overlapping located set: top-level countries + EU/Other GCC members).
+	column map_include
+		dataType: boolean
+		lineageTag: c1360bcc-b99d-5db2-8553-ea460927a3bb
+		summarizeBy: none
+		sourceColumn: map_include
+
+	/// Display order.
+	column sort_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b2d63806-8637-5dac-b9f6-5a350eb62a1b
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	/// Fixed display colour from src/style.py (Pakistan #257de0 everywhere).
+	column color_hex
+		dataType: string
+		lineageTag: 4f4b4ff1-1e47-52b8-8c9a-377276087bae
+		summarizeBy: none
+		sourceColumn: color_hex
+
+	/// Legend label: the corridor if it has its own colour, else 'All other corridors' (drawn in one grey).
+	column chart_group
+		dataType: string
+		lineageTag: 69228107-5a3b-5fc3-b1b3-b6e028f264b8
+		summarizeBy: none
+		sourceColumn: chart_group
+		sortByColumn: chart_order
+
+	/// Legend order of chart_group.
+	column chart_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 110e6d99-04b3-5ab4-8c77-488e13a43195
+		summarizeBy: none
+		sourceColumn: chart_order
+
+	/// Bubble on the dashboard map: EU members together, other Gulf states together, every other country alone.
+	column map_group
+		dataType: string
+		lineageTag: 53e6c914-1ee9-5d89-9a95-112958e7032d
+		summarizeBy: none
+		sourceColumn: map_group
+
+	/// Colour group of the map bubble (same colours as chart_group).
+	column map_legend
+		dataType: string
+		lineageTag: a3bf821b-a819-5a12-8a9f-721661529f8e
+		summarizeBy: none
+		sourceColumn: map_legend
+
+	/// Longitude of the map bubble (EU: Germany; Other GCC: Kuwait).
+	column map_lon
+		dataType: double
+		lineageTag: 583e258c-d221-5352-bf0a-1ce5064ba7a0
+		summarizeBy: none
+		sourceColumn: map_lon
+
+	/// Latitude of the map bubble (EU: Germany; Other GCC: Kuwait).
+	column map_lat
+		dataType: double
+		lineageTag: b17c9e4b-2f36-51ee-b837-7f8fd86a8071
+		summarizeBy: none
+		sourceColumn: map_lat
+
+	partition dim_corridor = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\data\processed\dim_corridor.csv"), [Delimiter = ",", Columns = 21, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"corridor", type text}, {"parent_corridor", type text}, {"level", type text}, {"is_top_level", type logical}, {"first_month", type date}, {"last_month", type date}, {"raw_names", type text}, {"corridor_group", type text}, {"iso3", type text}, {"region", type text}, {"lon", type number}, {"lat", type number}, {"map_include", type logical}, {"sort_order", Int64.Type}, {"color_hex", type text}, {"chart_group", type text}, {"chart_order", Int64.Type}, {"map_group", type text}, {"map_legend", type text}, {"map_lon", type number}, {"map_lat", type number}}, "en-US")
+				in
+				    Typed

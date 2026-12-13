@@ -1,0 +1,104 @@
+/// Traffic-light KPIs: bounds, rule text and benchmark source (src/kpi.py). Key: kpi_id.
+table dim_kpi
+	lineageTag: fb8f654d-1956-57c3-81ff-a415d42b4bbd
+
+	/// KPI identifier.
+	column kpi_id
+		dataType: string
+		isKey
+		lineageTag: fb22dcee-8a5b-507d-b954-1418e1556bdd
+		summarizeBy: none
+		sourceColumn: kpi_id
+
+	/// KPI display name.
+	column kpi_name
+		dataType: string
+		lineageTag: c25a93b1-734a-5a37-831b-6d8d01027f2e
+		summarizeBy: none
+		sourceColumn: kpi_name
+		sortByColumn: sort_order
+
+	/// Display order.
+	column sort_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fe4a315c-68d4-582f-8b03-24484682908e
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	/// Unit of measure.
+	column unit
+		dataType: string
+		lineageTag: 3fa67f9e-9ca6-5982-9a4a-641d300f8884
+		summarizeBy: none
+		sourceColumn: unit
+
+	/// Lower bound of the 'good' band (blank = none).
+	column good_min
+		dataType: double
+		lineageTag: 835bbed4-6c41-517e-88a5-14c8a5128482
+		summarizeBy: none
+		sourceColumn: good_min
+
+	/// Upper bound of the 'good' band (blank = none).
+	column good_max
+		dataType: double
+		lineageTag: 25678037-b4f9-52ef-a7df-6dc2340f35c4
+		summarizeBy: none
+		sourceColumn: good_max
+
+	/// Lower bound of the 'warning' band (blank = none).
+	column warn_min
+		dataType: double
+		lineageTag: 342b2842-031a-5c7c-9ae2-79182f578d3f
+		summarizeBy: none
+		sourceColumn: warn_min
+
+	/// Upper bound of the 'warning' band (blank = none).
+	column warn_max
+		dataType: double
+		lineageTag: 4a2d1a10-9e52-583b-be50-03cdc6fef68a
+		summarizeBy: none
+		sourceColumn: warn_max
+
+	/// Threshold rule in words.
+	column rule_text
+		dataType: string
+		lineageTag: 62932565-06f0-5df5-983e-9ca5b74f9099
+		summarizeBy: none
+		sourceColumn: rule_text
+
+	/// One-line reason the KPI is on the scorecard.
+	column why_it_matters
+		dataType: string
+		lineageTag: df945fa8-3230-55c5-a37e-8c4a857d24e0
+		summarizeBy: none
+		sourceColumn: why_it_matters
+
+	/// Source of the benchmark.
+	column benchmark_source
+		dataType: string
+		lineageTag: 7d3951f9-75c9-5656-8a3b-32ee280a2ec6
+		summarizeBy: none
+		sourceColumn: benchmark_source
+
+	/// Decimals used when displaying the KPI.
+	column decimals
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8608e089-09d5-582b-844a-f00448b5df71
+		summarizeBy: none
+		sourceColumn: decimals
+
+	partition dim_kpi = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\data\processed\dim_kpi.csv"), [Delimiter = ",", Columns = 12, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"kpi_id", type text}, {"kpi_name", type text}, {"sort_order", Int64.Type}, {"unit", type text}, {"good_min", type number}, {"good_max", type number}, {"warn_min", type number}, {"warn_max", type number}, {"rule_text", type text}, {"why_it_matters", type text}, {"benchmark_source", type text}, {"decimals", Int64.Type}}, "en-US")
+				in
+				    Typed

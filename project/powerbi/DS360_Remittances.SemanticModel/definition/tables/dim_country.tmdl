@@ -1,0 +1,97 @@
+/// Pakistan, peers, aggregates/composites and corridor host countries. Key: iso3.
+table dim_country
+	lineageTag: 0f2703c4-6bcd-5bb0-8da9-ac375bdb183a
+
+	/// ISO 3166-1 alpha-3 code (or aggregate id: SAS, PEER_COMPOSITE, G505, G400, G200, G001).
+	column iso3
+		dataType: string
+		isKey
+		lineageTag: 88ea7c75-e086-5ece-b6b7-84fa2e474d3d
+		summarizeBy: none
+		sourceColumn: iso3
+
+	/// Display name.
+	column country
+		dataType: string
+		lineageTag: eb57b770-41eb-5142-8e42-6fec73abe6ca
+		summarizeBy: none
+		sourceColumn: country
+		sortByColumn: sort_order
+
+	/// Pakistan / Peer / Aggregate / Host corridor.
+	column role
+		dataType: string
+		lineageTag: 6bf01862-b7a4-53df-b356-14db5ede6085
+		summarizeBy: none
+		sourceColumn: role
+
+	/// IMF WEO analytical group (from the WEO Country Group Composition sheet).
+	column imf_region
+		dataType: string
+		lineageTag: 3b0391ea-747f-5e4d-a2d3-49d491c15246
+		summarizeBy: none
+		sourceColumn: imf_region
+
+	/// Display order.
+	column sort_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1562a120-cebf-5ec0-8245-097cb4113213
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	/// World Bank region (PAK from WB metadata; SAS membership verified in the audit).
+	column wb_region
+		dataType: string
+		lineageTag: 06d4d750-2fc6-5ddd-a0e5-df6958c3521f
+		summarizeBy: none
+		sourceColumn: wb_region
+
+	/// Note on the WB region (PAK is not in the WB SAS aggregate).
+	column wb_region_note
+		dataType: string
+		lineageTag: ce20e382-d0ab-5988-9cbb-9c348add8831
+		summarizeBy: none
+		sourceColumn: wb_region_note
+
+	/// Longitude of the Natural Earth 1:50m label point.
+	column lon
+		dataType: double
+		dataCategory: Longitude
+		lineageTag: 6535155e-6171-5a54-9ec0-21c4b69d7c4b
+		summarizeBy: none
+		sourceColumn: lon
+
+	/// Latitude of the Natural Earth 1:50m label point.
+	column lat
+		dataType: double
+		dataCategory: Latitude
+		lineageTag: 905dc380-87ba-5a61-aa73-cddea3acaf09
+		summarizeBy: none
+		sourceColumn: lat
+
+	/// Fixed display colour from src/style.py (Pakistan #257de0 everywhere).
+	column color_hex
+		dataType: string
+		lineageTag: c006f803-5d63-569f-9bd0-8ec0407cc713
+		summarizeBy: none
+		sourceColumn: color_hex
+
+	/// True for Pakistan.
+	column is_pakistan
+		dataType: boolean
+		lineageTag: 2c9965a9-8f54-5906-a4bf-9c923b9a28c5
+		summarizeBy: none
+		sourceColumn: is_pakistan
+
+	partition dim_country = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\data\processed\dim_country.csv"), [Delimiter = ",", Columns = 11, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"iso3", type text}, {"country", type text}, {"role", type text}, {"imf_region", type text}, {"sort_order", Int64.Type}, {"wb_region", type text}, {"wb_region_note", type text}, {"lon", type number}, {"lat", type number}, {"color_hex", type text}, {"is_pakistan", type logical}}, "en-US")
+				in
+				    Typed

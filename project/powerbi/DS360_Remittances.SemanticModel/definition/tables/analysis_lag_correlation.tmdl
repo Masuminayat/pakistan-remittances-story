@@ -1,0 +1,79 @@
+/// Q4 lag correlations with HAC p-values. Grain: driver × specification × lag.
+table analysis_lag_correlation
+	lineageTag: ca03e39c-c401-5c4d-8553-290050414a68
+
+	/// Macro driver correlated with remittance growth.
+	column driver
+		dataType: string
+		lineageTag: 55ea0d50-2d56-5d62-b72e-e1aa0d45bb26
+		summarizeBy: none
+		sourceColumn: driver
+
+	/// Specification (sample start / window / transformation).
+	column spec
+		dataType: string
+		lineageTag: 74c1c42c-b9ab-5b78-91be-b633f8b304a8
+		summarizeBy: none
+		sourceColumn: spec
+
+	/// True for the specification quoted in the text.
+	column is_main_spec
+		dataType: boolean
+		lineageTag: eb58b564-9a06-5986-8612-4a983df6d360
+		summarizeBy: none
+		sourceColumn: is_main_spec
+
+	/// Months by which the driver leads remittances (0–6).
+	column lag_months
+		dataType: int64
+		formatString: 0
+		lineageTag: 97e658ba-e330-5e7a-a60f-4dff511a12a2
+		summarizeBy: none
+		sourceColumn: lag_months
+
+	/// Pearson correlation.
+	column r
+		dataType: double
+		lineageTag: ee4ed9de-5dc8-516b-89bc-7da6c0ac209c
+		summarizeBy: none
+		sourceColumn: r
+
+	/// OLS slope (log points of remittance growth per log point of the driver).
+	column slope
+		dataType: double
+		lineageTag: aa2d6f19-6112-5a1f-bf98-5fd5e92c7f36
+		summarizeBy: none
+		sourceColumn: slope
+
+	/// p-value of the slope with Newey–West (HAC, 12 lags) standard errors.
+	column p_hac
+		dataType: double
+		lineageTag: 4df4216b-ba46-512e-a6e8-0d947045a778
+		summarizeBy: none
+		sourceColumn: p_hac
+
+	/// Number of observations.
+	column n
+		dataType: int64
+		formatString: 0
+		lineageTag: ce799126-84fd-5fdf-9d10-97d41cc04c9b
+		summarizeBy: none
+		sourceColumn: n
+
+	/// p_hac below 0.05.
+	column significant_5pct
+		dataType: boolean
+		lineageTag: 0b2c362d-570a-5e0e-9d35-34b5e5c3eb78
+		summarizeBy: none
+		sourceColumn: significant_5pct
+
+	partition analysis_lag_correlation = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\data\processed\analysis_lag_correlation.csv"), [Delimiter = ",", Columns = 9, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"driver", type text}, {"spec", type text}, {"is_main_spec", type logical}, {"lag_months", Int64.Type}, {"r", type number}, {"slope", type number}, {"p_hac", type number}, {"n", Int64.Type}, {"significant_5pct", type logical}}, "en-US")
+				in
+				    Typed

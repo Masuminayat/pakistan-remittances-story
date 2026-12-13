@@ -1,0 +1,41 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["ProjectRoot", "dim_date", "dim_fy", "dim_year", "dim_country", "dim_corridor", "dim_indicator", "fact_remit_monthly", "fact_remit_fy", "fact_remit_concentration_monthly", "fact_remit_concentration_fy", "fact_pk_monthly", "fact_macro_annual", "fact_weo", "fact_forecast", "fact_pca_scores", "pca_loadings", "pca_features", "pca_variance", "fact_seasonality_monthly", "fact_rolling_correlation", "analysis_eid_effects", "analysis_lag_correlation", "analysis_forecast_accuracy", "analysis_forecast_candidates", "dim_metric", "dim_kpi"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table _Measures
+ref table dim_date
+ref table dim_fy
+ref table dim_year
+ref table dim_country
+ref table dim_corridor
+ref table dim_indicator
+ref table fact_remit_monthly
+ref table fact_remit_fy
+ref table fact_remit_concentration_monthly
+ref table fact_remit_concentration_fy
+ref table fact_pk_monthly
+ref table fact_macro_annual
+ref table fact_weo
+ref table fact_forecast
+ref table fact_pca_scores
+ref table pca_loadings
+ref table pca_features
+ref table pca_variance
+ref table fact_seasonality_monthly
+ref table fact_rolling_correlation
+ref table analysis_eid_effects
+ref table analysis_lag_correlation
+ref table analysis_forecast_accuracy
+ref table analysis_forecast_candidates
+ref table dim_metric
+ref table dim_kpi
+ref table param_lag

@@ -1,0 +1,96 @@
+/// FY sums of fact_remit_monthly. Grain: fy_end_year × corridor.
+table fact_remit_fy
+	lineageTag: 508cb4e9-a595-5924-bb45-1e390f003d36
+
+	/// Pakistan fiscal year identified by its ending calendar year (FY2025-26 → 2026).
+	column fy_end_year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 00c2ae56-6600-530c-a00d-1b8284feeed6
+		summarizeBy: none
+		sourceColumn: fy_end_year
+
+	/// Canonical SBP corridor name (raw spelling variants mapped, see raw_names).
+	column corridor
+		dataType: string
+		isHidden
+		lineageTag: 72693664-a05c-5d57-ad15-fe6118159507
+		summarizeBy: none
+		sourceColumn: corridor
+
+	/// Hierarchy level: total, cash, encashment, group, country, sub-region.
+	column level
+		dataType: string
+		isHidden
+		lineageTag: 37c5dd3a-6e55-576f-bc98-6f1f1f0d2ff5
+		summarizeBy: none
+		sourceColumn: level
+
+	/// Workers' remittances, US$ million.
+	column value_usd_mn
+		dataType: double
+		isHidden
+		lineageTag: f384f067-53cc-5487-8a8a-1e7a1d0cb098
+		summarizeBy: none
+		sourceColumn: value_usd_mn
+
+	/// Months summed into the FY value.
+	column n_months
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: eb768c40-a5b5-54d1-bf23-a63b4c069c4a
+		summarizeBy: none
+		sourceColumn: n_months
+
+	/// True for corridors that sum exactly to the SBP cash total (no double counting).
+	column is_top_level
+		dataType: boolean
+		isHidden
+		lineageTag: ba426e78-f149-5f73-b378-65732f7abd24
+		summarizeBy: none
+		sourceColumn: is_top_level
+
+	/// FY has all 12 months.
+	column is_complete_fy
+		dataType: boolean
+		isHidden
+		lineageTag: 3dca2572-b319-5cf8-a989-2cf6ecbd15dd
+		summarizeBy: none
+		sourceColumn: is_complete_fy
+
+	/// Corridor value / SBP cash total × 100 (top-level corridors sum to 100%).
+	column share_of_cash_pct
+		dataType: double
+		isHidden
+		lineageTag: 917316e2-f545-5e53-9378-90da0079f2bc
+		summarizeBy: none
+		sourceColumn: share_of_cash_pct
+
+	/// Year-on-year % change vs the same month a year earlier: (x_t / x_{t−12} − 1) × 100; NaN if base is 0/missing.
+	column yoy_pct
+		dataType: double
+		isHidden
+		lineageTag: 0b66deb8-5276-5eee-92b8-6c581bc0a9b4
+		summarizeBy: none
+		sourceColumn: yoy_pct
+
+	/// Rank of the top-level corridor in the FY (1 = largest).
+	column rank_in_fy
+		dataType: double
+		isHidden
+		lineageTag: 2415a8c2-01a3-5451-9d1e-1f41dd232bac
+		summarizeBy: none
+		sourceColumn: rank_in_fy
+
+	partition fact_remit_fy = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\data\processed\fact_remit_fy.csv"), [Delimiter = ",", Columns = 10, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"fy_end_year", Int64.Type}, {"corridor", type text}, {"level", type text}, {"value_usd_mn", type number}, {"n_months", Int64.Type}, {"is_top_level", type logical}, {"is_complete_fy", type logical}, {"share_of_cash_pct", type number}, {"yoy_pct", type number}, {"rank_in_fy", type number}}, "en-US")
+				in
+				    Typed

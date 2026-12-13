@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pakistan's remittances and South Asia: a data story</title>
+<meta name="description" content="Where Pakistan's remittances come from, what moves them, and how Pakistan compares with its neighbours. An interactive data story with official data.">
+<meta name="theme-color" content="#0e3d7e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230e3d7e'/%3E%3Cpath d='M2 12l4-3 3 1 5-7' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/palette.css">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha384-AFNp2MtSm5/oZbEs/J19F/Ah57MEiVsoed8nE3fq2Wnccdl1u/EkyJ9XKKU8rt7+" crossorigin="anonymous"></script>
+<script defer src="js/core.js"></script>
+<script defer src="js/charts.js"></script>
+<script defer src="js/story.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the story</a>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Pakistanis abroad sent home US$&nbsp;41.6&nbsp;billion in <span class="nw">FY2025-26</span></h1>
+    <p class="dek">That is 38 times the amount of <span class="nw">FY2000-01</span>. The World Bank puts personal remittances at 9.9% of GDP in 2025. Where does the money come from, what moves it, and how does Pakistan compare with its neighbours?</p>
+  </div>
+  <svg id="hero-line" class="hero-line" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"></svg>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <div class="wrap">
+    <a href="#growth">Growth</a><a href="#corridors">Who sends it</a><a href="#eid">Eid</a><a href="#rupee">The rupee</a><a href="#peers">Neighbours</a><a href="#outlook">IMF outlook</a><a href="#index">One index</a><a href="#forecast">Forecast</a><a href="#dashboard">Dashboard</a><a href="#method">Method</a>
+  </div>
+</nav>
+
+<main id="main">
+<noscript><p class="wrap notice">The charts need JavaScript. The text and its numbers are complete without it.</p></noscript>
+<p class="wrap notice" id="load-error" role="alert" hidden></p>
+
+<section id="growth">
+  <div class="wrap prose">
+    <p class="question">Question 1: How have remittances grown since 2000?</p>
+    <h2>From US$&nbsp;1.1&nbsp;billion to US$&nbsp;41.6&nbsp;billion</h2>
+  </div>
+  <div class="wrap scrolly" data-chart="trend">
+    <div class="sticky">
+      <figure>
+        <h3>Remittances over the last 12 months, US$ billion</h3>
+        <div class="plot" id="trend" role="img" aria-label="Line chart. The 12-month total of remittances rises from 2000, jumps during COVID-19, falls in the 2022-23 currency crisis and then reaches a new high."></div>
+        <details class="data"><summary>Show the data as a table</summary></details>
+        <figcaption>Source: State Bank of Pakistan (SBP), Workers' Remittances. Pakistan's fiscal year runs from July to June.</figcaption>
+      </figure>
+    </div>
+    <div class="steps">
+      <div class="step" data-step="0"><p>Since <span class="nw">FY2000-01</span>, remittances have grown by 15.7% a year on average. The line adds up the last 12 months, so the swings inside each year disappear.</p></div>
+      <div class="step" data-step="1"><p>COVID-19 did not stop the money. The 12-month total <strong>rose 30%</strong> between March 2020 and June 2021.</p></div>
+      <div class="step" data-step="2"><p>The currency crisis did. After its peak in April 2022, the 12-month total <strong>fell 18%</strong>, to US$&nbsp;25.8&nbsp;billion in September 2023.</p></div>
+      <div class="step" data-step="3"><p>Then it recovered. In the 12 months to October 2026, remittances reached US$&nbsp;43.4&nbsp;billion. Only 3 fiscal years since 2000 ended lower than the year before: <span class="nw">FY2003-04</span>, <span class="nw">FY2016-17</span> and <span class="nw">FY2022-23</span>.</p></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <figure>
+      <h3>Remittances grew faster than the economy: 1.1% of GDP in 2000, 9.9% in 2025</h3>
+      <p class="sub">Personal remittances received, % of GDP</p>
+      <div class="plot short" id="gdpshare" role="img" aria-label="Line chart of Pakistan's remittances as a share of GDP, with the World Bank South Asia aggregate for comparison."></div>
+      <details class="data"><summary>Show the data as a table</summary></details>
+      <figcaption>Source: World Bank, World Development Indicators. The World Bank's South Asia aggregate does not include Pakistan. World Bank and SBP totals differ slightly because one counts calendar years and the other fiscal years.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="corridors">
+  <div class="wrap prose">
+    <p class="question">Question 2: Which countries send the money?</p>
+    <h2>Three places send 60% of it</h2>
+  </div>
+  <div class="wrap scrolly wide" data-chart="flow">
+    <div class="sticky">
+      <figure>
+        <h3 id="flow-title">Remittances to Pakistan by country</h3>
+        <p class="sub">A wider line means more money. Hover over a circle for the amount.</p>
+        <div class="controls">
+          <button type="button" id="flow-play" class="play">Play</button>
+          <label for="flow-year">Fiscal year <output id="flow-label"></output></label>
+          <input type="range" id="flow-year" step="1">
+        </div>
+        <div class="plot" id="flow" role="img" aria-label="World map with lines from host countries to Pakistan. The widest lines start in Saudi Arabia, the United Arab Emirates and the United Kingdom."></div>
+        <details class="data"><summary>Show the data as a table</summary></details>
+        <figcaption>Source: SBP, Workers' Remittances by country; positions from Natural Earth. EU members and the smaller Gulf states are drawn one by one. "Other countries" has no position, so it is not on the map.</figcaption>
+      </figure>
+    </div>
+    <div class="steps">
+      <div class="step" data-step="0"><p>In <span class="nw">FY2000-01</span>, the Gulf sent 68% of all remittances. The total was still small.</p></div>
+      <div class="step" data-step="1"><p>Europe became a main source. The UK and the EU together gained 18 percentage points of the total between <span class="nw">FY2000-01</span> and <span class="nw">FY2025-26</span>. Part of the EU's jump in <span class="nw">FY2019-20</span> comes from a new SBP method.</p></div>
+      <div class="step" data-step="2"><p>In <span class="nw">FY2025-26</span>, Saudi Arabia sent US$&nbsp;9.8&nbsp;billion, the UAE 8.8 and the UK 6.3. Use the slider or Play to see every year.</p></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <figure>
+      <h3>The Gulf still leads, but its share fell from 68% to 54%</h3>
+      <p class="sub">Share of all remittances by corridor, %</p>
+      <div class="plot" id="shares" role="img" aria-label="Line chart of corridor shares by fiscal year. The shares of the UK and the EU rise; the shares of the smaller Gulf states and the USA fall."></div>
+      <details class="data"><summary>Show the data as a table</summary></details>
+      <figcaption>Source: SBP. The Gulf is Saudi Arabia, the UAE and the other GCC states. SBP added new countries to the list in July 2018 and changed how it assigns the country in July 2019, so part of the jumps around those dates comes from the method, not from migrants.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="eid">
+  <div class="wrap prose">
+    <p class="question">Question 3: When in the year does the money come?</p>
+    <h2>Families get more before Eid, and less after it</h2>
+    <p>The Islamic calendar is shorter than the solar one, so Eid comes about 11 days earlier each year. The marked cells move up through the months, and many of the strongest months sit next to them.</p>
+  </div>
+  <div class="wrap">
+    <figure>
+      <h3>The month before Eid-ul-Fitr was above its trend in 19 of 22 years</h3>
+      <p class="sub">Difference from the 12-month trend, %. Blue is above the trend, red is below. F = Eid-ul-Fitr, A = Eid-ul-Adha</p>
+      <div class="plot tall" id="heat" role="img" aria-label="Heatmap of monthly remittances against trend, one row per fiscal year and one column per month, with the months of both Eids marked."></div>
+      <details class="data"><summary>Show the data as a table</summary></details>
+      <figcaption>Source: SBP. Eid dates follow the Umm al-Qura calendar; Eid in Pakistan can be a day later. "The month before" is the month that holds most of the 30 days before Eid.</figcaption>
+    </figure>
+    <figure>
+      <h3>The month before Eid-ul-Fitr brings about 14% more than usual</h3>
+      <p class="sub">Effect of the 30 days before and after each Eid, % (dot = estimate, line = 95% interval)</p>
+      <div class="plot short" id="eidfx" role="img" aria-label="Dot chart with intervals. Remittances are higher before both Eids and lower after them."></div>
+      <details class="data"><summary>Show the data as a table</summary></details>
+      <figcaption>Source: SBP data; regression by this project with one effect for each calendar month, January 2005 to April 2026. The effect is for a month that lies fully inside the 30 days.</figcaption>
+    </figure>
+  </div>
+  <div class="wrap prose"><p>After Eid-ul-Fitr the flow drops by about 9%. So part of the Eid money is probably money sent early, not extra money.</p></div>
+</section>
+
+<section id="rupee">
+  <div class="wrap prose">
+    <p class="question">Question 4: Do a weaker rupee and inflation move remittances?</p>
+    <h2>A falling rupee did not bring more dollars home</h2>
+    <p>When the rupee falls, each dollar buys more at home. That could attract more remittances. The data shows the opposite.</p>
+  </div>
+  <div class="wrap scrolly" data-chart="scatter">
+    <div class="sticky">
+      <figure>
+        <h3 id="scatter-title">Rupee depreciation and remittance growth</h3>
+        <p class="sub">One dot per month. Both axes show the change over 12 months in log points (close to %)</p>
+        <div class="plot" id="scatter" role="img" aria-label="Scatter plot of rupee depreciation against remittance growth. The cloud slopes down, mostly because of the months of the 2022-23 currency crisis."></div>
+        <details class="data"><summary>Show the data as a table</summary></details>
+        <figcaption>Source: SBP remittances and PKR/US$ monthly averages, August 2009 to October 2026. Correlation does not prove a cause.</figcaption>
+      </figure>
+    </div>
+    <div class="steps">
+      <div class="step" data-step="0"><p>In months when the rupee lost more value, remittances in dollars grew less. The correlation is <strong>−0.51</strong>.</p></div>
+      <div class="step" data-step="1"><p>Much of this comes from one crisis. From July 2022 to September 2023, official inflows were on average about 22% lower than the model expects. For part of that time the exchange rate was tightly controlled and a black market for dollars grew (IMF, 2023), so some money may have used informal channels such as hundi. Our data cannot show this. With a longer window, January 2022 to December 2023, the gap is 19%.</p></div>
+      <div class="step" data-step="2"><p>Before 2020 there is almost no link. The correlation is −0.17, too weak to separate from chance.</p></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <figure>
+      <h3 id="lag-title">Correlation when the driver moves first</h3>
+      <p class="sub">Correlation with remittance growth, by months between the two. Dark bars are significant at 5%</p>
+      <div class="controls">
+        <label for="lag-driver">Driver</label>
+        <select id="lag-driver"></select>
+      </div>
+      <div class="plot short" id="lags" role="img" aria-label="Bar chart of the correlation at lags of zero to six months for the chosen driver."></div>
+      <details class="data"><summary>Show the data as a table</summary></details>
+      <figcaption>Source: SBP remittances, PKR/US$ and consumer prices; significance from Newey–West errors with 12 lags.</figcaption>
+    </figure>
+    <figure>
+      <h3>The link changes over time: from −0.87 to 0.41</h3>
+      <p class="sub">Correlation of remittance growth and rupee depreciation in a moving 36-month window</p>
+      <div class="plot short" id="rolling" role="img" aria-label="Line chart of the 36-month rolling correlation. It is positive around 2018 and strongly negative after 2022."></div>
+      <details class="data"><summary>Show the data as a table</summary></details>
+      <figcaption>Source: SBP remittances and PKR/US$ monthly averages.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="peers">
+  <div class="wrap prose">
+    <p class="question">Question 5: How does Pakistan compare with its neighbours and Egypt?</p>
+    <h2>Pakistan depends on remittances more than India or Bangladesh, and less than Nepal</h2>
+    <p>Pakistan ranks 3rd of six countries by remittances as a share of GDP, and 5th by income per person.</p>
+  </div>
+  <div class="wrap">
+    <figure>
+      <h3 id="bubble-title">Income and remittances</h3>
+      <p class="sub">Across: GDP per person, PPP, constant 2021 international $ (log scale). Up: remittances, % of GDP. Circle area: remittances in US$</p>
+      <div class="controls">
+        <button type="button" id="bubble-play" class="play">Play</button>
+        <label for="bubble-year">Year <output id="bubble-label"></output></label>
+        <input type="range" id="bubble-year" step="1">
+      </div>
+      <div class="plot tall" id="bubble" role="img" aria-label="Animated bubble chart of six countries, 2000 to 2025. Nepal moves far up; Pakistan moves up slowly; India moves right and stays low."></div>
+      <details class="data"><summary>Show the data as a table</summary></details>
+      <figcaption>Sources: Our World in Data (GDP per capita, PPP); World Bank WDI (remittances).</figcaption>
+    </figure>
+    <figure>
+      <h3>Pakistan is neither the best nor the weakest of the six on any measure</h3>
+      <p class="sub">Score from 0 (weakest of the six countries) to 100 (best). A larger shape is better. The blue outline is Pakistan</p>
+      <div class="controls">
+        <label for="radar-period">Period</label>
+        <select id="radar-period"></select>
+      </div>
+      <div class="radars" id="radar"></div>
+      <details class="data"><summary>Show the data as a table</summary></details>
+      <figcaption>Sources: World Bank WDI; Our World in Data. Each measure is scaled between the lowest and the highest of the six countries. Lower is better for inflation, external debt and currency loss since 2000, so these are turned around. A high remittance share counts as better here because it brings foreign currency, but it is also a dependence. Falling prices in Sri Lanka in 2025 count as "low inflation".</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="outlook">
+  <div class="wrap prose">
+    <p class="question">Question 6: What does the IMF expect until 2031?</p>
+    <h2>The IMF expects Pakistan to grow by 4.2% a year, and its neighbours by 6.5%</h2>
+    <p>This would continue an old pattern: Pakistan grew more slowly than the group in 18 of the 21 years with actual data for both.</p>
+  </div>
+  <div class="wrap">
+    <figure>
+      <h3 id="outlook-title">IMF outlook</h3>
+      <p class="sub" id="outlook-sub">Solid = actual, dashed = IMF projection</p>
+      <div class="controls">
+        <label for="outlook-metric">Indicator</label>
+        <select id="outlook-metric"></select>
+      </div>
+      <div class="plot" id="weo" role="img" aria-label="Line chart of the chosen IMF indicator for Pakistan, the South Asia composite and other countries, 2015 to 2031. Projections are dashed."></div>
+      <details class="data"><summary>Show the data as a table</summary></details>
+      <figcaption>Source: IMF, World Economic Outlook, October 2026. The South Asia composite is our calculation for India, Bangladesh, Sri Lanka and Nepal with the IMF's weighting method; India has the largest weight.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="index">
+  <div class="wrap prose">
+    <p class="question">Question 7: Can 1,498 indicators become one number?</p>
+    <h2>Pakistan's economic health was best in 2006 and worst in 2023</h2>
+    <p>The World Bank publishes 1,498 indicators for Pakistan. Most of them grow with prices and population, so they say little about health. We kept growth rates, inflation, unemployment and ratios such as debt to national income, and removed gaps and near copies. That left 46. Principal component analysis (PCA) then combines what moves together into one index.</p>
+    <p>More growth and more reserves raise the index. More inflation, unemployment and debt lower it.</p>
+  </div>
+  <div class="wrap two">
+    <figure>
+      <h3>The weakest years were 2020, 2022 and 2023</h3>
+      <p class="sub">Economic Health Index, 0 = weakest year, 100 = strongest year</p>
+      <div class="plot short" id="ehi" role="img" aria-label="Line chart of the Economic Health Index from 2000 to 2024. It peaks in 2006 and reaches its lowest point in 2023."></div>
+      <details class="data"><summary>Show the data as a table</summary></details>
+      <figcaption>Source: World Bank WDI; PCA by this project. The index explains 30% of the variation. It shows economic stability, not living standards.</figcaption>
+    </figure>
+    <figure>
+      <h3>Long-run development rose in 23 of 24 years</h3>
+      <p class="sub">Development index with amounts included, 0 = lowest year, 100 = highest year</p>
+      <div class="plot short" id="dev" role="img" aria-label="Line chart of the long-run development index, rising almost every year from 2000 to 2024."></div>
+      <details class="data"><summary>Show the data as a table</summary></details>
+      <figcaption>Source: World Bank WDI; PCA by this project. Longer lives and a larger economy raise this index, but so do larger debts and higher prices. It is a trend, not a measure of health.</figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <figure>
+      <h3>Debt and unemployment pull the index down; investment and saving push it up</h3>
+      <p class="sub">The ten indicators with the largest weight (loading). Blue moves with the index, red against it</p>
+      <div class="plot" id="loadings" role="img" aria-label="Bar chart of the ten indicators with the largest weights in the Economic Health Index, positive and negative."></div>
+      <details class="data"><summary>Show the data as a table</summary></details>
+      <figcaption>Source: World Bank WDI; PCA by this project. A high share of remittances in GDP goes with weak years. That is a link, not a cause.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="forecast">
+  <div class="wrap prose">
+    <p class="question">Looking ahead</p>
+    <h2>Our forecast for <span class="nw">FY2027-28</span> is US$&nbsp;51.5&nbsp;billion</h2>
+    <p>We compared 16 versions of SARIMA, Prophet and other models on the last 24 known months and on older periods. We looked at the size of the errors, and at whether a model is always too low or too high. SARIMA did best: in the last 24 months it missed by 4% on average, Prophet by 13%.</p>
+    <p>Older periods were harder. Over all of them, SARIMA missed by 11% on average when it looked one year ahead. We widened the bands to match those errors.</p>
+  </div>
+  <div class="wrap">
+    <figure>
+      <h3 id="fc-title">Forecast of monthly remittances</h3>
+      <p class="sub">US$ billion per month. Dark band = 80% interval, light band = 95% interval</p>
+      <div class="controls" role="group" aria-label="Forecast model">
+        <button type="button" class="pick" data-model="SARIMA" aria-pressed="true">SARIMA</button>
+        <button type="button" class="pick" data-model="Prophet" aria-pressed="false">Prophet</button>
+      </div>
+      <div class="plot" id="fc" role="img" aria-label="Line chart of actual monthly remittances and the forecast to June 2028 with uncertainty bands."></div>
+      <details class="data"><summary>Show the data as a table</summary></details>
+      <figcaption>Source: SBP data to October 2026; forecast by this project, not an official projection. Both models know the dates of Eid. They cannot foresee a crisis or a policy change.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="dashboard">
+  <div class="wrap prose">
+    <h2>The same data in a Power BI dashboard</h2>
+    <p>The project also has a Power BI report with slicers, drill-through and traffic lights. These are its pages.</p>
+  </div>
+  <div class="wrap gallery">
+    <figure>
+      <a id="shot-link" href="img/pbi_01_home.webp"><img id="shot" src="img/pbi_01_home.webp" width="1327" height="746" loading="lazy" alt="Power BI page: Home"></a>
+      <figcaption id="shot-caption">Home: the main numbers, the trend and the largest corridors</figcaption>
+    </figure>
+    <div class="thumbs" role="group" aria-label="Choose a dashboard page"></div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap prose">
+    <h2>How it was made, and what it cannot tell you</h2>
+    <p>Python reads the original files, checks and cleans them, and writes one set of tables. The notebooks, the Power BI report and this page all use those tables, and automatic tests compare their numbers.</p>
+    <h3>Limits</h3>
+    <ul>
+      <li>Only money sent through banks and exchange companies is counted. Hundi and hawala are not.</li>
+      <li>The correlations do not prove a cause.</li>
+      <li>SBP counts workers' remittances by fiscal year. The World Bank counts personal remittances by calendar year. We do not mix the two in one chart.</li>
+      <li>SBP's consumer price index changed its base. We join the two series in July 2016.</li>
+      <li>The IMF and the World Bank sometimes publish different values for the same year. We name the source each time.</li>
+      <li>Projections and forecasts are uncertain, and always drawn as dashed lines.</li>
+    </ul>
+    <h3>Data sources</h3>
+    <ul>
+      <li>State Bank of Pakistan: Workers' Remittances by country (Economic Data archive), PKR/US$ monthly averages, and consumer prices from <a href="https://easydata.sbp.org.pk">EasyData</a>.</li>
+      <li>World Bank: <a href="https://databank.worldbank.org/source/world-development-indicators">World Development Indicators</a>.</li>
+      <li>International Monetary Fund: <a href="https://www.imf.org/en/Publications/WEO">World Economic Outlook</a>, October 2026; and, for the exchange-rate controls of 2022 and 2023, the <a href="https://www.imf.org/en/publications/cr/issues/2023/07/17/pakistan-request-for-a-stand-by-arrangement-press-release-staff-report-staff-statement-and-536494">staff report on Pakistan</a>, Country Report 23/260, July 2023.</li>
+      <li><a href="https://ourworldindata.org">Our World in Data</a>: consumer price inflation and GDP per capita, PPP.</li>
+      <li><a href="https://www.naturalearthdata.com">Natural Earth</a>: country positions.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Jihad bil Data</strong>: Zaheem Sajid, Masum Abbas and Asfaar Maham Ghazi</p>
+    <p>DS-360 Data Visualization, Air University Islamabad, Fall 2026. Instructor: Dr. Faiza Qamar</p>
+    <p>Data to October 2026. Charts made with Plotly.js.</p>
+  </div>
+</footer>
+</body>
+</html>

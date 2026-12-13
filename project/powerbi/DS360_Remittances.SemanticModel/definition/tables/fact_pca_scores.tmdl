@@ -1,0 +1,79 @@
+/// Q7 PCA scores (PC1–PC5), the Economic Health Index and the long-run development index. Grain: year.
+table fact_pca_scores
+	lineageTag: 2608510e-16b5-5bf2-b56e-f7d3539d0052
+
+	/// Calendar year.
+	column year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c44d9c8d-2239-560e-966d-75345518dd33
+		summarizeBy: none
+		sourceColumn: year
+
+	/// Score on principal component 1 (standardised indicators).
+	column pc1
+		dataType: double
+		isHidden
+		lineageTag: bf489d12-659a-5619-91a6-f09d5d26b7ee
+		summarizeBy: none
+		sourceColumn: pc1
+
+	/// Score on PC2.
+	column pc2
+		dataType: double
+		isHidden
+		lineageTag: edc2d767-4946-5cf6-85cb-468c4f5f48ba
+		summarizeBy: none
+		sourceColumn: pc2
+
+	/// Score on PC3.
+	column pc3
+		dataType: double
+		isHidden
+		lineageTag: 50422f5c-7642-5665-9345-17088ef930cd
+		summarizeBy: none
+		sourceColumn: pc3
+
+	/// Score on PC4.
+	column pc4
+		dataType: double
+		isHidden
+		lineageTag: 36c145c1-4168-57e3-9c12-d477fe663327
+		summarizeBy: none
+		sourceColumn: pc4
+
+	/// Score on PC5.
+	column pc5
+		dataType: double
+		isHidden
+		lineageTag: 38469057-82b7-593c-abfe-da85dfceec56
+		summarizeBy: none
+		sourceColumn: pc5
+
+	/// Economic Health Index: PC1 of scale-free macro balances, sign set by six anchors (higher = healthier), 0–100 over 2000–2024.
+	column ehi_0_100
+		dataType: double
+		isHidden
+		lineageTag: 690faa7e-f327-5938-a9e5-dcfae2f19e8f
+		summarizeBy: none
+		sourceColumn: ehi_0_100
+
+	/// Long-run development index: PC1 of all screened indicators with levels, 0–100; mostly a time trend, not health.
+	column dev_index_0_100
+		dataType: double
+		isHidden
+		lineageTag: a64160ff-4453-5a31-bec1-0975db273086
+		summarizeBy: none
+		sourceColumn: dev_index_0_100
+
+	partition fact_pca_scores = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\data\processed\fact_pca_scores.csv"), [Delimiter = ",", Columns = 8, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"year", Int64.Type}, {"pc1", type number}, {"pc2", type number}, {"pc3", type number}, {"pc4", type number}, {"pc5", type number}, {"ehi_0_100", type number}, {"dev_index_0_100", type number}}, "en-US")
+				in
+				    Typed
