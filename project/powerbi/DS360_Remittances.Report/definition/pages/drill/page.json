@@ -3,8 +3,8 @@
   "name": "drill",
   "displayName": "Time-series drill-through",
   "displayOption": "FitToPage",
-  "height": 720,
-  "width": 1280,
+  "height": 900,
+  "width": 1600,
   "type": "Drillthrough",
   "visibility": "HiddenInViewMode",
   "filterConfig": {
@@ -18,7 +18,7 @@
                 "Entity": "dim_corridor"
               }
             },
-            "Property": "corridor"
+            "Property": "chart_group"
           }
         },
         "type": "Categorical",
@@ -71,7 +71,7 @@
                 "Entity": "dim_corridor"
               }
             },
-            "Property": "corridor"
+            "Property": "chart_group"
           }
         }
       },
@@ -104,5 +104,120 @@
         }
       }
     ]
-  }
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'bg_drill.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "bg_drill.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#f6f4ee'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "monthly",
+      "target": "annual",
+      "type": "NoFilter"
+    },
+    {
+      "source": "monthly",
+      "target": "tree",
+      "type": "NoFilter"
+    },
+    {
+      "source": "monthly",
+      "target": "country",
+      "type": "NoFilter"
+    },
+    {
+      "source": "annual",
+      "target": "monthly",
+      "type": "NoFilter"
+    },
+    {
+      "source": "annual",
+      "target": "tree",
+      "type": "NoFilter"
+    },
+    {
+      "source": "annual",
+      "target": "country",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tree",
+      "target": "monthly",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tree",
+      "target": "annual",
+      "type": "NoFilter"
+    },
+    {
+      "source": "tree",
+      "target": "country",
+      "type": "NoFilter"
+    },
+    {
+      "source": "country",
+      "target": "monthly",
+      "type": "NoFilter"
+    },
+    {
+      "source": "country",
+      "target": "annual",
+      "type": "NoFilter"
+    },
+    {
+      "source": "country",
+      "target": "tree",
+      "type": "NoFilter"
+    }
+  ]
 }

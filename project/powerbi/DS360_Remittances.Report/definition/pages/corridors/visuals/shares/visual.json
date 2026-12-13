@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "shares",
   "position": {
-    "x": 184,
-    "y": 392,
+    "x": 707,
+    "y": 98,
     "z": 1000,
-    "height": 290,
-    "width": 534,
-    "tabOrder": 12
+    "height": 286,
+    "width": 391,
+    "tabOrder": 11
   },
   "visual": {
     "visualType": "hundredPercentStackedColumnChart",
@@ -93,7 +93,7 @@
             "position": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top'"
+                  "Value": "'Right'"
                 }
               }
             },
@@ -101,6 +101,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8.5D"
                 }
               }
             }

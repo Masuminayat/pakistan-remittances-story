@@ -1,0 +1,338 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "health",
+  "displayName": "Health index & forecast",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1600,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'bg_health.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "bg_health.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#f6f4ee'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "fy",
+      "target": "ehi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy",
+      "target": "dev",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy",
+      "target": "loadings",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy",
+      "target": "fan",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy",
+      "target": "accuracy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy",
+      "target": "model",
+      "type": "NoFilter"
+    },
+    {
+      "source": "model",
+      "target": "accuracy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "model",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ehi",
+      "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ehi",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ehi",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ehi",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ehi",
+      "target": "model",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ehi",
+      "target": "loadings",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ehi",
+      "target": "dev",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ehi",
+      "target": "fan",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ehi",
+      "target": "accuracy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "loadings",
+      "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "loadings",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "loadings",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "loadings",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "loadings",
+      "target": "model",
+      "type": "NoFilter"
+    },
+    {
+      "source": "loadings",
+      "target": "ehi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "loadings",
+      "target": "dev",
+      "type": "NoFilter"
+    },
+    {
+      "source": "loadings",
+      "target": "fan",
+      "type": "NoFilter"
+    },
+    {
+      "source": "loadings",
+      "target": "accuracy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dev",
+      "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dev",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dev",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dev",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dev",
+      "target": "model",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dev",
+      "target": "ehi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dev",
+      "target": "loadings",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dev",
+      "target": "fan",
+      "type": "NoFilter"
+    },
+    {
+      "source": "dev",
+      "target": "accuracy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fan",
+      "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fan",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fan",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fan",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fan",
+      "target": "model",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fan",
+      "target": "ehi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fan",
+      "target": "loadings",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fan",
+      "target": "dev",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fan",
+      "target": "accuracy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "accuracy",
+      "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "accuracy",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "accuracy",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "accuracy",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "accuracy",
+      "target": "model",
+      "type": "NoFilter"
+    },
+    {
+      "source": "accuracy",
+      "target": "ehi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "accuracy",
+      "target": "loadings",
+      "type": "NoFilter"
+    },
+    {
+      "source": "accuracy",
+      "target": "dev",
+      "type": "NoFilter"
+    },
+    {
+      "source": "accuracy",
+      "target": "fan",
+      "type": "NoFilter"
+    }
+  ]
+}

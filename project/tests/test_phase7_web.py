@@ -13,7 +13,7 @@ import pytest
 from src import build_web as W
 from src import style
 from src.common import PEERS
-from src.paths import PROCESSED, RESULTS_JSON, WEB, WEB_DATA
+from src.paths import DOCS, PROCESSED, RESULTS_JSON, WEB, WEB_DATA
 
 TEMPLATE = W.TEMPLATE.read_text(encoding="utf-8")
 HTML = (WEB / "index.html").read_text(encoding="utf-8")
@@ -134,7 +134,8 @@ def test_javascript_uses_the_shared_palette():
 def test_dashboard_pictures_exist():
     js = (WEB / "js" / "story.js").read_text(encoding="utf-8")
     names = re.findall(r'\["(\d\d_[a-z_]+)"', js)
-    assert len(names) == 12
+    assert names == sorted(p.stem[4:] for p in (DOCS / "screenshots").glob("pbi_*.png")) and len(names) == 6       # 5 pages + drill-through
+    assert {p.stem[4:] for p in (WEB / "img").glob("pbi_*.webp")} == set(names)                                    # no pictures of old pages
     for n in names:
         assert (WEB / "img" / f"pbi_{n}.webp").stat().st_size > 10_000
 
@@ -327,10 +328,10 @@ def test_every_table_opens_with_rows(desktop):
 
 def test_gallery_shows_all_pages(desktop):
     buttons = desktop.locator(".thumbs button")
-    assert buttons.count() == 12
-    buttons.nth(9).click()
-    desktop.wait_for_function("(i => i.src.includes('10_forecast') && i.complete && i.naturalWidth > 1000)(document.getElementById('shot'))")
-    assert "Forecast" in desktop.get_attribute("#shot", "alt")
+    assert buttons.count() == 6
+    buttons.nth(4).click()
+    desktop.wait_for_function("(i => i.src.includes('05_health_forecast') && i.complete && i.naturalWidth > 1000)(document.getElementById('shot'))")
+    assert "Health index & forecast" in desktop.get_attribute("#shot", "alt")
 
 
 @pytest.mark.parametrize("width", [390, 320])

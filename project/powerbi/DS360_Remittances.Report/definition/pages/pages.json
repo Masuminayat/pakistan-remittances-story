@@ -1,20 +1,14 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
   "pageOrder": [
-    "home",
-    "scorecard",
-    "trajectory",
+    "overview",
     "corridors",
-    "seasonality",
-    "sensitivity",
-    "peers",
+    "drivers",
     "outlook",
-    "ehi",
-    "forecast",
+    "health",
     "drill",
-    "about",
     "tt_month",
     "tt_kpi"
   ],
-  "activePageName": "home"
+  "activePageName": "overview"
 }

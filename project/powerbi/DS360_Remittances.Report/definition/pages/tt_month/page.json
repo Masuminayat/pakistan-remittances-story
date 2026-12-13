@@ -3,8 +3,8 @@
   "name": "tt_month",
   "displayName": "Tooltip month",
   "displayOption": "ActualSize",
-  "height": 240,
-  "width": 320,
+  "height": 230,
+  "width": 350,
   "type": "Tooltip",
   "visibility": "HiddenInViewMode",
   "pageBinding": {

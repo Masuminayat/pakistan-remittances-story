@@ -1,10 +1,63 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
   "name": "corridors",
-  "displayName": "Corridors and map",
+  "displayName": "Corridors & Eid",
   "displayOption": "FitToPage",
-  "height": 720,
-  "width": 1280,
+  "height": 900,
+  "width": 1600,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'bg_corridors.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "bg_corridors.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#f6f4ee'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
   "visualInteractions": [
     {
       "source": "fy",
@@ -14,6 +67,286 @@
     {
       "source": "fy",
       "target": "hhi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy",
+      "target": "heat",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy",
+      "target": "eid",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy",
+      "target": "profile",
+      "type": "NoFilter"
+    },
+    {
+      "source": "map",
+      "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "map",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "map",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "map",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "map",
+      "target": "hhi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "map",
+      "target": "heat",
+      "type": "NoFilter"
+    },
+    {
+      "source": "map",
+      "target": "eid",
+      "type": "NoFilter"
+    },
+    {
+      "source": "map",
+      "target": "profile",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "map",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "hhi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "heat",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "eid",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "profile",
+      "type": "NoFilter"
+    },
+    {
+      "source": "hhi",
+      "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "hhi",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "hhi",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "hhi",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "hhi",
+      "target": "map",
+      "type": "NoFilter"
+    },
+    {
+      "source": "hhi",
+      "target": "shares",
+      "type": "NoFilter"
+    },
+    {
+      "source": "hhi",
+      "target": "heat",
+      "type": "NoFilter"
+    },
+    {
+      "source": "hhi",
+      "target": "eid",
+      "type": "NoFilter"
+    },
+    {
+      "source": "hhi",
+      "target": "profile",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heat",
+      "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heat",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heat",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heat",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heat",
+      "target": "map",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heat",
+      "target": "shares",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heat",
+      "target": "hhi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heat",
+      "target": "eid",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heat",
+      "target": "profile",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "map",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "shares",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "hhi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "heat",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "profile",
+      "type": "NoFilter"
+    },
+    {
+      "source": "profile",
+      "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "profile",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "profile",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "profile",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "profile",
+      "target": "map",
+      "type": "NoFilter"
+    },
+    {
+      "source": "profile",
+      "target": "shares",
+      "type": "NoFilter"
+    },
+    {
+      "source": "profile",
+      "target": "hhi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "profile",
+      "target": "heat",
+      "type": "NoFilter"
+    },
+    {
+      "source": "profile",
+      "target": "eid",
       "type": "NoFilter"
     }
   ]

@@ -31,9 +31,9 @@
       "color": "#191919"
     },
     "title": {
-      "fontSize": 11,
+      "fontSize": 13,
       "fontFace": "Segoe UI Semibold",
-      "color": "#191919"
+      "color": "#1d2a24"
     },
     "header": {
       "fontSize": 11,
@@ -46,33 +46,21 @@
       "*": {
         "background": [
           {
-            "show": true,
-            "color": {
-              "solid": {
-                "color": "#ffffff"
-              }
-            },
-            "transparency": 0
+            "show": false
           }
         ],
         "border": [
           {
-            "show": true,
-            "color": {
-              "solid": {
-                "color": "#e7e7e7"
-              }
-            },
-            "radius": 4
+            "show": false
           }
         ],
         "title": [
           {
-            "fontSize": 11,
+            "fontSize": 13,
             "fontFamily": "Segoe UI Semibold",
             "fontColor": {
               "solid": {
-                "color": "#191919"
+                "color": "#1d2a24"
               }
             },
             "alignment": "left",
@@ -81,10 +69,10 @@
         ],
         "subTitle": [
           {
-            "fontSize": 9,
+            "fontSize": 10,
             "fontColor": {
               "solid": {
-                "color": "#666666"
+                "color": "#6b7770"
               }
             }
           }
@@ -96,17 +84,31 @@
         ],
         "categoryAxis": [
           {
+            "titleFontSize": 10,
+            "titleColor": {
+              "solid": {
+                "color": "#666666"
+              }
+            },
+            "titleFontFamily": "Segoe UI",
             "labelColor": {
               "solid": {
                 "color": "#666666"
               }
             },
             "gridlineShow": false,
-            "fontSize": 9
+            "fontSize": 10
           }
         ],
         "valueAxis": [
           {
+            "titleFontSize": 10,
+            "titleColor": {
+              "solid": {
+                "color": "#666666"
+              }
+            },
+            "titleFontFamily": "Segoe UI",
             "labelColor": {
               "solid": {
                 "color": "#666666"
@@ -117,12 +119,12 @@
                 "color": "#e7e7e7"
               }
             },
-            "fontSize": 9
+            "fontSize": 10
           }
         ],
         "legend": [
           {
-            "fontSize": 9,
+            "fontSize": 10,
             "labelColor": {
               "solid": {
                 "color": "#666666"
@@ -138,7 +140,7 @@
           {
             "color": {
               "solid": {
-                "color": "#f9f9f9"
+                "color": "#f6f4ee"
               }
             },
             "transparency": 0

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "brand",
   "position": {
-    "x": 6,
-    "y": 10,
+    "x": 12,
+    "y": 18,
     "z": 3000,
-    "height": 78,
-    "width": 156,
+    "height": 84,
+    "width": 216,
     "tabOrder": 901
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "value": "Pakistan's Remittances",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
+                      "fontSize": "13.5pt",
                       "color": "#ffffff",
                       "fontWeight": "bold"
                     }
@@ -37,7 +37,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",
-                      "color": "#b6d5f8"
+                      "color": "#a9c3b6"
                     }
                   }
                 ],

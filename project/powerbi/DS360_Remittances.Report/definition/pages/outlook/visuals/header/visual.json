@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "header",
   "position": {
-    "x": 178,
-    "y": 2,
+    "x": 258,
+    "y": 14,
     "z": 2000,
     "height": 66,
-    "width": 750,
+    "width": 800,
     "tabOrder": 1
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "IMF outlook 2026–2031",
+                    "value": "South Asia & IMF outlook",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "17pt",
-                      "color": "#191919",
+                      "fontSize": "19pt",
+                      "color": "#1d2a24",
                       "fontWeight": "bold"
                     }
                   }
@@ -33,11 +33,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Q6: What does the IMF expect for Pakistan and South Asia over the next five years?",
+                    "value": "Q5: how does Pakistan compare with its neighbours and Egypt?   Q6: what does the IMF expect to 2031?",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#666666"
+                      "fontSize": "10.5pt",
+                      "color": "#5f6a64"
                     }
                   }
                 ],
@@ -55,7 +55,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'IMF outlook 2026–2031 Q6: What does the IMF expect for Pakistan and South Asia over the next five years?'"
+                  "Value": "'South Asia & IMF outlook Q5: how does Pakistan compare with its neighbours and Egypt?   Q6: what does the IMF expect to 2031?'"
                 }
               }
             }

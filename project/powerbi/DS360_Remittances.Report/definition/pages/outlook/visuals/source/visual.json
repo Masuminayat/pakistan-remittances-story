@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "source",
   "position": {
-    "x": 178,
-    "y": 688,
+    "x": 258,
+    "y": 868,
     "z": 2000,
-    "height": 30,
-    "width": 1080,
+    "height": 28,
+    "width": 1308,
     "tabOrder": 800
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Source: IMF World Economic Outlook, October 2026; composite = PPP-weighted India, Bangladesh, Sri Lanka, Nepal (project calculation).",
+                    "value": "Source: World Bank WDI; Our World in Data (GDP per capita, PPP); IMF World Economic Outlook, October 2026; composite = PPP-weighted India, Bangladesh, Sri Lanka and Nepal (project calculation).",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "8pt",
-                      "color": "#666666"
+                      "fontSize": "8.5pt",
+                      "color": "#5f6a64"
                     }
                   }
                 ],
@@ -41,7 +41,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Source: IMF World Economic Outlook, October 2026; composite = PPP-weighted India, Bangladesh, Sri Lanka, Nepal (project calculation).'"
+                  "Value": "'Source: World Bank WDI; Our World in Data (GDP per capita, PPP); IMF World Economic Outlook, October 2026; composite = PPP-weighted India, Bangladesh, Sri Lanka and Nepal (project calculation).'"
                 }
               }
             }

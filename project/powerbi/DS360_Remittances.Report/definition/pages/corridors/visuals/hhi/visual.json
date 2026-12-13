@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "hhi",
   "position": {
-    "x": 730,
-    "y": 484,
+    "x": 1138,
+    "y": 98,
     "z": 1000,
-    "height": 198,
-    "width": 534,
-    "tabOrder": 13
+    "height": 286,
+    "width": 422,
+    "tabOrder": 12
   },
   "visual": {
     "visualType": "lineChart",
@@ -203,7 +203,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Higher = more dependent on a few host countries. New corridors reported from July 2018 lower it slightly'"
+                  "Value": "'Higher = fewer countries matter. Top three: 68% then, 60% now. New corridors reported from July 2018 lower it slightly'"
                 }
               }
             },

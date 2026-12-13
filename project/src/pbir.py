@@ -9,7 +9,7 @@ from .pbi_measures import measures
 
 BASE = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition"
 MEASURES = {x["name"] for x in measures()}
-W, H = 1280, 720
+W, H = 1600, 900                                # page size of the Emerald & Gold design
 
 
 # ------------------------------------------------------------------------------------------------ expressions
@@ -104,7 +104,7 @@ def visual(name, vtype, x, y, w, h, roles: dict | None = None, objects: dict | N
     else:
         cont["title"] = [obj(show=False)]
     if subtitle:
-        cont["subTitle"] = [obj(show=True, text=subtitle, titleWrap=True)]
+        cont["subTitle"] = [obj(show=True, text=measure_expr(subtitle["measure"]) if isinstance(subtitle, dict) else subtitle, titleWrap=True)]
     if not frame:
         cont["background"] = [obj(show=False)]
         cont["border"] = [obj(show=False)]
@@ -153,15 +153,17 @@ def card(name, x, y, w, h, measure: str, label: str, alt: str, size=24, tab=0, c
 
 
 def slicer(name, x, y, w, h, ref: str, label: str, alt: str, default=None, single=True, sync: str | None = None,
-           filters=None, tab=0) -> dict:
-    """Dropdown slicer, optionally with a default selection and a sync group."""
-    t, c = ref[:-1].split("[", 1)
-    o = {"data": [obj(mode="Dropdown")], "header": [obj(show=True, text=label)],
+           filters=None, tab=0, dark=False) -> dict:
+    """Dropdown slicer, optionally with a default selection and a sync group. `dark` = colours for the green sidebar."""
+    c = style.CHROME
+    head, text, box = (c["nav_muted"], "#ffffff", c["selected"]) if dark else (c["sub"], c["title"], c["card"])
+    o = {"data": [obj(mode="Dropdown")], "header": [obj(show=True, text=label, fontColor=color(head), textSize=9.0)],
+         "items": [obj(fontColor=color(text), background=color(box), textSize=10.0)],
          "selection": [obj(singleSelect=single, selectAllCheckboxEnabled=not single)]}
     if default is not None:
         f = filter_in(ref, default if isinstance(default, list) else [default], "x")["filter"]
         o["general"] = [{"properties": {"filter": {"filter": f}}}]
-    return visual(name, "slicer", x, y, w, h, {"Values": [proj(ref, label)]}, o, alt=alt, filters=filters, tab=tab,
+    return visual(name, "slicer", x, y, w, h, {"Values": [proj(ref, label)]}, o, alt=alt, filters=filters, tab=tab, z=2500,
                   sync={"groupName": sync, "fieldChanges": True, "filterChanges": True} if sync else None)
 
 
@@ -183,28 +185,76 @@ def axis(title: str | None = None, show=True, **kw) -> list:
     return [obj(show=show, showAxisTitle=bool(title), **({"titleText": text} if title else {}), **kw)]
 
 
-def button(name, x, y, w, h, text: str, alt: str, link: dict, tab=0) -> dict:
-    """Action button; link = properties of the visualLink object (type, bookmark, ...)."""
+def button(name, x, y, w, h, text: str, alt: str, link: dict, tab=0, dark=False, margin=0) -> dict:
+    """Action button; link = properties of the visualLink object (type, bookmark, ...). `dark` = text on the green sidebar."""
+    c = style.CHROME
+    fill = [obj(show=True), obj({"id": "default"}, fillColor=color(c["sidebar"] if dark else c["card"]), transparency=100.0 if dark else 0.0),
+            obj({"id": "hover"}, fillColor=color(c["selected"] if dark else c["chip"]), transparency=60.0 if dark else 0.0)]
     v = visual(name, "actionButton", x, y, w, h, objects={
         "icon": [obj(show=False)],
-        "text": [obj(show=True), obj({"id": "default"}, text=text, fontSize=9.0, fontColor=color(style.INK["primary"]))],
-        "fill": [obj(show=True), obj({"id": "default"}, fillColor=color(style.INK["surface"])),
-                 obj({"id": "hover"}, fillColor=color(style.SEQ_BLUE[0]))],
-        "outline": [obj(show=True), obj({"id": "default"}, lineColor=color(style.INK["axis"]), weight=1.0)]},
-        alt=alt, z=2500, tab=tab, container={"visualLink": [obj(show=True, **link)]}, frame=False)
+        "text": [obj(show=True), obj({"id": "default"}, text=text, fontSize=9.5, fontColor=color(c["nav"] if dark else c["title"]),
+                                     **({"horizontalAlignment": "left", "leftMargin": margin} if margin else {}))],
+        "fill": fill, "outline": [obj(show=not dark), obj({"id": "default"}, lineColor=color(c["border"]), weight=1.0)]},
+        alt=alt, z=2600, tab=tab, container={"visualLink": [obj(show=True, **link)]}, frame=False)
     v["howCreated"] = "InsertVisualButton"
     return v
+
+
+def live_text(name, x, y, w, h, measure: str, alt: str, size=10.0, hex_: str | None = None, bold=False, tab=0, z=1000, align="left",
+              fill: str | None = None, fill_measure: str | None = None, text_measure: str | None = None, radius=13, filters=None) -> dict:
+    """Text that comes from a measure: an empty shape whose title is the measure (wraps, left-aligned, any size)."""
+    ink = {"solid": {"color": measure_expr(text_measure)}} if text_measure else color(hex_ or style.CHROME["title"])
+    title = obj(show=True, text=measure_expr(measure), titleWrap=True, fontSize=float(size), fontColor=ink, alignment=align,
+                fontFamily="Segoe UI Semibold" if bold else style.FONT)
+    cont = {"title": [title]}
+    if fill or fill_measure:
+        cont["background"] = [obj(show=True, color={"solid": {"color": measure_expr(fill_measure)}} if fill_measure else color(fill), transparency=0.0)]
+        cont["border"] = [obj(show=True, color={"solid": {"color": measure_expr(fill_measure)}} if fill_measure else color(fill), radius=float(radius))]
+    return visual(name, "shape", x, y, w, h, objects={
+        "shape": [obj(tileShape="rectangle")], "fill": [obj(show=False)], "outline": [obj(show=False)]},
+        alt=alt, z=z, tab=tab, frame=False, container=cont, filters=filters)
+
+
+def number(name, x, y, w, h, measure: str, label: str | None, alt: str, size=17.0, hex_: str | None = None, tab=0, align="left", z=1000) -> dict:
+    """One number (new card visual), optionally with a small label above it; both start at the same edge."""
+    c, d = style.CHROME, {"id": "default"}
+    return visual(name, "cardVisual", x, y, w, h, {"Data": [proj(f"[{measure}]", label or measure)]}, {
+        "value": [obj(d, fontSize=float(size), bold=True, fontFamily=style.FONT, fontColor=color(hex_ or c["title"]), horizontalAlignment=align, labelDisplayUnits=1.0)],
+        "label": [obj(d, show=bool(label), **({"position": "aboveValue", "fontSize": 9.0, "fontFamily": style.FONT, "fontColor": color(c["foot"]), "horizontalAlignment": align} if label else {}))],
+        "outline": [obj(d, show=False)], "accentBar": [obj(d, show=False)],
+        "fillCustom": [obj(show=False)],                                        # without a selector, or the card stays white
+        "padding": [obj(d, paddingUniform=0)], "layout": [obj(backgroundShow=False, paddingUniform=0)]},
+        alt=alt, tab=tab, z=z, frame=False)
+
+
+def error_bars(measure: str, low: str, high: str) -> list[dict]:
+    """Error bars of a bar chart from two measures with the absolute lower and upper limits."""
+    rng = {"kind": "ErrorRange", "explicit": {"isRelative": lit(False), "lowerBound": measure_expr(low), "upperBound": measure_expr(high)}}
+    per_bar = {"data": [{"dataViewWildcard": {"matchingOption": 0}}], "metadata": f"_Measures.{measure}"}           # limits differ per bar
+    return [obj(per_bar, errorRange=rng),
+            obj({"metadata": f"_Measures.{measure}"}, enabled=True, barShow=True, barMatchSeriesColor=False, barColor=color(style.INK["primary"]),
+                barWidth=2, markerShow=True, markerSize=8, tooltipShow=True)]
+
+
+def group(name, x, y, w, h, label: str, members: list[dict], z=8000) -> list[dict]:
+    """Hidden group (the info panel). Members get positions relative to the group, as PBIR wants."""
+    g = {"$schema": f"{BASE}/visualContainer/2.0.0/schema.json", "name": name,
+         "position": {"x": x, "y": y, "z": z, "height": h, "width": w, "tabOrder": 950},
+         "visualGroup": {"displayName": label, "groupMode": "ScaleMode"}, "isHidden": True}
+    for v in members:
+        v["parentGroupName"] = name
+    return [g, *members]
 
 
 def event_lines(events: list[tuple], numeric=False) -> list[dict]:
     """Vertical reference lines: the event annotations of a time series. events = (when, label, side); no side = no label."""
     out = []
-    for i, (when, label, *side) in enumerate(events):
+    for i, (when, label, *side) in enumerate(events):                          # side = (left|right[, above])
         val = {"expr": {"Literal": {"Value": f"{when}D" if numeric else f"datetime'{when}T00:00:00'"}}}
         out.append(obj({"id": str(i + 1)}, show=True, displayName=label, value=val, lineColor=color(style.OTHER_GREY),
                        transparency=20.0, style="dashed", dataLabelShow=bool(side), dataLabelText="Name",
                        dataLabelColor=color(style.INK["secondary"]), dataLabelHorizontalPosition=side[0] if side else "left",
-                       dataLabelVerticalPosition="under"))
+                       dataLabelVerticalPosition=side[1] if len(side) > 1 else "under"))
     return out
 
 

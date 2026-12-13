@@ -5,17 +5,39 @@
       "name": "story",
       "displayName": "Story mode",
       "children": [
-        "bm_trajectory",
+        "bm_overview",
         "bm_corridors",
-        "bm_seasonality",
-        "bm_sensitivity",
-        "bm_peers",
+        "bm_drivers",
         "bm_outlook",
-        "bm_ehi"
+        "bm_health"
       ]
     },
     {
-      "name": "bm_forecast"
+      "name": "resets",
+      "displayName": "Reset buttons",
+      "children": [
+        "bm_overview_reset",
+        "bm_corridors_reset",
+        "bm_drivers_reset",
+        "bm_outlook_reset",
+        "bm_health_reset"
+      ]
+    },
+    {
+      "name": "panels",
+      "displayName": "Info panel",
+      "children": [
+        "bm_overview_info",
+        "bm_overview_info_close",
+        "bm_corridors_info",
+        "bm_corridors_info_close",
+        "bm_drivers_info",
+        "bm_drivers_info_close",
+        "bm_outlook_info",
+        "bm_outlook_info_close",
+        "bm_health_info",
+        "bm_health_info_close"
+      ]
     }
   ]
 }

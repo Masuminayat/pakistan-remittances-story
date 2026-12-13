@@ -1,8 +1,383 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
   "name": "outlook",
-  "displayName": "IMF outlook",
+  "displayName": "South Asia & IMF outlook",
   "displayOption": "FitToPage",
-  "height": 720,
-  "width": 1280
+  "height": 900,
+  "width": 1600,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'bg_outlook.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "bg_outlook.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#f6f4ee'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "metric",
+      "target": "growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metric",
+      "target": "second",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metric",
+      "target": "avg",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metric",
+      "target": "six",
+      "type": "NoFilter"
+    },
+    {
+      "source": "metric",
+      "target": "imf",
+      "type": "NoFilter"
+    },
+    {
+      "source": "imf",
+      "target": "growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "imf",
+      "target": "avg",
+      "type": "NoFilter"
+    },
+    {
+      "source": "imf",
+      "target": "multiples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "imf",
+      "target": "ranked",
+      "type": "NoFilter"
+    },
+    {
+      "source": "imf",
+      "target": "six",
+      "type": "NoFilter"
+    },
+    {
+      "source": "imf",
+      "target": "metric",
+      "type": "NoFilter"
+    },
+    {
+      "source": "six",
+      "target": "multiples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "six",
+      "target": "ranked",
+      "type": "NoFilter"
+    },
+    {
+      "source": "six",
+      "target": "growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "six",
+      "target": "second",
+      "type": "NoFilter"
+    },
+    {
+      "source": "six",
+      "target": "avg",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy",
+      "target": "multiples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy",
+      "target": "growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy",
+      "target": "second",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy",
+      "target": "avg",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy",
+      "target": "metric",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy",
+      "target": "imf",
+      "type": "NoFilter"
+    },
+    {
+      "source": "multiples",
+      "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "multiples",
+      "target": "metric",
+      "type": "NoFilter"
+    },
+    {
+      "source": "multiples",
+      "target": "imf",
+      "type": "NoFilter"
+    },
+    {
+      "source": "multiples",
+      "target": "ranked",
+      "type": "NoFilter"
+    },
+    {
+      "source": "multiples",
+      "target": "six",
+      "type": "NoFilter"
+    },
+    {
+      "source": "multiples",
+      "target": "growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "multiples",
+      "target": "second",
+      "type": "NoFilter"
+    },
+    {
+      "source": "multiples",
+      "target": "avg",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "metric",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "imf",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "six",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "second",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "avg",
+      "type": "NoFilter"
+    },
+    {
+      "source": "six",
+      "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "six",
+      "target": "metric",
+      "type": "NoFilter"
+    },
+    {
+      "source": "six",
+      "target": "imf",
+      "type": "NoFilter"
+    },
+    {
+      "source": "growth",
+      "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "growth",
+      "target": "metric",
+      "type": "NoFilter"
+    },
+    {
+      "source": "growth",
+      "target": "imf",
+      "type": "NoFilter"
+    },
+    {
+      "source": "growth",
+      "target": "multiples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "growth",
+      "target": "ranked",
+      "type": "NoFilter"
+    },
+    {
+      "source": "growth",
+      "target": "six",
+      "type": "NoFilter"
+    },
+    {
+      "source": "growth",
+      "target": "second",
+      "type": "NoFilter"
+    },
+    {
+      "source": "growth",
+      "target": "avg",
+      "type": "NoFilter"
+    },
+    {
+      "source": "second",
+      "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "second",
+      "target": "metric",
+      "type": "NoFilter"
+    },
+    {
+      "source": "second",
+      "target": "imf",
+      "type": "NoFilter"
+    },
+    {
+      "source": "second",
+      "target": "multiples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "second",
+      "target": "ranked",
+      "type": "NoFilter"
+    },
+    {
+      "source": "second",
+      "target": "six",
+      "type": "NoFilter"
+    },
+    {
+      "source": "second",
+      "target": "growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "second",
+      "target": "avg",
+      "type": "NoFilter"
+    },
+    {
+      "source": "avg",
+      "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "avg",
+      "target": "metric",
+      "type": "NoFilter"
+    },
+    {
+      "source": "avg",
+      "target": "imf",
+      "type": "NoFilter"
+    },
+    {
+      "source": "avg",
+      "target": "multiples",
+      "type": "NoFilter"
+    },
+    {
+      "source": "avg",
+      "target": "ranked",
+      "type": "NoFilter"
+    },
+    {
+      "source": "avg",
+      "target": "six",
+      "type": "NoFilter"
+    },
+    {
+      "source": "avg",
+      "target": "growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "avg",
+      "target": "second",
+      "type": "NoFilter"
+    }
+  ]
 }

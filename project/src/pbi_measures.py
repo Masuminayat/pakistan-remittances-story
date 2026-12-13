@@ -542,11 +542,10 @@ m(F11, "Title Corridors", """
 [Top Corridor] & " is the largest corridor; the top three send " & FORMAT ( [Top-3 Share %], "0" ) & "% of remittances (HHI "
     & FORMAT ( [HHI], "#,0" ) & ")\"""", None, "Insight title for the corridor page; follows the period slicer.")
 m(F11, "Title Peers", """
-"Pakistan ranks #" & CALCULATE ( [Rank among Peers], REMOVEFILTERS ( dim_country ) ) & " of 6 on "
-    & SELECTEDVALUE ( dim_metric[metric_name], "Remittances, % of GDP" ) & " (1 = best)\"""", None,
-  "Insight title for the peer page; follows the metric and year slicers.")
+"Pakistan ranks #" & CALCULATE ( [Rank (peer year)], REMOVEFILTERS ( dim_country ) ) & " of 6 countries (1 = best)\"""", None,
+  "Insight title for the ranked peer chart; follows the metric and fiscal-year slicers.")
 m(F11, "Title Sensitivity", """
-"At a lag of " & [Selected Lag] & " month(s), remittance growth and "
+IF ( [Selected Lag] = 0, "With no lag", "When the driver leads by " & [Selected Lag] & IF ( [Selected Lag] = 1, " month", " months" ) ) & ", remittance growth and "
     & SELECTEDVALUE ( analysis_lag_correlation[driver], "PKR depreciation" ) & " have r = " & FORMAT ( [Correlation at Selected Lag], "0.00" )""", None,
   "Insight title for the sensitivity page; follows the lag and driver slicers.")
 m(F11, "Title Forecast", """
@@ -624,12 +623,12 @@ RETURN
         COALESCE ( MAX ( fact_macro_annual[value] ), MAX ( fact_weo[value] ) )
     )""", "#,0.00", "Value of one indicator for one country and year (World Bank, OWID or IMF); for the drill-through page.")
 m(F12, "Drill Title", """
-VAR c = IF ( ISFILTERED ( dim_corridor[corridor] ), SELECTEDVALUE ( dim_corridor[corridor], "several corridors" ), "all corridors" )
+VAR c = IF ( ISFILTERED ( dim_corridor[chart_group] ), SELECTEDVALUE ( dim_corridor[chart_group], "several corridors" ), "all corridors" )
 VAR k = IF ( ISFILTERED ( dim_country[country] ), SELECTEDVALUE ( dim_country[country], "several countries" ), "Pakistan and peers" )
 RETURN "Time series for " & c & " | " & k""", None, "Title of the drill-through page: shows the corridor and country passed to it.")
 m(F12, "Data As Of", """
 "Remittances to " & CALCULATE ( [Last Actual Month], REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ) ) & "; CPI and exchange rate to "
-    & CALCULATE ( [Last Macro Month], REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ) )""", None, "Latest data months, for the About page.")
+    & CALCULATE ( [Last Macro Month], REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ) )""", None, "Latest data months, for the info panel.")
 
 m(F12, "Forecast FY (US$ bn)", "DIVIDE ( [Forecast], 1000 )", BN, "Sum of the monthly point forecasts in the period, US$ billion.")
 m(F12, "Model Bias %", "MAX ( analysis_forecast_accuracy[bias_pct] )", "+0.0;-0.0;0.0", "Mean percentage error of the model in context on the hold-out, %; negative = forecasts too low.")
@@ -644,7 +643,7 @@ m(F12, "Selected Unit", """
 VAR u = SELECTEDVALUE ( dim_metric[unit], "% of GDP" )
 RETURN SWITCH ( u, "annual %", "% per year", "constant 2021 int'l $", "Intl. $ (2021)", "LCU per US$, 2000 = 100", "2000 = 100", u )""", None,
   "Short unit of the selected indicator, for axis titles.")
-m(F12, "Title Multiples", """[Selected Metric] & ": one panel per country, same scale\"""", None, "Title of the small multiples; follows the metric slicer.")
+m(F12, "Title Multiples", """[Selected Metric] & ", country by country (same scale)\"""", None, "Title of the small multiples; follows the metric slicer.")
 m(F12, "Title Slope", """
 VAR y = CALCULATE ( MAX ( fact_macro_annual[year] ), REMOVEFILTERS (), fact_macro_annual[indicator_code] = "BX.TRF.PWKR.DT.GD.ZS" )
 RETURN [Selected Metric] & ": change from 2000 to " & y""", None, "Title of the slope chart; follows the metric slicer.")
@@ -659,6 +658,88 @@ VAR t = FILTER ( ADDCOLUMNS ( VALUES ( dim_date[date_key] ), "@a", [Actual Remit
 RETURN
     [Forecast Model] & " was too low in " & COUNTROWS ( FILTER ( t, [@f] < [@a] ) ) + 0 & " of the last " & COUNTROWS ( t ) & " known months\"""", None,
   "Insight title for the hold-out test chart.")
+
+
+# ------------------------------------------------------------------------------------------------ 13 five-page design
+F13 = "D Page design"
+COMPLETE = "CALCULATE ( MAX ( dim_fy[fy_end_year] ), REMOVEFILTERS ( dim_fy ), dim_fy[is_complete_remit_fy] = TRUE () )"
+FY_ROWS = """
+VAR t =
+    ADDCOLUMNS (
+        CALCULATETABLE ( VALUES ( dim_fy[fy_end_year] ), REMOVEFILTERS ( dim_fy ), dim_fy[is_complete_remit_fy] = TRUE (), dim_fy[fy_end_year] >= 2001 ),
+        "@v", VAR y = dim_fy[fy_end_year] RETURN CALCULATE ( [Total Remittances (US$ bn)], REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), dim_fy[fy_end_year] = y ),
+        "@l", VAR y = dim_fy[fy_end_year] RETURN CALCULATE ( MAX ( dim_fy[fy_label] ), REMOVEFILTERS ( dim_fy ), dim_fy[fy_end_year] = y )
+    )"""
+for part, op, txt in [("Chosen", "=", "only the fiscal year chosen in the sidebar"), ("Other", "<>", "every other complete fiscal year")]:
+    m(F13, f"{part} FY Total (US$ bn)", f"""
+VAR y = CALCULATE ( MAX ( dim_date[fy_end_year] ), REMOVEFILTERS ( dim_fy ) )
+RETURN IF ( y {op} [Latest FY Key] && y <= {COMPLETE}, CALCULATE ( [Total Remittances (US$ bn)], REMOVEFILTERS ( dim_fy ) ) )""", BN,
+      f"Remittances per fiscal year, US$ billion: {txt}. The chart keeps all years while one of them is highlighted.")
+m(F13, "Hero Label", """"Workers' remittances, " & [Latest FY Label]""", None, "Label above the large number; follows the fiscal-year slicer.")
+m(F13, "Hero Record", FY_ROWS + """
+VAR best = TOPN ( 1, t, [@v], DESC )
+VAR v = [Latest FY Remittances (US$ bn)]
+RETURN IF ( v >= MAXX ( best, [@v] ), "the highest year on record", FORMAT ( DIVIDE ( v, MAXX ( best, [@v] ) ), "0%" ) & " of the record in " & MAXX ( best, [@l] ) )""", None,
+  "One line under the large number: is the chosen fiscal year the record?")
+m(F13, "Growth Chip", """
+VAR g = [Latest FY YoY %]
+VAR k = [Latest FY Key] - 1
+RETURN IF ( g >= 0, "▲ ", "▼ " ) & FORMAT ( g, "+0.0;-0.0" ) & "% on " & CALCULATE ( MAX ( dim_fy[fy_label] ), REMOVEFILTERS ( dim_fy ), dim_fy[fy_end_year] = k )""", None,
+  "Growth on the year before as arrow, number and year; follows the fiscal-year slicer.")
+m(F13, "Hero Note", FY_ROWS + """
+VAR first_y = MINX ( t, dim_fy[fy_end_year] )
+VAR f = FILTER ( t, dim_fy[fy_end_year] = first_y )
+VAR falls = FILTER ( t, VAR y = dim_fy[fy_end_year] VAR v = [@v] RETURN y > first_y && v < MAXX ( FILTER ( t, dim_fy[fy_end_year] = y - 1 ), [@v] ) )
+VAR last_fall = MAXX ( falls, dim_fy[fy_end_year] )
+RETURN
+    FORMAT ( DIVIDE ( [Latest FY Remittances (US$ bn)], MAXX ( f, [@v] ) ), "0" ) & "× the " & MAXX ( f, [@l] ) & " level. Declines came only in "
+        & CONCATENATEX ( FILTER ( falls, dim_fy[fy_end_year] < last_fall ), [@l], ", ", dim_fy[fy_end_year], ASC )
+        & " and " & MAXX ( FILTER ( falls, dim_fy[fy_end_year] = last_fall ), [@l] ) & ".\"""", None, "Note beside the gold bar on the overview page.")
+m(F13, "Title FY Totals", FY_ROWS + """
+VAR pairs = FILTER ( t, VAR y = dim_fy[fy_end_year] RETURN NOT ISEMPTY ( FILTER ( t, dim_fy[fy_end_year] = y - 1 ) ) )
+VAR ups = FILTER ( pairs, VAR y = dim_fy[fy_end_year] VAR v = [@v] RETURN v > MAXX ( FILTER ( t, dim_fy[fy_end_year] = y - 1 ), [@v] ) )
+RETURN "Growth in " & COUNTROWS ( ups ) & " of " & COUNTROWS ( pairs ) & " years\"""", None, "Insight title for the fiscal-year columns on the overview page.")
+m(F13, "Corridor Share % (chosen FY)", """
+VAR k = [Latest FY Key]
+RETURN CALCULATE ( [Corridor Share %], REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), dim_fy[fy_end_year] = k )""", PCT,
+  "Corridor share of remittances in the fiscal year chosen in the sidebar, %.")
+m(F13, "Title Money", """
+VAR k = [Latest FY Key]
+RETURN "Where the money comes from: " & CALCULATE ( [Top Corridor], REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), dim_fy[fy_end_year] = k ) & " leads\"""", None,
+  "Insight title for the corridor bars on the overview page.")
+m(F13, "Subtitle Corridor Share", """"Share of " & [Latest FY Label] & ", %\"""", None, "Subtitle of the corridor bars: the fiscal year shown.")
+m(F13, "KPI Text Colour", f"""IF ( [KPI Status] = "critical", "{style.INK["surface"]}", "{style.INK["primary"]}" )""", None,
+  "Text colour on the status pills: white on red, dark on green and amber (contrast).", True)
+m(F13, "Title Scorecard Short", """
+"Macro scorecard: " & [KPIs On Track] & " on track, " & [KPIs On Watch] & " to watch, " & [KPIs On Alert] & " on alert\"""", None, "Insight title for the scorecard card.")
+for nm, n in [("Next FY", 1), ("Second FY", 2)]:
+    m(F13, f"{nm} Forecast (US$ bn)", f"""
+VAR k = {COMPLETE} + {n}
+RETURN CALCULATE ( [Actual + Forecast (US$ bn)], REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), dim_fy[fy_end_year] = k )""", '"US$ "#,0.0" bn"',
+      f"Known months plus point forecasts for fiscal year {n} after the latest complete one, US$ billion.")
+m(F13, "Next FY Heading", """"Next year · " & [Forecast Model] & " forecast\"""", None, "Heading of the forecast tile.")
+m(F13, "Next FY Note", f"""
+VAR k = {COMPLETE}
+VAR b = CALCULATE ( [Total Remittances (US$ bn)], REMOVEFILTERS ( dim_date ), REMOVEFILTERS ( dim_fy ), dim_fy[fy_end_year] = k )
+RETURN
+    CALCULATE ( MAX ( dim_fy[fy_label] ), REMOVEFILTERS ( dim_fy ), dim_fy[fy_end_year] = k + 1 ) & ", "
+        & FORMAT ( 100 * DIVIDE ( [Next FY Forecast (US$ bn)] - b, b ), "+0.0;-0.0" ) & "% · monthly ranges on page 5\"""", None, "Fiscal year and growth under the forecast tile.")
+m(F13, "Peer Year", """
+VAR w = CALCULATE ( MAX ( fact_macro_annual[year] ), REMOVEFILTERS (), fact_macro_annual[indicator_code] = "BX.TRF.PWKR.DT.GD.ZS" )
+RETURN MIN ( [Latest FY Key], w )""", "0", "World Bank year for the peer ranking: the year in which the chosen fiscal year ends, or the latest year with data.")
+for nm, src, fmt in [("Metric Value (peer year)", "Metric Value", "#,0.0"), ("Pakistan Value (peer year)", "Pakistan Value", "#,0.0"),
+                     ("Peer Average (peer year)", "Peer Average", "#,0.0"), ("Rank (peer year)", "Rank among Peers", "0")]:
+    m(F13, nm, f"""
+VAR y = [Peer Year]
+RETURN CALCULATE ( [{src}], REMOVEFILTERS ( dim_year ), dim_year[year] = y )""", fmt, f"[{src}] in [Peer Year].")
+m(F13, "Subtitle Peers", """[Selected Metric] & ", " & [Peer Year] & ". Follows the fiscal-year box\"""", None, "Subtitle of the ranked peer chart: indicator and year.")
+m(F13, "Subtitle Six", """"All six indicators, " & [Peer Year] & ". Rank 1 = best of six\"""", None, "Subtitle of the indicator table on the peer page.")
+m(F13, "Health Index (chosen year)", """
+VAR y = MIN ( [Latest FY Key], MAXX ( ALL ( fact_pca_scores ), fact_pca_scores[year] ) )
+VAR v = MAXX ( FILTER ( ALL ( fact_pca_scores ), fact_pca_scores[year] = y ), fact_pca_scores[ehi_0_100] )
+RETURN FORMAT ( v, "0" ) & " (" & y & ")\"""", None, "Economic Health Index (0-100) in the year the chosen fiscal year ends, or the latest index year.")
+m(F13, "Title Chosen FY", """"In " & [Latest FY Label] & " (change the year in the sidebar)\"""", None, "Heading of the three numbers on the macro page.")
+m(F13, "Model Rolling MAPE %", "MAX ( analysis_forecast_accuracy[rolling_mape_pct] )", PCT, "Mean error of the model in context over all rolling tests, %.")
 
 
 def measures() -> list[dict]:

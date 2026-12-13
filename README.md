@@ -9,11 +9,11 @@ Egypt? This project answers seven questions with official data, as an interactiv
 
 **Web story:** https://pakistan-remittances-story.netlify.app/
 
-![Dashboard home page](project/docs/screenshots/pbi_01_home.png)
+![Dashboard overview page](project/docs/screenshots/pbi_01_overview.png)
 
-| Corridors | Neighbours | Forecast |
+| Corridors and Eid | South Asia and IMF outlook | Health index and forecast |
 |---|---|---|
-| ![Corridors](project/docs/screenshots/pbi_04_corridors_map.png) | ![Peers](project/docs/screenshots/pbi_07_peer_comparison.png) | ![Forecast](project/docs/screenshots/pbi_10_forecast.png) |
+| ![Corridors](project/docs/screenshots/pbi_02_corridors_eid.png) | ![Peers](project/docs/screenshots/pbi_04_south_asia_outlook.png) | ![Forecast](project/docs/screenshots/pbi_05_health_forecast.png) |
 
 ## What is inside
 | Part | Where | What it does |
@@ -21,7 +21,7 @@ Egypt? This project answers seven questions with official data, as an interactiv
 | Python pipeline | `project/run_pipeline.py`, `project/src/` | Cleans the original files and builds one star schema with one command |
 | Notebooks | `project/notebooks/` | One per question, plus the data audit and the forecast (SARIMA and Prophet) |
 | Key numbers | `project/reports/results.json` | Every number that appears in the text of the project |
-| Power BI | `project/powerbi/DS360_Remittances.pbip` | 12 pages with slicers, drill-through, bookmarks and traffic lights |
+| Power BI | `project/powerbi/DS360_Remittances.pbip` | 5 pages with slicers, drill-through, bookmarks and traffic lights |
 | Web story | `project/web/` | Corridor flow map, animated bubble chart, radar scorecards and more, with Plotly.js |
 | Tests | `project/tests/` | Data quality, reconciliation between all parts, and browser tests |
 

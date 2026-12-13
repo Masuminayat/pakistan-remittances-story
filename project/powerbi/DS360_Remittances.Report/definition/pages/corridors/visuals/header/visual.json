@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "header",
   "position": {
-    "x": 178,
-    "y": 2,
+    "x": 258,
+    "y": 14,
     "z": 2000,
     "height": 66,
-    "width": 720,
+    "width": 830,
     "tabOrder": 1
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Source countries and corridors",
+                    "value": "Corridors & Eid",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "17pt",
-                      "color": "#191919",
+                      "fontSize": "19pt",
+                      "color": "#1d2a24",
                       "fontWeight": "bold"
                     }
                   }
@@ -33,11 +33,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Q2: Which host countries send the most, and has the mix become less concentrated?",
+                    "value": "Q2: which host countries send the most?   Q3: how do Ramadan and Eid move the months?",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#666666"
+                      "fontSize": "10.5pt",
+                      "color": "#5f6a64"
                     }
                   }
                 ],
@@ -55,7 +55,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Source countries and corridors Q2: Which host countries send the most, and has the mix become less concentrated?'"
+                  "Value": "'Corridors & Eid Q2: which host countries send the most?   Q3: how do Ramadan and Eid move the months?'"
                 }
               }
             }

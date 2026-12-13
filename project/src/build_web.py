@@ -70,6 +70,8 @@ def copy_pictures() -> int:
     from PIL import Image
     IMAGES.mkdir(parents=True, exist_ok=True)
     files = sorted((DOCS / "screenshots").glob("pbi_*.png"))
+    for old in set(IMAGES.glob("pbi_*.webp")) - {IMAGES / f"{f.stem}.webp" for f in files}:
+        old.unlink()                                                              # pages that no longer exist
     for f in files:
         Image.open(f).convert("RGB").save(IMAGES / f"{f.stem}.webp", "WEBP", quality=88, method=6)
     return len(files)

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "displayName": "Close info: Macro drivers",
+  "name": "bm_drivers_info_close",
+  "options": {
+    "suppressData": true,
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "info",
+      "info_back",
+      "info_head",
+      "info_sources",
+      "info_methods",
+      "info_limits",
+      "info_team",
+      "info_asof",
+      "info_close"
+    ]
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "drivers",
+    "sections": {
+      "drivers": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "info": {
+            "isHidden": true
+          }
+        }
+      }
+    }
+  }
+}

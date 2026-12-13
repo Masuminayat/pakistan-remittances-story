@@ -57,6 +57,12 @@ INK = {"primary": "#191919", "secondary": "#666666", "grid": "#e7e7e7", "axis": 
        "page": "#f9f9f9"}
 FONT = "Segoe UI"
 
+# Power BI page furniture ("Emerald & Gold" design, user choice 2026-12-13). Never a data colour: gold and green only frame the page.
+# The mockup's teal-blue #1f6f8b for Pakistan FAILED validate_palette.js (chroma 0.086 < 0.1: reads as grey), so Pakistan stays blue.
+CHROME = {"sidebar": "#0b3d2e", "selected": "#14543f", "gold": "#c9a227", "nav": "#d9e6df", "nav_muted": "#a9c3b6", "page": "#f6f4ee",
+          "card": "#ffffff", "border": "#e7e4da", "row": "#f0eee6", "title": "#1d2a24", "sub": "#6b7770", "note": "#4b5852",
+          "foot": "#5f6a64", "chip": "#eaf3ee", "chip_text": "#0b5a3e"}
+
 # Event annotations used on every remittance time-series (dates are first-of-month, sources in methodology.md)
 EVENTS = [
     ("2008-09-01", "Global financial crisis"),

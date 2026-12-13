@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "reset",
   "position": {
-    "x": 1190,
-    "y": 14,
-    "z": 2500,
-    "height": 34,
-    "width": 74,
-    "tabOrder": 9
+    "x": 18,
+    "y": 710,
+    "z": 2600,
+    "height": 36,
+    "width": 200,
+    "tabOrder": 904
   },
   "visual": {
     "visualType": "actionButton",
@@ -42,14 +42,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Reset'"
+                  "Value": "'Reset this page'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -58,9 +58,23 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#191919'"
+                      "Value": "'#d9e6df'"
                     }
                   }
+                }
+              }
+            },
+            "horizontalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "leftMargin": {
+              "expr": {
+                "Literal": {
+                  "Value": "44L"
                 }
               }
             }
@@ -89,9 +103,16 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#ffffff'"
+                      "Value": "'#0b3d2e'"
                     }
                   }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
                 }
               }
             }
@@ -107,9 +128,16 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#cce3fd'"
+                      "Value": "'#14543f'"
                     }
                   }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "60D"
                 }
               }
             }
@@ -125,7 +153,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -138,7 +166,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#c2c2c2'"
+                      "Value": "'#e7e4da'"
                     }
                   }
                 }
@@ -231,7 +259,7 @@
             "bookmark": {
               "expr": {
                 "Literal": {
-                  "Value": "'bm_outlook'"
+                  "Value": "'bm_outlook_reset'"
                 }
               }
             }

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "avg",
   "position": {
-    "x": 184,
-    "y": 390,
+    "x": 1270,
+    "y": 495,
     "z": 1000,
-    "height": 292,
-    "width": 534,
-    "tabOrder": 11
+    "height": 363,
+    "width": 290,
+    "tabOrder": 15
   },
   "visual": {
     "visualType": "barChart",
@@ -59,7 +59,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Average 2026–2031, %'"
+                  "Value": "'% per year'"
                 }
               }
             }
@@ -504,7 +504,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "10D"
                 }
               }
             }
@@ -519,7 +519,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ranked bar chart of the projected 2026 to 2031 average by economy'"
+                  "Value": "'Ranked bar chart of projected average growth from 2026 to 2031 by economy'"
                 }
               }
             }
@@ -539,7 +539,34 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Projected average, 2026–2031 (IMF projections)'"
+                  "Value": "'Pakistan is 4th of 6 in projected growth'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Real GDP growth, average of the IMF projections 2026–2031'"
                 }
               }
             },
@@ -620,7 +647,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "outlook_avg_weo",
+        "name": "outlook_avg_growth",
         "field": {
           "Column": {
             "Expression": {
@@ -628,7 +655,7 @@
                 "Entity": "dim_metric"
               }
             },
-            "Property": "dataset"
+            "Property": "metric_name"
           }
         },
         "type": "Categorical",
@@ -655,7 +682,7 @@
                             "Source": "t"
                           }
                         },
-                        "Property": "dataset"
+                        "Property": "metric_name"
                       }
                     }
                   ],
@@ -663,7 +690,7 @@
                     [
                       {
                         "Literal": {
-                          "Value": "'IMF WEO'"
+                          "Value": "'Real GDP growth, % (IMF)'"
                         }
                       }
                     ]
@@ -754,27 +781,6 @@
                       {
                         "Literal": {
                           "Value": "'EGY'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'PEER_COMPOSITE'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'G505'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'G400'"
                         }
                       }
                     ]

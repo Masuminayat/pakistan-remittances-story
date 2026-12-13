@@ -2,18 +2,12 @@
 "use strict";
 
 const PAGES = [
-  ["01_home", "Home", "the main numbers, the trend and the largest corridors"],
-  ["02_scorecard", "Scorecard", "eight indicators with traffic lights and the rule behind each light"],
-  ["03_long_term_trend", "Trend", "fiscal-year totals, growth and share of GDP"],
-  ["04_corridors_map", "Corridors", "map, breakdown and concentration of the host countries"],
-  ["05_seasonality_eid", "Eid", "monthly pattern and the effect of both Eids"],
-  ["06_macro_sensitivity", "Sensitivity", "remittances against the rupee and inflation, with a lag slicer"],
-  ["07_peer_comparison", "Peers", "six countries on six indicators"],
-  ["08_imf_outlook", "Outlook", "IMF projections to 2031"],
-  ["09_economic_health_index", "Index", "the PCA index and its strongest drivers"],
-  ["10_forecast", "Forecast", "SARIMA and Prophet, with error and bias in the test"],
-  ["11_drill_through", "Drill-through", "full history of a chosen corridor, country or indicator"],
-  ["12_about_sources", "About", "sources, method and limits"],
+  ["01_overview", "Overview", "the latest year, the trend, the largest corridors and eight traffic lights"],
+  ["02_corridors_eid", "Corridors & Eid", "map, shares and concentration of the host countries, and the effect of both Eids"],
+  ["03_macro_drivers", "Macro drivers", "remittances against the rupee and inflation, with a choice of lag"],
+  ["04_south_asia_outlook", "South Asia & IMF outlook", "six countries on six indicators, and IMF projections to 2031"],
+  ["05_health_forecast", "Health index & forecast", "the PCA index, what drives it, and the forecast with its test error"],
+  ["06_drill_through", "Drill-through", "full history of a chosen corridor, country or indicator"],
 ];
 
 function fail(err) {

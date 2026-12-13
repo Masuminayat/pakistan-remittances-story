@@ -3,8 +3,8 @@
   "name": "tt_kpi",
   "displayName": "Tooltip KPI",
   "displayOption": "ActualSize",
-  "height": 200,
-  "width": 400,
+  "height": 230,
+  "width": 480,
   "type": "Tooltip",
   "visibility": "HiddenInViewMode",
   "pageBinding": {

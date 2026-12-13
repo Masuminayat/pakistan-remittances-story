@@ -1,4 +1,4 @@
-"""Traffic-light KPIs of the Macroeconomic Scorecard (Power BI page 2, web story).
+"""Traffic-light KPIs of the Macroeconomic Scorecard (Power BI page 1, web story).
 
 One rule for every KPI:  good     if good_min ≤ value ≤ good_max
                          warning  if warn_min ≤ value ≤ warn_max
@@ -35,7 +35,7 @@ SRC = {
 PEERS5 = SOUTH_ASIA_PEERS + ["EGY"]
 
 
-# Metrics offered by the peer (page 7) and IMF outlook (page 8) slicers; directions as in notebook 05_q5_peers.
+# Metrics offered by the peer and IMF slicers on page 4 of the report; directions as in notebook 05_q5_peers.
 METRICS = [  # metric_id, name, indicator_code, dataset, unit, higher_is_better, decimals
     ("remit_gdp", "Remittances, % of GDP", "BX.TRF.PWKR.DT.GD.ZS", "World Bank / OWID", "% of GDP", True, 1),
     ("inflation", "CPI inflation, %", "FP.CPI.TOTL.ZG", "World Bank / OWID", "annual %", False, 1),

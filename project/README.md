@@ -12,7 +12,7 @@ This page is the technical guide. The overview with pictures is the [README at t
   Pakistan indicators + peer remittances), OWID, IMF WEO Oct 2026, and SBP (monthly corridor remittances, PKR/USD, CPI).
 - **Analysis notebooks** answering seven questions (Q1–Q7): trajectory, corridors, seasonality/Eid, macro sensitivity,
   South Asia peer benchmarking, IMF outlook, and a PCA-based Economic Health Index, plus SARIMA and Prophet forecasts.
-- A multi-page **Power BI** report on a star-schema model (`powerbi/DS360_Remittances.pbip`).
+- A five-page **Power BI** report with drill-through on a star-schema model (`powerbi/DS360_Remittances.pbip`).
 - An interactive **Plotly.js web story** (`web/`) with a corridor flow map, an animated bubble chart and radar scorecards.
 
 Peers: India, Bangladesh, Sri Lanka, Nepal and Egypt, plus the World Bank South Asia aggregate (SAS).

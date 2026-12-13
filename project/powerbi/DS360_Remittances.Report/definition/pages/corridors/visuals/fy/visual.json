@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "fy",
   "position": {
-    "x": 984,
-    "y": 2,
-    "z": 1000,
-    "height": 68,
-    "width": 190,
-    "tabOrder": 8
+    "x": 14,
+    "y": 762,
+    "z": 2500,
+    "height": 72,
+    "width": 208,
+    "tabOrder": 905
   },
   "visual": {
     "visualType": "slicer",
@@ -39,6 +39,59 @@
               "expr": {
                 "Literal": {
                   "Value": "'Fiscal year'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#a9c3b6'"
+                    }
+                  }
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#ffffff'"
+                    }
+                  }
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#14543f'"
+                    }
+                  }
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             }
@@ -120,7 +173,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Fiscal year for the map and the breakdown'"
+                  "Value": "'Fiscal year for the highlighted numbers on every page'"
                 }
               }
             }
@@ -164,6 +217,11 @@
           ]
         }
       }
+    },
+    "syncGroup": {
+      "groupName": "fiscal_year",
+      "fieldChanges": true,
+      "filterChanges": true
     }
   },
   "filterConfig": {
@@ -217,6 +275,56 @@
                       }
                     ]
                   ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "corridors_fy_fy2001",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_fy"
+              }
+            },
+            "Property": "fy_end_year"
+          }
+        },
+        "type": "Advanced",
+        "isHiddenInViewMode": true,
+        "howCreated": "User",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "dim_fy",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 2,
+                  "Left": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "t"
+                        }
+                      },
+                      "Property": "fy_end_year"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "2001L"
+                    }
+                  }
                 }
               }
             }

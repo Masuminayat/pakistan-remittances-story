@@ -48,6 +48,12 @@ def expected() -> dict:
     for md in ("SARIMA", "Prophet"):
         for y in (2027, 2028):
             e[f"fc_{md}_fy{y}"] = fc[f"{md.lower()}_fy{y}_usd_mn"] / 1000
+    # the numbers that the five report pages show through their own measures (chosen fiscal year = latest)
+    best = fc["preferred_model"].lower()
+    e.update({"page_next_fy": fc[f"{best}_fy2027_usd_mn"] / 1000, "page_second_fy": fc[f"{best}_fy2028_usd_mn"] / 1000, "page_hero": q1["latest_fy_usd_mn"] / 1000,
+              "page_growth": k["remit_growth_value"], "page_share_uae": q2["share_uae_latest_pct"], "page_peer_rank": q5["remit_gdp_pak_rank_2025"],
+              "page_peer_value": q5["remit_gdp_pak_2025"], "page_rolling_sarima": fc["sarima_rolling_mape_pct"],
+              "page_column_fy2001": q1["first_fy_usd_mn"] / 1000, "page_column_fy2025": tot.value_usd_mn[2025] / 1000})
     for key, v in k.items():
         e["kpi_" + key.removesuffix("_value")] = v
     return e

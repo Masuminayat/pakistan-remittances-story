@@ -37,6 +37,16 @@ kpi_remit_gdp_status,good,good,,True
 kpi_remit_growth,8.576571,8.576571,1.1e-07,True
 kpi_remit_growth_period,FY2025-26,FY2025-26,,True
 kpi_remit_growth_status,good,good,,True
+page_column_fy2001,1.08657,1.08657,0.0,True
+page_column_fy2025,38.299158,38.299158,0.0,True
+page_growth,8.576571,8.576571,1.1e-07,True
+page_hero,41.583912,41.583912,0.0,True
+page_next_fy,46.880177,46.880177,0.0,True
+page_peer_rank,3,3.0,0,True
+page_peer_value,9.937953,9.937953,1.1e-07,True
+page_rolling_sarima,10.991754,10.991754,1e-07,True
+page_second_fy,51.534894,51.534894,0.0,True
+page_share_uae,21.176679,21.176679,1.8e-07,True
 pak_extdebt_gdp,33.170741,33.170741,2.6e-07,True
 pak_fx_idx,524.049403,524.049403,1.9e-07,True
 pak_gdppc_ppp,5617.251,5617.251,0.0,True

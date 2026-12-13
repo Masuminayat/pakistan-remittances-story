@@ -143,7 +143,8 @@ def measures_tmdl() -> str:
         else:
             out += [f"\tmeasure {q(x['name'])} ="] + [("\t\t\t" + ln.rstrip()) if ln.strip() else "" for ln in lines]
         if x["format"]:
-            out.append(f"\t\tformatString: {x['format']}")
+            f = x["format"]                                     # TMDL: a value that starts with a quote must itself be quoted
+            out.append("\t\tformatString: " + ('"' + f.replace('"', '""') + '"' if f.startswith('"') else f))
         if x["hidden"]:
             out.append("\t\tisHidden")
         out += [f"\t\tdisplayFolder: {x['folder']}", f"\t\tlineageTag: {tag('_Measures', x['name'])}", ""]

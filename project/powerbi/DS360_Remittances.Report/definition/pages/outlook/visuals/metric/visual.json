@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "metric",
   "position": {
-    "x": 954,
-    "y": 2,
-    "z": 1000,
-    "height": 68,
+    "x": 1116,
+    "y": 10,
+    "z": 2500,
+    "height": 70,
     "width": 220,
-    "tabOrder": 8
+    "tabOrder": 3
   },
   "visual": {
     "visualType": "slicer",
@@ -38,7 +38,60 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'IMF indicator'"
+                  "Value": "'Peer indicator (top row)'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6b7770'"
+                    }
+                  }
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1d2a24'"
+                    }
+                  }
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#ffffff'"
+                    }
+                  }
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             }
@@ -98,7 +151,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Real GDP growth, % (IMF)'"
+                                "Value": "'Remittances, % of GDP'"
                               }
                             }
                           ]
@@ -120,7 +173,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Choose the IMF indicator'"
+                  "Value": "'Choose the indicator for the peer comparison'"
                 }
               }
             }
@@ -158,8 +211,8 @@
                 }
               },
               "queryRef": "dim_metric.metric_name",
-              "nativeQueryRef": "IMF indicator",
-              "displayName": "IMF indicator"
+              "nativeQueryRef": "Peer indicator (top row)",
+              "displayName": "Peer indicator (top row)"
             }
           ]
         }
@@ -169,7 +222,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "outlook_metric_weo",
+        "name": "outlook_metric_wb",
         "field": {
           "Column": {
             "Expression": {
@@ -212,7 +265,7 @@
                     [
                       {
                         "Literal": {
-                          "Value": "'IMF WEO'"
+                          "Value": "'World Bank / OWID'"
                         }
                       }
                     ]
