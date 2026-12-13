@@ -1,4 +1,4 @@
-# Master copy. GitHub only runs the identical file in .github/workflows/ at the top of the repository (a test compares them).
+# Runs after every push: are the raw files unchanged, do the tables and the web data still come out the same, and do all notebooks run?
 name: CI
 
 on:
@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  rebuild:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:
@@ -24,19 +24,13 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: 1_Data_Wrangling_and_Pipeline/requirements.txt
-      - name: Install packages and a browser
-        run: |
-          python -m pip install -r requirements.txt
-          python -m playwright install --with-deps chromium
+      - name: Install packages
+        run: python -m pip install -r requirements.txt
       - name: Check the raw files against their checksums
         run: python run_pipeline.py --verify
-      - name: Rebuild the web data and the page, and compare with the committed files
+      - name: Rebuild the tables and the web data, and compare them with the stored files
         run: |
-          python run_pipeline.py --steps web
-          python -m src.build_products page
-          git checkout -- ../4_Interactive_Web_Story/img
-          git diff --exit-code
-      - name: Check the Power BI report files against Microsoft's schemas
-        run: python -m src.validate_pbir
-      - name: Run all tests
-        run: python -m pytest -q ../Secondary_Files/tests
+          python run_pipeline.py --steps clean star kpi web
+          python -m src.check_rebuild
+      - name: Run the data audit and the analysis notebooks
+        run: python run_pipeline.py --steps audit notebooks

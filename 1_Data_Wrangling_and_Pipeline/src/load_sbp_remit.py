@@ -1,7 +1,7 @@
 """Loader: SBP country-wise workers' remittances (monthly, million US$, Jul 1972 – Oct 2026).
 
 Source: SBP Economic Data archive `Homeremit_Arch.xlsx` (series continued on SBP EasyData), saved as
-data/raw/sbp_remittances_by_country_monthly.xlsx. Three sheets with the same wide layout (see Secondary_Files/audit_logs/data_audit.md).
+data/raw/sbp_remittances_by_country_monthly.xlsx. Three sheets with the same wide layout (see 1_Data_Wrangling_and_Pipeline/logs/data_audit.md).
 
 Output tables (data/cleaned):
 * remit_corridor_monthly : one row per month × corridor. Columns:

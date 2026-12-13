@@ -2,7 +2,7 @@
 
 1_Data_Wrangling_and_Pipeline/src     loaders, cleaning, features, star schema, scorecard limits, web data
 2_Statistical_Analysis_and_ML/src     seasonality, sensitivity, PCA, forecast, charts, results
-Secondary_Files/build_tools           generators of the notebooks, the dashboard, the web page and the documents (not needed by the pipeline)
+Secondary_Files/build_tools           generators of the dashboard, the web page and the documents (not needed here and not in the online copy)
 
 The lines below join the folders, so `from src import forecast` works wherever the file is.
 """

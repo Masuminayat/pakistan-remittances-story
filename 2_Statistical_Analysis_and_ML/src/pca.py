@@ -8,7 +8,7 @@ Two indices, because they answer different questions:
    straight time trend (bigger economy, longer lives, but also larger debts and higher prices), so it must not be
    called "health". It was the main index until 13 Dec 2026.
 
-Pipeline (every step logged, see Secondary_Files/audit_logs/pca_*.csv):
+Pipeline (every step logged, see 1_Data_Wrangling_and_Pipeline/logs/pca_*.csv):
  1. coverage screen: ≥ `min_coverage` non-missing years in `years` (default 80%, 2000–2024; 2025 is sparse);
  2. interpolation **within** each series only (linear, interior gaps); series still missing at the edges are dropped
     (no extrapolation), every imputed cell is logged;
@@ -272,7 +272,7 @@ def export(o: dict, dev: dict) -> dict[str, pd.DataFrame]:
     o["imputations"].to_csv(AUDIT / "pca_imputation_log.csv", index=False, lineterminator="\n")
     log_missing("pca_input (wb_pak_wide 2000–2024)", f"{o['imputations'].indicator_code.nunique()} indicators",
                 "interior gaps only", len(o["imputations"]), "linear interpolation within series (flagged in "
-                "Secondary_Files/audit_logs/pca_imputation_log.csv)", "PCA needs complete years; no extrapolation at the edges")
+                "1_Data_Wrangling_and_Pipeline/logs/pca_imputation_log.csv)", "PCA needs complete years; no extrapolation at the edges")
     log_missing("pca_input (wb_pak_wide 2000–2024)", "indicators with edge gaps",
                 f"{(o['log'].stage_dropped == '2_edge_gap_no_extrapolation').sum()} indicators", 0,
                 "dropped from PCA", "missing first/last years cannot be interpolated within the series")

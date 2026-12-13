@@ -41,7 +41,7 @@ def log_missing(table: str, item: str, scope: str, n: int, treatment: str, reaso
 
 
 def flush_missing_log() -> pd.DataFrame:
-    """Write Secondary_Files/audit_logs/missing_value_log.csv. Rows of every table logged in this batch are replaced; rows of other
+    """Write 1_Data_Wrangling_and_Pipeline/logs/missing_value_log.csv. Rows of every table logged in this batch are replaced; rows of other
     tables (logged by other pipeline steps) are kept, so steps can be re-run independently."""
     cols = ["table", "item", "scope", "n_cells", "treatment", "reason"]
     df = pd.DataFrame(_missing_rows, columns=cols)

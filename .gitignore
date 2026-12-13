@@ -28,10 +28,10 @@ desktop.ini
 node_modules/
 .netlify/
 
-# --- public copy: helper documents and PDFs stay local ---
+# --- documents and PDFs are not part of this copy; logs are written when the pipeline runs ---
 *.md
 *.pdf
 *.docx
 *.pbix
 !/README.md
-!/Secondary_Files/README.md
+/1_Data_Wrangling_and_Pipeline/logs/

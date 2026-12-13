@@ -4,7 +4,7 @@ Dimensions: dim_date (monthly), dim_fy, dim_year, dim_country, dim_corridor, dim
 Facts:      fact_remit_monthly, fact_remit_fy, fact_remit_concentration_monthly, fact_remit_concentration_fy,
             fact_pk_monthly, fact_macro_annual, fact_weo
 Later phases add fact_forecast, fact_pca_scores, pca_loadings.
-Reconciliation: Secondary_Files/audit_logs/reconciliation_sbp_wb.csv (SBP workers' remittances vs WB personal remittances for Pakistan).
+Reconciliation: 1_Data_Wrangling_and_Pipeline/logs/reconciliation_sbp_wb.csv (SBP workers' remittances vs WB personal remittances for Pakistan).
 """
 from __future__ import annotations
 

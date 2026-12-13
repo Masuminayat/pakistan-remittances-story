@@ -20,15 +20,16 @@ WEB_DATA = WEB / "data"
 POWERBI = DASHBOARD / "power_bi_project"
 SCREENSHOTS = DASHBOARD / "screenshots"
 
-# Secondary files: logs of the audit and the cleaning, working documents, build tools
-AUDIT = SECONDARY / "audit_logs"
+# Secondary files: logs of the audit and the cleaning, working documents, build tools.
+# The online copy has no Secondary_Files; there the pipeline writes its logs beside the data.
+AUDIT = SECONDARY / "audit_logs" if SECONDARY.is_dir() else PIPELINE / "logs"
 WORK_DOCS = SECONDARY / "docs"
 TOOLS = SECONDARY / "build_tools"
 PBI_CHECKS = SECONDARY / "power_bi_checks"
 
-# The public GitHub copy is made without helper documents and PDFs (build_tools/export_public.py). It carries this list of what is
-# missing, so that the pipeline and the tests can say so. The full project does not have the file: nothing is ever skipped there.
-_LIST = SECONDARY / ".public_copy"
+# The online copy is made without PDFs. It carries a list of the raw files that are missing there, so that the pipeline can say so.
+# The full project does not have this list: nothing is ever skipped there.
+_LIST = DATA / ".left_out"
 LEFT_OUT = frozenset(_LIST.read_text(encoding="utf-8").splitlines()) if _LIST.exists() else frozenset()
 
 

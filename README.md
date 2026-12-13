@@ -18,8 +18,6 @@ Egypt? This project answers seven questions with official data.
 | `2_Statistical_Analysis_and_ML` | One notebook for each question and one for the forecast, their charts, and `results.json` with every key number |
 | `3_Core_Analytical_Dashboard` | The Power BI dashboard (5 pages), its screenshots and the Power BI project |
 | `4_Interactive_Web_Story` | The website with the flow map, the animated bubble chart and the radar charts |
-| `5_Report_and_Presentation` | Proposal, final report, presentation outline, demo script, viva questions, methodology, data dictionary (not in the online copy) |
-| `Secondary_Files` | Tests, build tools and working files. Not needed to read or present the project |
 
 ## Open the dashboard
 1. Open `3_Core_Analytical_Dashboard/power_bi_project/DS360_Remittances.pbip` in Power BI Desktop.
@@ -39,7 +37,6 @@ py -3.12 -m venv .venv                                                          
 cd 1_Data_Wrangling_and_Pipeline
 ..\.venv\Scripts\python.exe run_pipeline.py                                             # raw data → tables → analysis → web data, about 4 minutes
 ```
-Tests and build tools: see the [developer guide](Secondary_Files/README.md).
 
 ## Data and licences
 The code is under the [MIT licence](LICENSE). The data files belong to their publishers and keep their own terms: State Bank

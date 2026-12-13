@@ -1,7 +1,7 @@
 """Loader: SBP bank floating exchange rates, PKR per US$ (monthly average; month-end kept for reference).
 
 Source: SBP Economic Data archive `IBF_Arch.xls` (data/raw/sbp_pkr_usd_monthly.xls).
-Layout (Secondary_Files/audit_logs/data_audit.md): title block rows 0–6, COUNTRY row 7 (names with leading spaces), CURRENCY row 8,
+Layout (1_Data_Wrangling_and_Pipeline/logs/data_audit.md): title block rows 0–6, COUNTRY row 7 (names with leading spaces), CURRENCY row 8,
 period-range rows 1947–1956, then month-name + year rows to Nov 2026, then footer notes. Two column blocks split
 by an empty column: block 1 = PKR per currency unit, block 2 = SBP's MoM % appreciation(+)/depreciation(−) of PKR.
 

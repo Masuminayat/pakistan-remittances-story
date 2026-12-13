@@ -5,8 +5,7 @@ Usage (from this folder):
     ..\\.venv\\Scripts\\python.exe run_pipeline.py --steps star notebooks
     ..\\.venv\\Scripts\\python.exe run_pipeline.py --verify   # only check the raw files against their checksums
 
-Each step reads only data/raw or the outputs of earlier steps. The dashboard, the web page and the documents are made from these
-outputs by `python -m src.build_products` (Secondary_Files/build_tools).
+Each step reads only data/raw or the outputs of earlier steps. The dashboard, the web page and the documents use these outputs.
 """
 from __future__ import annotations
 
@@ -31,12 +30,11 @@ def step_manifest() -> None:
 
 
 def step_audit() -> None:
-    """Profile every raw file → Secondary_Files/audit_logs (data_audit.md, audit_findings.csv, audit_profiles.json)."""
+    """Profile every raw file → 1_Data_Wrangling_and_Pipeline/logs (data_audit.md, audit_findings.csv, audit_profiles.json)."""
     from src.audit import F_APPX, run_audit
     from src.paths import RAW, left_out
     if left_out(RAW / F_APPX):
-        print(f"  skipped: {F_APPX} is not part of the public copy (download link in data/raw/MANIFEST.csv)")
-        return
+        print(f"  without {F_APPX}: not part of the online copy (download link in data/raw/MANIFEST.csv)")
     f = run_audit()
     print(f"  {len(f)} audit findings: " + ", ".join(f"{k}={v}" for k, v in f.status.value_counts().items()))
 
