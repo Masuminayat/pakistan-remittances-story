@@ -6,7 +6,7 @@
     "y": 495,
     "z": 1000,
     "height": 363,
-    "width": 954,
+    "width": 1284,
     "tabOrder": 13
   },
   "visual": {
@@ -59,7 +59,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'US$ million per month'"
+                  "Value": "'US$ million'"
                 }
               }
             }
@@ -109,7 +109,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Actual Remittances (monthly)"
+            "metadata": "_Measures.History Actual"
           }
         },
         {
@@ -119,7 +119,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6a4ce2'"
+                      "Value": "'#484848'"
                     }
                   }
                 }
@@ -127,79 +127,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Forecast"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#6a4ce2'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Forecast Low 80"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#6a4ce2'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Forecast High 80"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#b3b3b3'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Forecast Low 95"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#b3b3b3'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Forecast High 95"
+            "metadata": "_Measures.History Forecast"
           }
         }
       ],
@@ -216,118 +144,13 @@
             "lineStyle": {
               "expr": {
                 "Literal": {
-                  "Value": "'solid'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Actual Remittances (monthly)"
-          }
-        },
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "3L"
-                }
-              }
-            },
-            "lineStyle": {
-              "expr": {
-                "Literal": {
                   "Value": "'dashed'"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "_Measures.Forecast"
-          }
-        },
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            },
-            "lineStyle": {
-              "expr": {
-                "Literal": {
-                  "Value": "'solid'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Forecast Low 80"
-          }
-        },
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            },
-            "lineStyle": {
-              "expr": {
-                "Literal": {
-                  "Value": "'solid'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Forecast High 80"
-          }
-        },
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            },
-            "lineStyle": {
-              "expr": {
-                "Literal": {
-                  "Value": "'solid'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Forecast Low 95"
-          }
-        },
-        {
-          "properties": {
-            "strokeWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            },
-            "lineStyle": {
-              "expr": {
-                "Literal": {
-                  "Value": "'solid'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Forecast High 95"
+            "metadata": "_Measures.History Forecast"
           }
         }
       ],
@@ -344,14 +167,19 @@
             "displayName": {
               "expr": {
                 "Literal": {
-                  "Value": "'Forecast starts'"
+                  "Value": "'Selected'"
                 }
               }
             },
             "value": {
               "expr": {
-                "Literal": {
-                  "Value": "datetime'2026-11-01T00:00:00'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Snapshot Date"
                 }
               }
             },
@@ -360,16 +188,9 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8c8c8c'"
+                      "Value": "'#191919'"
                     }
                   }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "20D"
                 }
               }
             },
@@ -383,45 +204,132 @@
             "dataLabelShow": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
-            "dataLabelText": {
+            "position": {
               "expr": {
                 "Literal": {
-                  "Value": "'Name'"
-                }
-              }
-            },
-            "dataLabelColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#666666'"
-                    }
-                  }
-                }
-              }
-            },
-            "dataLabelHorizontalPosition": {
-              "expr": {
-                "Literal": {
-                  "Value": "'left'"
-                }
-              }
-            },
-            "dataLabelVerticalPosition": {
-              "expr": {
-                "Literal": {
-                  "Value": "'under'"
+                  "Value": "'front'"
                 }
               }
             }
           },
           "selector": {
-            "id": "1"
+            "id": "selected"
+          }
+        }
+      ],
+      "error": [
+        {
+          "properties": {
+            "errorRange": {
+              "kind": "ErrorRange",
+              "explicit": {
+                "isRelative": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                },
+                "lowerBound": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "History Low"
+                    }
+                  }
+                },
+                "upperBound": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "History High"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_Measures.History Forecast"
+          }
+        },
+        {
+          "properties": {
+            "enabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "barShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "shadeShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "shadeMatchSeriesColor": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "shadeColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#257de0'"
+                    }
+                  }
+                }
+              }
+            },
+            "shadeTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "68D"
+                }
+              }
+            },
+            "tooltipShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.History Forecast"
           }
         }
       ]
@@ -433,7 +341,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Line chart of actual monthly remittances and the forecast to June 2028 with 80 and 95 percent intervals'"
+                  "Value": "'Monthly actuals and forecasts with a calibrated likely range'"
                 }
               }
             }
@@ -485,7 +393,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Inner lines = 80% interval, outer lines = 95% interval, widened to match past forecast errors'"
+                  "Value": "'Shaded = likely range (eight in ten months). All years · marker at selected month.'"
                 }
               }
             },
@@ -533,10 +441,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Actual Remittances (monthly)"
+                  "Property": "History Actual"
                 }
               },
-              "queryRef": "_Measures.Actual Remittances (monthly)",
+              "queryRef": "_Measures.History Actual",
               "nativeQueryRef": "Actual",
               "displayName": "Actual"
             },
@@ -548,72 +456,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Forecast"
+                  "Property": "History Forecast"
                 }
               },
-              "queryRef": "_Measures.Forecast",
+              "queryRef": "_Measures.History Forecast",
               "nativeQueryRef": "Forecast",
               "displayName": "Forecast"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Forecast Low 80"
-                }
-              },
-              "queryRef": "_Measures.Forecast Low 80",
-              "nativeQueryRef": "80% low",
-              "displayName": "80% low"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Forecast High 80"
-                }
-              },
-              "queryRef": "_Measures.Forecast High 80",
-              "nativeQueryRef": "80% high",
-              "displayName": "80% high"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Forecast Low 95"
-                }
-              },
-              "queryRef": "_Measures.Forecast Low 95",
-              "nativeQueryRef": "95% low",
-              "displayName": "95% low"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Forecast High 95"
-                }
-              },
-              "queryRef": "_Measures.Forecast High 95",
-              "nativeQueryRef": "95% high",
-              "displayName": "95% high"
             }
           ]
         }
@@ -623,7 +471,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "health_fan_from2021",
+        "name": "health_fan_from2001",
         "field": {
           "Column": {
             "Expression": {
@@ -663,7 +511,7 @@
                   },
                   "Right": {
                     "Literal": {
-                      "Value": "2021L"
+                      "Value": "2001L"
                     }
                   }
                 }

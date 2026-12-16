@@ -232,8 +232,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Pakistan against the average of its five peers'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Peer Table Title"
                 }
               }
             },

@@ -2,12 +2,12 @@
 "use strict";
 
 const PAGES = [
-  ["01_overview", "Overview", "the latest year, the trend, the largest corridors and eight traffic lights"],
-  ["02_corridors_eid", "Corridors & Eid", "map, shares and concentration of the host countries, and the effect of both Eids"],
-  ["03_macro_drivers", "Macro drivers", "remittances against the rupee and inflation, with a choice of lag"],
+  ["01_overview", "Overview", "the latest year, the trend, the largest corridors and seven traffic lights"],
+  ["02_corridors_eid", "Corridors & Eid", "ranked senders, top-three share and transfer timing around both Eids"],
+  ["03_macro_drivers", "Macro drivers", "remittances against the rupee and inflation, with the selected lag highlighted"],
   ["04_south_asia_outlook", "South Asia & IMF outlook", "six countries on six indicators, and IMF projections to 2031"],
-  ["05_health_forecast", "Health index & forecast", "the PCA index, what drives it, and the forecast with its test error"],
-  ["06_drill_through", "Drill-through", "full history of a chosen corridor, country or indicator"],
+  ["05_health_forecast", "Health index & forecast", "economic stability, forecast range and past errors"],
+  ["06_drill_through", "Drill-through", "yearly history and five-year change for one corridor, country or indicator"],
 ];
 
 function fail(err) {

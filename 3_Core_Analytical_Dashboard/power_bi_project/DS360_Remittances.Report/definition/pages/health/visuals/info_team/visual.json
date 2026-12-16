@@ -98,7 +98,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "DS-360 Data Visualization, Air University Islamabad, Fall 2026. Instructor: Dr. Faiza Qamar",
+                    "value": "Data Visualization, Air University Islamabad. Instructor: Dr. Faiza Qamar",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11.5pt",
@@ -120,7 +120,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Team and course   Group: Jihad bil Data   Zaheem Sajid, Masum Abbas, Asfaar Maham Ghazi   DS-360 Data Visualization, Air University Islamabad, Fall 2026. Instructor: Dr. Faiza Qamar'"
+                  "Value": "'Team and course   Group: Jihad bil Data   Zaheem Sajid, Masum Abbas, Asfaar Maham Ghazi   Data Visualization, Air University Islamabad. Instructor: Dr. Faiza Qamar'"
                 }
               }
             }

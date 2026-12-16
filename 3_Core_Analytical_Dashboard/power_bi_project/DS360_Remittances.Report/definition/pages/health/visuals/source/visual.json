@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Source: World Bank WDI, 2000–2024; State Bank of Pakistan, Workers' Remittances; notebooks 07 and 08. Index and forecast are project calculations, not official figures.",
+                    "value": "Source: World Bank WDI; State Bank of Pakistan, Workers' Remittances; project analysis. Index and forecast are project calculations, not official figures.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8.5pt",
@@ -41,7 +41,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Source: World Bank WDI, 2000–2024; State Bank of Pakistan, Workers'' Remittances; notebooks 07 and 08. Index and forecast are project calculations, not official figures.'"
+                  "Value": "'Source: World Bank WDI; State Bank of Pakistan, Workers'' Remittances; project analysis. Index and forecast are project calculations, not official figures.'"
                 }
               }
             }

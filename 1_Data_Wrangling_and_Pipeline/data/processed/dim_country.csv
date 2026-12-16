@@ -6,7 +6,7 @@ LKA,Sri Lanka,Peer,Emerging and Developing Asia,4,South Asia,member of WB SAS ag
 NPL,Nepal,Peer,Emerging and Developing Asia,5,South Asia,member of WB SAS aggregate (verified),83.639914,28.297925,#b3b3b3,False
 EGY,Egypt,Peer,Middle East and Central Asia,6,,,29.445837,26.186173,#b3b3b3,False
 SAS,WB South Asia aggregate (excl. Pakistan),Aggregate,,7,,,,,#666666,False
-PEER_COMPOSITE,"South Asia peer composite (PPP-weighted IND, BGD, LKA, NPL)",Aggregate,,8,,,,,#6a4ce2,False
+PEER_COMPOSITE,"South Asia peer composite (PPP-weighted IND, BGD, LKA, NPL)",Aggregate,,8,,,,,#484848,False
 G505,Emerging and Developing Asia (IMF),Aggregate,,9,,,,,#8c8c8c,False
 G400,Middle East and Central Asia (IMF),Aggregate,,10,,,,,#b3b3b3,False
 G200,Emerging Market and Developing Economies (IMF),Aggregate,,11,,,,,,False

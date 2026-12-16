@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Source: State Bank of Pakistan, Workers' Remittances; World Bank WDI; Our World in Data (GDP per capita, PPP); IMF World Economic Outlook, October 2026.",
+                    "value": "Source: State Bank of Pakistan, Workers' Remittances · World Bank WDI · OWID.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8.5pt",
@@ -41,7 +41,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Source: State Bank of Pakistan, Workers'' Remittances; World Bank WDI; Our World in Data (GDP per capita, PPP); IMF World Economic Outlook, October 2026.'"
+                  "Value": "'Source: State Bank of Pakistan, Workers'' Remittances · World Bank WDI · OWID.'"
                 }
               }
             }

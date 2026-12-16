@@ -60,33 +60,18 @@
   },
   "visualInteractions": [
     {
-      "source": "fy",
-      "target": "kpi0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "fy",
-      "target": "kpi1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "fy",
-      "target": "kpi2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "fy",
-      "target": "peers",
-      "type": "NoFilter"
-    },
-    {
-      "source": "fy",
-      "target": "score",
+      "source": "month",
+      "target": "fy_total",
       "type": "NoFilter"
     },
     {
       "source": "fy_total",
       "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "month",
       "type": "NoFilter"
     },
     {
@@ -136,6 +121,11 @@
     },
     {
       "source": "fy_total",
+      "target": "money_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
       "target": "peers",
       "type": "NoFilter"
     },
@@ -186,11 +176,6 @@
     },
     {
       "source": "fy_total",
-      "target": "s_hhi",
-      "type": "NoFilter"
-    },
-    {
-      "source": "fy_total",
       "target": "next_head",
       "type": "NoFilter"
     },
@@ -207,6 +192,11 @@
     {
       "source": "money",
       "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "money",
+      "target": "month",
       "type": "NoFilter"
     },
     {
@@ -256,6 +246,11 @@
     },
     {
       "source": "money",
+      "target": "money_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "money",
       "target": "peers",
       "type": "NoFilter"
     },
@@ -306,11 +301,6 @@
     },
     {
       "source": "money",
-      "target": "s_hhi",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
       "target": "next_head",
       "type": "NoFilter"
     },
@@ -327,6 +317,11 @@
     {
       "source": "peers",
       "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "peers",
+      "target": "month",
       "type": "NoFilter"
     },
     {
@@ -381,6 +376,11 @@
     },
     {
       "source": "peers",
+      "target": "money_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "peers",
       "target": "score_title",
       "type": "NoFilter"
     },
@@ -426,11 +426,6 @@
     },
     {
       "source": "peers",
-      "target": "s_hhi",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
       "target": "next_head",
       "type": "NoFilter"
     },
@@ -447,6 +442,11 @@
     {
       "source": "score",
       "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "score",
+      "target": "month",
       "type": "NoFilter"
     },
     {
@@ -501,6 +501,11 @@
     },
     {
       "source": "score",
+      "target": "money_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "score",
       "target": "peers",
       "type": "NoFilter"
     },
@@ -542,11 +547,6 @@
     {
       "source": "score",
       "target": "s_ext_debt",
-      "type": "NoFilter"
-    },
-    {
-      "source": "score",
-      "target": "s_hhi",
       "type": "NoFilter"
     },
     {

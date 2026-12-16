@@ -3,9 +3,9 @@
   "name": "accuracy",
   "position": {
     "x": 1270,
-    "y": 495,
+    "y": 98,
     "z": 1000,
-    "height": 254,
+    "height": 363,
     "width": 290,
     "tabOrder": 14
   },
@@ -140,7 +140,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "4L"
+                  "Value": "5L"
                 }
               }
             }
@@ -213,7 +213,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Table of the forecast models: mean error on the last 24 months, bias and mean error of the rolling test'"
+                  "Value": "'Past errors and bias for each model'"
                 }
               }
             }
@@ -232,8 +232,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'SARIMA missed by 4.0% in the last 24 months, the smallest error'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Accuracy Title"
                 }
               }
             },
@@ -260,7 +265,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mean absolute error of each model'"
+                  "Value": "'Fixed tests across all months. Lower error is better. Positive bias means forecasts ran high.'"
                 }
               }
             },
@@ -307,8 +312,8 @@
                 }
               },
               "queryRef": "_Measures.Model MAPE %",
-              "nativeQueryRef": "Last 24 months",
-              "displayName": "Last 24 months"
+              "nativeQueryRef": "Hold-out",
+              "displayName": "Hold-out"
             },
             {
               "field": {
@@ -337,29 +342,11 @@
                 }
               },
               "queryRef": "_Measures.Model Rolling MAPE %",
-              "nativeQueryRef": "Rolling test",
-              "displayName": "Rolling test"
+              "nativeQueryRef": "Rolling",
+              "displayName": "Rolling"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "_Measures"
-                  }
-                },
-                "Property": "Model MAPE %"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ],
-        "isDefaultSort": false
       }
     }
   }

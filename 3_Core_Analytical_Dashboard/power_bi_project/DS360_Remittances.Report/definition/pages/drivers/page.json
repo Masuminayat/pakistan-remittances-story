@@ -65,83 +65,8 @@
       "type": "NoFilter"
     },
     {
-      "source": "fy",
-      "target": "lagcorr",
-      "type": "NoFilter"
-    },
-    {
-      "source": "fy",
-      "target": "context",
-      "type": "NoFilter"
-    },
-    {
-      "source": "fy",
-      "target": "rolling",
-      "type": "NoFilter"
-    },
-    {
-      "source": "fy",
-      "target": "driver",
-      "type": "NoFilter"
-    },
-    {
-      "source": "fy",
-      "target": "lag",
-      "type": "NoFilter"
-    },
-    {
-      "source": "lag",
-      "target": "lagcorr",
-      "type": "NoFilter"
-    },
-    {
-      "source": "lag",
-      "target": "rolling",
-      "type": "NoFilter"
-    },
-    {
-      "source": "lag",
-      "target": "context",
-      "type": "NoFilter"
-    },
-    {
-      "source": "lag",
-      "target": "fy0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "lag",
-      "target": "fy1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "lag",
-      "target": "fy2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "driver",
-      "target": "rolling",
-      "type": "NoFilter"
-    },
-    {
-      "source": "driver",
-      "target": "context",
-      "type": "NoFilter"
-    },
-    {
-      "source": "driver",
-      "target": "fy0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "driver",
-      "target": "fy1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "driver",
-      "target": "fy2",
+      "source": "month",
+      "target": "scatter",
       "type": "NoFilter"
     },
     {
@@ -151,6 +76,11 @@
     },
     {
       "source": "scatter",
+      "target": "month",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scatter",
       "target": "driver",
       "type": "NoFilter"
     },
@@ -166,22 +96,12 @@
     },
     {
       "source": "scatter",
-      "target": "context",
-      "type": "NoFilter"
-    },
-    {
-      "source": "scatter",
-      "target": "rolling",
-      "type": "NoFilter"
-    },
-    {
-      "source": "scatter",
-      "target": "fy_title",
-      "type": "NoFilter"
-    },
-    {
-      "source": "scatter",
       "target": "fy0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scatter",
+      "target": "period0",
       "type": "NoFilter"
     },
     {
@@ -191,12 +111,27 @@
     },
     {
       "source": "scatter",
+      "target": "period1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scatter",
       "target": "fy2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scatter",
+      "target": "period2",
       "type": "NoFilter"
     },
     {
       "source": "lagcorr",
       "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "lagcorr",
+      "target": "month",
       "type": "NoFilter"
     },
     {
@@ -216,22 +151,12 @@
     },
     {
       "source": "lagcorr",
-      "target": "context",
-      "type": "NoFilter"
-    },
-    {
-      "source": "lagcorr",
-      "target": "rolling",
-      "type": "NoFilter"
-    },
-    {
-      "source": "lagcorr",
-      "target": "fy_title",
-      "type": "NoFilter"
-    },
-    {
-      "source": "lagcorr",
       "target": "fy0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "lagcorr",
+      "target": "period0",
       "type": "NoFilter"
     },
     {
@@ -241,107 +166,17 @@
     },
     {
       "source": "lagcorr",
+      "target": "period1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "lagcorr",
       "target": "fy2",
       "type": "NoFilter"
     },
     {
-      "source": "context",
-      "target": "fy",
-      "type": "NoFilter"
-    },
-    {
-      "source": "context",
-      "target": "driver",
-      "type": "NoFilter"
-    },
-    {
-      "source": "context",
-      "target": "lag",
-      "type": "NoFilter"
-    },
-    {
-      "source": "context",
-      "target": "scatter",
-      "type": "NoFilter"
-    },
-    {
-      "source": "context",
-      "target": "lagcorr",
-      "type": "NoFilter"
-    },
-    {
-      "source": "context",
-      "target": "rolling",
-      "type": "NoFilter"
-    },
-    {
-      "source": "context",
-      "target": "fy_title",
-      "type": "NoFilter"
-    },
-    {
-      "source": "context",
-      "target": "fy0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "context",
-      "target": "fy1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "context",
-      "target": "fy2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "rolling",
-      "target": "fy",
-      "type": "NoFilter"
-    },
-    {
-      "source": "rolling",
-      "target": "driver",
-      "type": "NoFilter"
-    },
-    {
-      "source": "rolling",
-      "target": "lag",
-      "type": "NoFilter"
-    },
-    {
-      "source": "rolling",
-      "target": "scatter",
-      "type": "NoFilter"
-    },
-    {
-      "source": "rolling",
-      "target": "lagcorr",
-      "type": "NoFilter"
-    },
-    {
-      "source": "rolling",
-      "target": "context",
-      "type": "NoFilter"
-    },
-    {
-      "source": "rolling",
-      "target": "fy_title",
-      "type": "NoFilter"
-    },
-    {
-      "source": "rolling",
-      "target": "fy0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "rolling",
-      "target": "fy1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "rolling",
-      "target": "fy2",
+      "source": "lagcorr",
+      "target": "period2",
       "type": "NoFilter"
     }
   ]

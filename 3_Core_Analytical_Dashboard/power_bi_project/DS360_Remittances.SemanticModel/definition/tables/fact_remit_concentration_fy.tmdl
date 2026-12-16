@@ -28,14 +28,6 @@ table fact_remit_concentration_fy
 		summarizeBy: none
 		sourceColumn: top3_share_pct
 
-	/// Herfindahl–Hirschman index Σ share_i² over top-level corridors (shares in %; 0–10,000). 'Other countries' is treated as one corridor; the Jul 2018 split of 3 new corridors mechanically lowers HHI.
-	column hhi
-		dataType: double
-		isHidden
-		lineageTag: fc955dfb-0c1f-5970-a2d5-157f32006820
-		summarizeBy: none
-		sourceColumn: hhi
-
 	/// Largest top-level corridor.
 	column top_corridor
 		dataType: string
@@ -64,9 +56,9 @@ table fact_remit_concentration_fy
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(ProjectRoot & "\data\processed\fact_remit_concentration_fy.csv"), [Delimiter = ",", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\data\processed\fact_remit_concentration_fy.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
-				    Typed = Table.TransformColumnTypes(Blanks, {{"fy_end_year", Int64.Type}, {"n_corridors", Int64.Type}, {"top3_share_pct", type number}, {"hhi", type number}, {"top_corridor", type text}, {"top_corridor_share_pct", type number}, {"is_complete_fy", type logical}}, "en-US")
+				    Typed = Table.TransformColumnTypes(Blanks, {{"fy_end_year", Int64.Type}, {"n_corridors", Int64.Type}, {"top3_share_pct", type number}, {"top_corridor", type text}, {"top_corridor_share_pct", type number}, {"is_complete_fy", type logical}}, "en-US")
 				in
 				    Typed

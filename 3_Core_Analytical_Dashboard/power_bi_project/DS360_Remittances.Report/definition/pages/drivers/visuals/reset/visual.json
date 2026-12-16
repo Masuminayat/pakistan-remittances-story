@@ -3,7 +3,7 @@
   "name": "reset",
   "position": {
     "x": 18,
-    "y": 710,
+    "y": 630,
     "z": 2600,
     "height": 36,
     "width": 200,
@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Reset this page'"
+                  "Value": "'Reset filters'"
                 }
               }
             },

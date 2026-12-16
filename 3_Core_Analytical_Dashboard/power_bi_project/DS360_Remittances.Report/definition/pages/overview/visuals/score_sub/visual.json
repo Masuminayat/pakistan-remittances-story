@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Eight indicators against public benchmarks",
+                    "value": "Seven indicators · fixed benchmarks",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -41,7 +41,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Eight indicators against public benchmarks'"
+                  "Value": "'Seven indicators · fixed benchmarks'"
                 }
               }
             }

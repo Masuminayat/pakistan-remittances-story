@@ -5,7 +5,7 @@
     "x": 276,
     "y": 98,
     "z": 1000,
-    "height": 363,
+    "height": 507,
     "width": 1284,
     "tabOrder": 10
   },
@@ -32,7 +32,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Month'"
+                  "Value": "'Year'"
                 }
               }
             }
@@ -58,8 +58,13 @@
             },
             "titleText": {
               "expr": {
-                "Literal": {
-                  "Value": "'US$ million per month'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Drill Unit"
                 }
               }
             }
@@ -110,7 +115,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Corridor Remittances"
+            "metadata": "_Measures.Drill Series"
           }
         }
       ],
@@ -120,7 +125,7 @@
             "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "2L"
+                  "Value": "3L"
                 }
               }
             }
@@ -140,14 +145,19 @@
             "displayName": {
               "expr": {
                 "Literal": {
-                  "Value": "'Global financial crisis'"
+                  "Value": "'Selected'"
                 }
               }
             },
             "value": {
               "expr": {
-                "Literal": {
-                  "Value": "datetime'2008-09-01T00:00:00'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Drill Year"
                 }
               }
             },
@@ -156,200 +166,9 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8c8c8c'"
+                      "Value": "'#191919'"
                     }
                   }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "20D"
-                }
-              }
-            },
-            "style": {
-              "expr": {
-                "Literal": {
-                  "Value": "'dashed'"
-                }
-              }
-            },
-            "dataLabelShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "dataLabelText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Name'"
-                }
-              }
-            },
-            "dataLabelColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#666666'"
-                    }
-                  }
-                }
-              }
-            },
-            "dataLabelHorizontalPosition": {
-              "expr": {
-                "Literal": {
-                  "Value": "'right'"
-                }
-              }
-            },
-            "dataLabelVerticalPosition": {
-              "expr": {
-                "Literal": {
-                  "Value": "'under'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "1"
-          }
-        },
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "displayName": {
-              "expr": {
-                "Literal": {
-                  "Value": "'COVID-19'"
-                }
-              }
-            },
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "datetime'2020-03-01T00:00:00'"
-                }
-              }
-            },
-            "lineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#8c8c8c'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "20D"
-                }
-              }
-            },
-            "style": {
-              "expr": {
-                "Literal": {
-                  "Value": "'dashed'"
-                }
-              }
-            },
-            "dataLabelShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "dataLabelText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Name'"
-                }
-              }
-            },
-            "dataLabelColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#666666'"
-                    }
-                  }
-                }
-              }
-            },
-            "dataLabelHorizontalPosition": {
-              "expr": {
-                "Literal": {
-                  "Value": "'left'"
-                }
-              }
-            },
-            "dataLabelVerticalPosition": {
-              "expr": {
-                "Literal": {
-                  "Value": "'under'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "2"
-          }
-        },
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "displayName": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Roshan Digital Accounts'"
-                }
-              }
-            },
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "datetime'2020-09-01T00:00:00'"
-                }
-              }
-            },
-            "lineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#8c8c8c'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "20D"
                 }
               }
             },
@@ -367,133 +186,16 @@
                 }
               }
             },
-            "dataLabelText": {
+            "position": {
               "expr": {
                 "Literal": {
-                  "Value": "'Name'"
-                }
-              }
-            },
-            "dataLabelColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#666666'"
-                    }
-                  }
-                }
-              }
-            },
-            "dataLabelHorizontalPosition": {
-              "expr": {
-                "Literal": {
-                  "Value": "'left'"
-                }
-              }
-            },
-            "dataLabelVerticalPosition": {
-              "expr": {
-                "Literal": {
-                  "Value": "'under'"
+                  "Value": "'front'"
                 }
               }
             }
           },
           "selector": {
-            "id": "3"
-          }
-        },
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "displayName": {
-              "expr": {
-                "Literal": {
-                  "Value": "'FX crisis'"
-                }
-              }
-            },
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "datetime'2022-07-01T00:00:00'"
-                }
-              }
-            },
-            "lineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#8c8c8c'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "20D"
-                }
-              }
-            },
-            "style": {
-              "expr": {
-                "Literal": {
-                  "Value": "'dashed'"
-                }
-              }
-            },
-            "dataLabelShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "dataLabelText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Name'"
-                }
-              }
-            },
-            "dataLabelColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#666666'"
-                    }
-                  }
-                }
-              }
-            },
-            "dataLabelHorizontalPosition": {
-              "expr": {
-                "Literal": {
-                  "Value": "'right'"
-                }
-              }
-            },
-            "dataLabelVerticalPosition": {
-              "expr": {
-                "Literal": {
-                  "Value": "'under'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "4"
+            "id": "selected"
           }
         }
       ]
@@ -505,7 +207,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Line chart of monthly remittances for the corridor passed to this page'"
+                  "Value": "'History of the chosen sender, country or indicator'"
                 }
               }
             }
@@ -557,7 +259,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Monthly remittances of the selected corridor. Line without label: Roshan Digital Accounts, Sep 2020'"
+                  "Value": "'Yearly data · line marks the chosen year or latest available. Country views default to remittances as a share of GDP.'"
                 }
               }
             },
@@ -582,15 +284,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_date"
+                      "Entity": "dim_year"
                     }
                   },
-                  "Property": "date"
+                  "Property": "year"
                 }
               },
-              "queryRef": "dim_date.date",
-              "nativeQueryRef": "Month",
-              "displayName": "Month",
+              "queryRef": "dim_year.year",
+              "nativeQueryRef": "Year",
+              "displayName": "Year",
               "active": true
             }
           ]
@@ -605,12 +307,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Corridor Remittances"
+                  "Property": "Drill Series"
                 }
               },
-              "queryRef": "_Measures.Corridor Remittances",
-              "nativeQueryRef": "US$ mn",
-              "displayName": "US$ mn"
+              "queryRef": "_Measures.Drill Series",
+              "nativeQueryRef": "Value",
+              "displayName": "Value"
             }
           ]
         }
@@ -620,12 +322,12 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "drill_monthly_from2000",
+        "name": "drill_monthly_y0",
         "field": {
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "dim_date"
+                "Entity": "dim_year"
               }
             },
             "Property": "year"
@@ -639,7 +341,7 @@
           "From": [
             {
               "Name": "t",
-              "Entity": "dim_date",
+              "Entity": "dim_year",
               "Type": 0
             }
           ],
@@ -660,7 +362,7 @@
                   },
                   "Right": {
                     "Literal": {
-                      "Value": "2000L"
+                      "Value": "2001L"
                     }
                   }
                 }
@@ -670,18 +372,18 @@
         }
       },
       {
-        "name": "drill_monthly_actual",
+        "name": "drill_monthly_y1",
         "field": {
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "dim_date"
+                "Entity": "dim_year"
               }
             },
-            "Property": "is_actual_remit"
+            "Property": "year"
           }
         },
-        "type": "Categorical",
+        "type": "Advanced",
         "isHiddenInViewMode": true,
         "howCreated": "User",
         "filter": {
@@ -689,35 +391,30 @@
           "From": [
             {
               "Name": "t",
-              "Entity": "dim_date",
+              "Entity": "dim_year",
               "Type": 0
             }
           ],
           "Where": [
             {
               "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "t"
-                          }
-                        },
-                        "Property": "is_actual_remit"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "true"
+                "Comparison": {
+                  "ComparisonKind": 4,
+                  "Left": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "t"
                         }
-                      }
-                    ]
-                  ]
+                      },
+                      "Property": "year"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "2026L"
+                    }
+                  }
                 }
               }
             }

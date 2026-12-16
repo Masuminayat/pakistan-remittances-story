@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "kpi0",
   "position": {
-    "x": 1170,
+    "x": 1104,
     "y": 18,
     "z": 1000,
     "height": 62,
-    "width": 134,
+    "width": 156,
     "tabOrder": 3
   },
   "visual": {
@@ -211,7 +211,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'% of GDP (2025): single number'"
+                  "Value": "'GDP share · yearly %: single number'"
                 }
               }
             }
@@ -271,12 +271,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Remittances % GDP"
+                  "Property": "Pakistan Value (peer year)"
                 }
               },
-              "queryRef": "_Measures.Remittances % GDP",
-              "nativeQueryRef": "% of GDP (2025)",
-              "displayName": "% of GDP (2025)"
+              "queryRef": "_Measures.Pakistan Value (peer year)",
+              "nativeQueryRef": "GDP share · yearly %",
+              "displayName": "GDP share · yearly %"
             }
           ]
         }

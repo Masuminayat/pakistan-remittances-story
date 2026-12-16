@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "fy2",
   "position": {
-    "x": 1276,
-    "y": 294,
+    "x": 1164,
+    "y": 656,
     "z": 1000,
-    "height": 64,
-    "width": 278,
+    "height": 106,
+    "width": 390,
     "tabOrder": 23
   },
   "visual": {
@@ -18,7 +18,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "19D"
+                  "Value": "28D"
                 }
               }
             },
@@ -211,7 +211,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'CPI inflation, end of the year: single number for the chosen fiscal year'"
+                  "Value": "'Inflation · year-on-year'"
                 }
               }
             }
@@ -271,12 +271,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "CPI YoY %"
+                  "Property": "Snapshot CPI"
                 }
               },
-              "queryRef": "_Measures.CPI YoY %",
-              "nativeQueryRef": "CPI inflation, end of the year",
-              "displayName": "CPI inflation, end of the year"
+              "queryRef": "_Measures.Snapshot CPI",
+              "nativeQueryRef": "Inflation · year-on-year",
+              "displayName": "Inflation · year-on-year"
             }
           ]
         }

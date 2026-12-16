@@ -59,7 +59,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'How many of the eight indicators are on track, to watch or on alert'"
+                  "Value": "'How many of the seven indicators are on track, to watch or on alert'"
                 }
               }
             }

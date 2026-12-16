@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "fy1",
   "position": {
-    "x": 1276,
-    "y": 224,
+    "x": 723,
+    "y": 656,
     "z": 1000,
-    "height": 64,
-    "width": 278,
+    "height": 106,
+    "width": 389,
     "tabOrder": 22
   },
   "visual": {
@@ -18,7 +18,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "19D"
+                  "Value": "28D"
                 }
               }
             },
@@ -211,7 +211,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'PKR depreciation, end of the year: single number for the chosen fiscal year'"
+                  "Value": "'Rupee depreciation · year-on-year'"
                 }
               }
             }
@@ -271,12 +271,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "PKR Depreciation YoY %"
+                  "Property": "Snapshot FX"
                 }
               },
-              "queryRef": "_Measures.PKR Depreciation YoY %",
-              "nativeQueryRef": "PKR depreciation, end of the year",
-              "displayName": "PKR depreciation, end of the year"
+              "queryRef": "_Measures.Snapshot FX",
+              "nativeQueryRef": "Rupee depreciation · year-on-year",
+              "displayName": "Rupee depreciation · year-on-year"
             }
           ]
         }

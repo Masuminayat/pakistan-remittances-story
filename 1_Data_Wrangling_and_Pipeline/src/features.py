@@ -86,11 +86,6 @@ def fytd(s: pd.Series, fy_end_year: pd.Series) -> pd.Series:
     return s.groupby(fy_end_year.values).cumsum()
 
 
-def hhi(shares_pct: pd.Series) -> float:
-    """Herfindahl–Hirschman index on percentage shares (0–10,000)."""
-    return float((shares_pct ** 2).sum())
-
-
 # ---------------------------------------------------------------------------------------------------------------
 # WEO composite (IMF aggregation method, Database Appendix p. 8–9)
 # ---------------------------------------------------------------------------------------------------------------
@@ -157,8 +152,6 @@ DERIVED_DOCS = {
     "fytd_usd_mn": "Cumulative sum from July of the current Pakistan fiscal year.",
     "share_of_cash_pct": "Corridor value / SBP cash total × 100 (top-level corridors sum to 100%).",
     "top3_share_pct": "Sum of the three largest top-level corridor shares (%).",
-    "hhi": "Herfindahl–Hirschman index Σ share_i² over top-level corridors (shares in %; 0–10,000). 'Other countries' "
-           "is treated as one corridor; the Jul 2018 split of 3 new corridors mechanically lowers HHI.",
     "pkr_depr_mom_pct": "PKR depreciation vs US$, month-on-month: (PKR/USD_t / PKR/USD_{t−1} − 1) × 100 (+ = weaker PKR).",
     "pkr_depr_yoy_pct": "PKR depreciation vs US$, year-on-year (+ = weaker PKR).",
     "remit_total_pkr_bn": "Total remittances converted to PKR billion at the monthly average PKR/USD rate.",

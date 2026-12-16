@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "kpi2",
   "position": {
-    "x": 1438,
+    "x": 1416,
     "y": 18,
     "z": 1000,
     "height": 62,
-    "width": 134,
+    "width": 156,
     "tabOrder": 5
   },
   "visual": {
@@ -211,7 +211,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'CPI inflation (Nov): single number'"
+                  "Value": "'CPI inflation: single number'"
                 }
               }
             }
@@ -271,12 +271,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "CPI YoY %"
+                  "Property": "Snapshot CPI"
                 }
               },
-              "queryRef": "_Measures.CPI YoY %",
-              "nativeQueryRef": "CPI inflation (Nov)",
-              "displayName": "CPI inflation (Nov)"
+              "queryRef": "_Measures.Snapshot CPI",
+              "nativeQueryRef": "CPI inflation",
+              "displayName": "CPI inflation"
             }
           ]
         }

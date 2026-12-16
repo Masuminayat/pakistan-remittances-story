@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Q5: how does Pakistan compare with its neighbours and Egypt?   Q6: what does the IMF expect to 2031?",
+                    "value": "How does Pakistan compare, and what does the IMF expect?",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
@@ -55,7 +55,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'South Asia & IMF outlook Q5: how does Pakistan compare with its neighbours and Egypt?   Q6: what does the IMF expect to 2031?'"
+                  "Value": "'South Asia & IMF outlook How does Pakistan compare, and what does the IMF expect?'"
                 }
               }
             }

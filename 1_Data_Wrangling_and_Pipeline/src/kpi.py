@@ -22,14 +22,12 @@ SBP_TARGET = (5.0, 7.0)            # SBP medium-term inflation target range, %
 SBP_TOLERANCE_PP = 2.0             # project choice: amber within one range-width (2 pp) outside the target
 IMF_EM_DEBT = (60.0, 70.0)         # IMF MAC DSA 2013: 60 = EM signal-approach level, 70 = EM benchmark, % of GDP
 CURRENCY_CRASH_PCT = 25.0          # Frankel & Rose (1996): currency crash = depreciation of at least 25% in a year
-HHI_BANDS = (1000.0, 1800.0)       # US DOJ/FTC Merger Guidelines 2023: >1,000 moderately, >1,800 highly concentrated
 
 SRC = {
     "sbp": "SBP monetary policy statements 2026 (medium-term target 5–7%): https://www.sbp.org.pk",
     "imf": "IMF (2013) Staff Guidance Note for Public DSA in Market-Access Countries, Table 7 and Annex II: "
            "https://www.imf.org/external/np/pp/eng/2013/050913.pdf",
     "fr": "Frankel & Rose (1996) Currency crashes in emerging markets, Journal of International Economics 41",
-    "doj": "US DOJ & FTC (2023) Merger Guidelines, Guideline 1 (HHI bands used as an analogy for corridor concentration)",
     "own": "Project calculation from the processed tables",
 }
 PEERS5 = SOUTH_ASIA_PEERS + ["EGY"]
@@ -81,7 +79,6 @@ def build() -> pd.DataFrame:
     mac = _p("fact_macro_annual")
     weo = _p("fact_weo")
     pk = _p("fact_pk_monthly").set_index("month")
-    con = _p("fact_remit_concentration_fy").query("is_complete_fy").set_index("fy_end_year").hhi
     lab = _p("dim_fy").set_index("fy_end_year").fy_label
 
     def wb(iso, code):
@@ -112,12 +109,12 @@ def build() -> pd.DataFrame:
         f"On track: at or above the previous 10-year average ({h.mean():.1f}%). Watch: above the 10-year low ({h.min():.1f}%). "
         "Alert: below it.", SRC["own"], "Size of the external cushion; a high value is also a dependence.")
     # 3 PKR depreciation
-    d = pk.pkr_depr_yoy_pct.dropna(); m = d.index.max(); lr = d.loc["2000-07-01":].mean()
+    d = pk.pkr_depr_yoy_pct.dropna(); m = pd.Timestamp(last, 6, 1); lr = d.loc["2000-07-01":].mean()
     add("pkr_depr", "PKR depreciation vs US$", "% YoY", d[m], f"{m:%b %Y}", (nan, lr, nan, CURRENCY_CRASH_PCT),
         f"On track: at or below the average since Jul 2000 ({lr:.1f}%). Watch: up to {CURRENCY_CRASH_PCT:.0f}%. Alert: above "
         f"{CURRENCY_CRASH_PCT:.0f}% (currency-crash threshold).", SRC["fr"], "A falling rupee raises import prices and debt costs.")
     # 4 CPI
-    c = pk.cpi_yoy_pct.dropna(); m = c.index.max(); lo, hi = SBP_TARGET; t = SBP_TOLERANCE_PP
+    c = pk.cpi_yoy_pct.dropna(); m = pd.Timestamp(last, 6, 1); lo, hi = SBP_TARGET; t = SBP_TOLERANCE_PP
     add("cpi", "CPI inflation", "% YoY", c[m], f"{m:%b %Y}", (lo, hi, lo - t, hi + t),
         f"On track: inside SBP's medium-term target ({lo:.0f}–{hi:.0f}%). Watch: within {t:.0f} points of it. Alert: further away.",
         SRC["sbp"], "Price stability; high inflation erodes the rupee value of remittances.")
@@ -140,11 +137,6 @@ def build() -> pd.DataFrame:
     add("ext_debt", "External debt, % of GDP", "% of GDP", e[ey], str(ey), (nan, med, nan, q75),
         f"On track: at or below the median of the five peers ({med:.1f}%). Watch: up to their upper quartile ({q75:.1f}%). "
         "Alert: above it.", SRC["own"], "Exposure to foreign-currency repayments.")
-    # 8 corridor concentration
-    hy = int(con.index.max()); h1, h2 = HHI_BANDS
-    add("hhi", "Corridor concentration (HHI)", "index 0–10,000", con[hy], lab[hy], (nan, h1, nan, h2),
-        f"On track: up to {h1:,.0f} (unconcentrated). Watch: up to {h2:,.0f} (moderately concentrated). Alert: above it.",
-        SRC["doj"], "Dependence on a few host countries.", 0)
 
     k = pd.DataFrame(rows)
     write_table(k.drop(columns=["_value", "_period", "_status"]), "dim_kpi", PROCESSED)

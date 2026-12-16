@@ -210,7 +210,7 @@ def build_fact_remit(remit) -> dict[str, pd.DataFrame]:
         for k, g in df[df.is_top_level].groupby(key):
             sh = g.value_usd_mn / g.value_usd_mn.sum() * 100
             rows.append({key: k, "n_corridors": len(g), "top3_share_pct": float(sh.nlargest(3).sum()),
-                         "hhi": F.hhi(sh), "top_corridor": g.loc[g.value_usd_mn.idxmax(), "corridor"],
+                         "top_corridor": g.loc[g.value_usd_mn.idxmax(), "corridor"],
                          "top_corridor_share_pct": float(sh.max())})
         return pd.DataFrame(rows)
     cm = conc(f, "month")

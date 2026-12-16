@@ -245,7 +245,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Fiscal-year totals since 2000 (Jul–Jun), US$ billion'"
+                  "Value": "'Full years · blue marks the selected fiscal year'"
                 }
               }
             },

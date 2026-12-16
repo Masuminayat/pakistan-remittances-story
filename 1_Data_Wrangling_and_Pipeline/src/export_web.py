@@ -111,7 +111,7 @@ def export() -> dict[str, int]:
 
     # 3. FY totals + concentration
     tot = fr[fr.corridor == "Total"][["fy_end_year", "value_usd_mn", "is_complete_fy", "yoy_pct"]]
-    conc = p("fact_remit_concentration_fy")[["fy_end_year", "top3_share_pct", "hhi", "top_corridor",
+    conc = p("fact_remit_concentration_fy")[["fy_end_year", "top3_share_pct", "top_corridor",
                                              "top_corridor_share_pct"]]
     fy = p("dim_fy")[["fy_end_year", "fy_label"]].merge(tot, on="fy_end_year").merge(conc, on="fy_end_year", how="left")
     out["remit_fy"] = write_json("remit_fy", to_payload(fy, {"source": SRC_SBP, "unit": "US$ mn",
@@ -178,7 +178,7 @@ def export() -> dict[str, int]:
             "source": SRC_SBP + " Forecasts: this project (SARIMA and Prophet with Eid regressors), not official.",
             "unit": "US$ mn"}))
     if (PROCESSED / "fact_pca_scores.parquet").exists():
-        sc = p("fact_pca_scores")[["year", "ehi_0_100", "dev_index_0_100", "pc1", "pc2"]]
+        sc = p("fact_pca_scores")[["year", "ehi_0_100", "pc1", "pc2"]]
         out["ehi"] = write_json("ehi", to_payload(sc, {
             "source": "World Bank WDI, Pakistan all-indicators file; PCA by this project (Q7).", "unit": "0–100"}))
     if (PROCESSED / "fact_pk_monthly.parquet").exists():

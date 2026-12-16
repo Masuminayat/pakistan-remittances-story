@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Source: State Bank of Pakistan, Workers' Remittances, PKR per US$ and consumer prices; notebook 04. Correlation is not causation.",
+                    "value": "Source: State Bank of Pakistan, Workers' Remittances · Exchange rates and prices from SBP. A link does not prove cause.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8.5pt",
@@ -41,7 +41,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Source: State Bank of Pakistan, Workers'' Remittances, PKR per US$ and consumer prices; notebook 04. Correlation is not causation.'"
+                  "Value": "'Source: State Bank of Pakistan, Workers'' Remittances · Exchange rates and prices from SBP. A link does not prove cause.'"
                 }
               }
             }

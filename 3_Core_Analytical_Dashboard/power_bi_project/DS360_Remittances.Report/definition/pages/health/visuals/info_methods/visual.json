@@ -72,7 +72,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Eid effects: regression with month dummies and moving-holiday windows. Forecasts: SARIMA and Prophet, tested on the last 24 months and on earlier starting points.",
+                    "value": "Eid effects: regression with month dummies and moving-holiday windows. Forecasts: SARIMA and Prophet, tested on held-out months and on earlier starting points.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11.5pt",
@@ -146,7 +146,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'How it was built   Python cleans every raw file and writes one star schema; this report only reads those tables.   Eid effects: regression with month dummies and moving-holiday windows. Forecasts: SARIMA and Prophet, tested on the last 24 m'"
+                  "Value": "'How it was built   Python cleans every raw file and writes one star schema; this report only reads those tables.   Eid effects: regression with month dummies and moving-holiday windows. Forecasts: SARIMA and Prophet, tested on held-out mont'"
                 }
               }
             }

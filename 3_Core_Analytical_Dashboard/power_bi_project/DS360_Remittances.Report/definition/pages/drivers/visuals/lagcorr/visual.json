@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "lagcorr",
   "position": {
-    "x": 773,
+    "x": 1060,
     "y": 98,
     "z": 1000,
-    "height": 363,
-    "width": 457,
+    "height": 502,
+    "width": 500,
     "tabOrder": 11
   },
   "visual": {
-    "visualType": "columnChart",
+    "visualType": "clusteredColumnChart",
     "objects": {
       "categoryAxis": [
         {
@@ -32,7 +32,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Months by which the driver leads'"
+                  "Value": "'Months the driver leads'"
                 }
               }
             },
@@ -66,7 +66,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Correlation r'"
+                  "Value": "'Correlation'"
                 }
               }
             }
@@ -89,17 +89,20 @@
       "dataPoint": [
         {
           "properties": {
-            "defaultColor": {
+            "fill": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#257de0'"
+                      "Value": "'#b3b3b3'"
                     }
                   }
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "_Measures.Other Lag"
           }
         },
         {
@@ -117,7 +120,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Lag Correlation r"
+            "metadata": "_Measures.Active Lag"
           }
         }
       ],
@@ -140,6 +143,26 @@
             }
           }
         }
+      ],
+      "layout": [
+        {
+          "properties": {
+            "clusteredGapOverlaps": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "clusteredGapSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "100L"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -149,7 +172,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Column chart of the correlation at lags of 0 to 6 months'"
+                  "Value": "'Correlation by lead time, chosen lag in blue'"
                 }
               }
             }
@@ -168,8 +191,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Correlation at each lag, from 0 to 6 months'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Lag Title"
                 }
               }
             },
@@ -196,7 +224,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Follows the driver slicer; point at a column for the Newey–West p-value'"
+                  "Value": "'All months · blue marks the selected lag. Below zero means opposite directions.'"
                 }
               }
             },
@@ -244,17 +272,13 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Lag Correlation r"
+                  "Property": "Other Lag"
                 }
               },
-              "queryRef": "_Measures.Lag Correlation r",
-              "nativeQueryRef": "Correlation r",
-              "displayName": "Correlation r"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
+              "queryRef": "_Measures.Other Lag",
+              "nativeQueryRef": "Other",
+              "displayName": "Other"
+            },
             {
               "field": {
                 "Measure": {
@@ -263,12 +287,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Lag Correlation p (HAC)"
+                  "Property": "Active Lag"
                 }
               },
-              "queryRef": "_Measures.Lag Correlation p (HAC)",
-              "nativeQueryRef": "p-value (HAC)",
-              "displayName": "p-value (HAC)"
+              "queryRef": "_Measures.Active Lag",
+              "nativeQueryRef": "Selected",
+              "displayName": "Selected"
             }
           ]
         }

@@ -24,6 +24,10 @@ Egypt? This project answers seven questions with official data.
 2. Choose Transform data → Edit parameters. `ProjectRoot` must be the full path of the folder `1_Data_Wrangling_and_Pipeline` on your computer.
 3. Click **Refresh**. The pages can also be seen without Power BI in `3_Core_Analytical_Dashboard/screenshots`.
 
+Choose a fiscal year and month in the sidebar. All uses the latest complete year and June for monthly cards. Full-year totals stay annual. Use **Reset filters** to clear both controls. Right-click a corridor or country and select **Drill through** for its history and five-year change.
+
+The dashboard shows reliance on the top three senders, timing around Eid, the selected lag, IMF projections in charcoal against Pakistan blue, and a health index with a separate monthly forecast and likely range. The website retains the interactive corridor map.
+
 ## Open the website
 Use the link above, or start it on your own computer and open http://localhost:8000 :
 ```powershell

@@ -46,7 +46,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "State Bank of Pakistan: workers' remittances by corridor (monthly, from July 1972), PKR per US$ and consumer prices.",
+                    "value": "State Bank of Pakistan: workers' remittances by corridor (monthly, full history), PKR per US$ and consumer prices.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11.5pt",
@@ -72,7 +72,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "World Bank, World Development Indicators: eight indicators for Pakistan and peers, and every indicator available for Pakistan.",
+                    "value": "World Bank, World Development Indicators: seven indicators for Pakistan and peers, and every indicator available for Pakistan.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11.5pt",
@@ -98,7 +98,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "International Monetary Fund, World Economic Outlook, October 2026: history and projections to 2031.",
+                    "value": "International Monetary Fund, World Economic Outlook, history and projections.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11.5pt",
@@ -124,33 +124,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Our World in Data: inflation and GDP per capita (World Bank data).",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "11.5pt",
-                      "color": "#4b5852"
-                    }
-                  }
-                ],
-                "horizontalTextAlignment": "left"
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": " ",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "4pt",
-                      "color": "#6b7770"
-                    }
-                  }
-                ],
-                "horizontalTextAlignment": "left"
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Natural Earth: map positions of host countries.",
+                    "value": "Our World in Data: inflation and GDP per capita. Natural Earth supplies positions for the web map.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11.5pt",
@@ -172,7 +146,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Data sources   State Bank of Pakistan: workers'' remittances by corridor (monthly, from July 1972), PKR per US$ and consumer prices.   World Bank, World Development Indicators: eight indicators for Pakistan and peers, and every indicator ava'"
+                  "Value": "'Data sources   State Bank of Pakistan: workers'' remittances by corridor (monthly, full history), PKR per US$ and consumer prices.   World Bank, World Development Indicators: seven indicators for Pakistan and peers, and every indicator avail'"
                 }
               }
             }

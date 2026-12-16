@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "fy0",
   "position": {
-    "x": 1276,
-    "y": 154,
+    "x": 282,
+    "y": 656,
     "z": 1000,
-    "height": 64,
-    "width": 278,
+    "height": 106,
+    "width": 389,
     "tabOrder": 21
   },
   "visual": {
@@ -18,7 +18,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "19D"
+                  "Value": "28D"
                 }
               }
             },
@@ -211,7 +211,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Remittances, change on the year before: single number for the chosen fiscal year'"
+                  "Value": "'Transfers · year-on-year'"
                 }
               }
             }
@@ -271,12 +271,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "YoY %"
+                  "Property": "Snapshot Growth"
                 }
               },
-              "queryRef": "_Measures.YoY %",
-              "nativeQueryRef": "Remittances, change on the year before",
-              "displayName": "Remittances, change on the year before"
+              "queryRef": "_Measures.Snapshot Growth",
+              "nativeQueryRef": "Transfers · year-on-year",
+              "displayName": "Transfers · year-on-year"
             }
           ]
         }

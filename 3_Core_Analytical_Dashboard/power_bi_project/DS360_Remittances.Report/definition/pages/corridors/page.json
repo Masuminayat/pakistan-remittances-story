@@ -60,73 +60,63 @@
   },
   "visualInteractions": [
     {
-      "source": "fy",
+      "source": "ranking",
+      "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "month",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "kpi3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
       "target": "shares",
       "type": "NoFilter"
     },
     {
-      "source": "fy",
-      "target": "hhi",
+      "source": "ranking",
+      "target": "three",
       "type": "NoFilter"
     },
     {
-      "source": "fy",
+      "source": "ranking",
       "target": "heat",
       "type": "NoFilter"
     },
     {
-      "source": "fy",
+      "source": "ranking",
       "target": "eid",
-      "type": "NoFilter"
-    },
-    {
-      "source": "fy",
-      "target": "profile",
-      "type": "NoFilter"
-    },
-    {
-      "source": "map",
-      "target": "fy",
-      "type": "NoFilter"
-    },
-    {
-      "source": "map",
-      "target": "kpi0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "map",
-      "target": "kpi1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "map",
-      "target": "kpi2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "map",
-      "target": "hhi",
-      "type": "NoFilter"
-    },
-    {
-      "source": "map",
-      "target": "heat",
-      "type": "NoFilter"
-    },
-    {
-      "source": "map",
-      "target": "eid",
-      "type": "NoFilter"
-    },
-    {
-      "source": "map",
-      "target": "profile",
       "type": "NoFilter"
     },
     {
       "source": "shares",
       "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "month",
       "type": "NoFilter"
     },
     {
@@ -146,12 +136,17 @@
     },
     {
       "source": "shares",
-      "target": "map",
+      "target": "kpi3",
       "type": "NoFilter"
     },
     {
       "source": "shares",
-      "target": "hhi",
+      "target": "ranking",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "three",
       "type": "NoFilter"
     },
     {
@@ -165,58 +160,63 @@
       "type": "NoFilter"
     },
     {
-      "source": "shares",
-      "target": "profile",
-      "type": "NoFilter"
-    },
-    {
-      "source": "hhi",
+      "source": "three",
       "target": "fy",
       "type": "NoFilter"
     },
     {
-      "source": "hhi",
+      "source": "three",
+      "target": "month",
+      "type": "NoFilter"
+    },
+    {
+      "source": "three",
       "target": "kpi0",
       "type": "NoFilter"
     },
     {
-      "source": "hhi",
+      "source": "three",
       "target": "kpi1",
       "type": "NoFilter"
     },
     {
-      "source": "hhi",
+      "source": "three",
       "target": "kpi2",
       "type": "NoFilter"
     },
     {
-      "source": "hhi",
-      "target": "map",
+      "source": "three",
+      "target": "kpi3",
       "type": "NoFilter"
     },
     {
-      "source": "hhi",
+      "source": "three",
+      "target": "ranking",
+      "type": "NoFilter"
+    },
+    {
+      "source": "three",
       "target": "shares",
       "type": "NoFilter"
     },
     {
-      "source": "hhi",
+      "source": "three",
       "target": "heat",
       "type": "NoFilter"
     },
     {
-      "source": "hhi",
+      "source": "three",
       "target": "eid",
-      "type": "NoFilter"
-    },
-    {
-      "source": "hhi",
-      "target": "profile",
       "type": "NoFilter"
     },
     {
       "source": "heat",
       "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heat",
+      "target": "month",
       "type": "NoFilter"
     },
     {
@@ -236,7 +236,12 @@
     },
     {
       "source": "heat",
-      "target": "map",
+      "target": "kpi3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "heat",
+      "target": "ranking",
       "type": "NoFilter"
     },
     {
@@ -246,7 +251,7 @@
     },
     {
       "source": "heat",
-      "target": "hhi",
+      "target": "three",
       "type": "NoFilter"
     },
     {
@@ -255,13 +260,13 @@
       "type": "NoFilter"
     },
     {
-      "source": "heat",
-      "target": "profile",
+      "source": "eid",
+      "target": "fy",
       "type": "NoFilter"
     },
     {
       "source": "eid",
-      "target": "fy",
+      "target": "month",
       "type": "NoFilter"
     },
     {
@@ -281,7 +286,12 @@
     },
     {
       "source": "eid",
-      "target": "map",
+      "target": "kpi3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "ranking",
       "type": "NoFilter"
     },
     {
@@ -291,62 +301,12 @@
     },
     {
       "source": "eid",
-      "target": "hhi",
+      "target": "three",
       "type": "NoFilter"
     },
     {
       "source": "eid",
       "target": "heat",
-      "type": "NoFilter"
-    },
-    {
-      "source": "eid",
-      "target": "profile",
-      "type": "NoFilter"
-    },
-    {
-      "source": "profile",
-      "target": "fy",
-      "type": "NoFilter"
-    },
-    {
-      "source": "profile",
-      "target": "kpi0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "profile",
-      "target": "kpi1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "profile",
-      "target": "kpi2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "profile",
-      "target": "map",
-      "type": "NoFilter"
-    },
-    {
-      "source": "profile",
-      "target": "shares",
-      "type": "NoFilter"
-    },
-    {
-      "source": "profile",
-      "target": "hhi",
-      "type": "NoFilter"
-    },
-    {
-      "source": "profile",
-      "target": "heat",
-      "type": "NoFilter"
-    },
-    {
-      "source": "profile",
-      "target": "eid",
       "type": "NoFilter"
     }
   ]

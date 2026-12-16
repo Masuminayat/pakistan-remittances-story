@@ -37,14 +37,6 @@ table fact_remit_concentration_monthly
 		summarizeBy: none
 		sourceColumn: top3_share_pct
 
-	/// Herfindahl–Hirschman index Σ share_i² over top-level corridors (shares in %; 0–10,000). 'Other countries' is treated as one corridor; the Jul 2018 split of 3 new corridors mechanically lowers HHI.
-	column hhi
-		dataType: double
-		isHidden
-		lineageTag: 5939ea83-c99f-5ab9-9fd3-b46dd9472e2a
-		summarizeBy: none
-		sourceColumn: hhi
-
 	/// Largest top-level corridor.
 	column top_corridor
 		dataType: string
@@ -65,9 +57,9 @@ table fact_remit_concentration_monthly
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(ProjectRoot & "\data\processed\fact_remit_concentration_monthly.csv"), [Delimiter = ",", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\data\processed\fact_remit_concentration_monthly.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
-				    Typed = Table.TransformColumnTypes(Blanks, {{"date_key", Int64.Type}, {"month", type date}, {"n_corridors", Int64.Type}, {"top3_share_pct", type number}, {"hhi", type number}, {"top_corridor", type text}, {"top_corridor_share_pct", type number}}, "en-US")
+				    Typed = Table.TransformColumnTypes(Blanks, {{"date_key", Int64.Type}, {"month", type date}, {"n_corridors", Int64.Type}, {"top3_share_pct", type number}, {"top_corridor", type text}, {"top_corridor_share_pct", type number}}, "en-US")
 				in
 				    Typed

@@ -6,7 +6,7 @@
     "y": 14,
     "z": 2000,
     "height": 66,
-    "width": 900,
+    "width": 1100,
     "tabOrder": 1
   },
   "visual": {
@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Right-click a corridor, country or indicator on any page and choose Drill through",
+                    "value": "Right-click a corridor, country or indicator and choose Drill through. Use Back to return.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
@@ -55,7 +55,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Time-series drill-through Right-click a corridor, country or indicator on any page and choose Drill through'"
+                  "Value": "'Time-series drill-through Right-click a corridor, country or indicator and choose Drill through. Use Back to return.'"
                 }
               }
             }

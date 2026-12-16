@@ -1,12 +1,8 @@
 """Q7: reduce ~1,500 World Bank indicators for Pakistan to a compact, uncorrelated subset and an
-Economic Health Index (EHI), plus a long-run development index for comparison.
+Economic Health Index (EHI).
 
-Two indices, because they answer different questions:
  * **Economic Health Index (main):** PC1 of macro balances: growth rates, inflation and ratios to GDP, GNI, export
    earnings, reserves, imports, external debt or the labour force. It says how stable the economy was in a year.
- * **Long-run development index (secondary):** PC1 of all screened indicators, levels included. It is almost a
-   straight time trend (bigger economy, longer lives, but also larger debts and higher prices), so it must not be
-   called "health". It was the main index until 13 Dec 2026.
 
 Pipeline (every step logged, see 1_Data_Wrangling_and_Pipeline/logs/pca_*.csv):
  1. coverage screen: ≥ `min_coverage` non-missing years in `years` (default 80%, 2000–2024; 2025 is sparse);
@@ -45,8 +41,6 @@ from sklearn.preprocessing import StandardScaler
 # Economic Health Index: direction that everybody would call healthy (+1 = higher is healthier)
 ANCHORS = {"NY.GDP.MKTP.KD.ZG": 1, "FP.CPI.TOTL.ZG": -1, "SL.UEM.TOTL.ZS": -1, "FI.RES.TOTL.MO": 1,
            "DT.DOD.DECT.GN.ZS": -1, "DT.TDS.DECT.EX.ZS": -1}
-# Long-run development index: income and life expectancy up, child mortality down
-DEV_ANCHORS = {"NY.GDP.PCAP.KD": 1, "SP.DYN.LE00.IN": 1, "SH.DYN.MORT": -1}
 MACRO_PREFIXES = {"NY", "NE", "NV", "BN", "BX", "BM", "BG", "TG", "FP", "FM", "FS", "FD", "FI", "DT", "SL", "CM"}
 
 
@@ -202,20 +196,18 @@ def agreement(clusters: pd.Series, load: pd.DataFrame, k: int) -> float:
 
 
 def run(wide: pd.DataFrame, names: pd.Series, years=(2000, 2024), min_coverage=0.8, prune_r=0.95,
-        var_target=0.9, subset_r=0.7, kind: str = "health", extra=(), without=()) -> dict:
+        var_target=0.9, subset_r=0.7, extra=(), without=()) -> dict:
     """Full Q7 pipeline; returns every intermediate needed for the notebook, tests and exports.
 
-    `kind="health"` applies steps 4 and 5 and gives the Economic Health Index; `kind="development"` skips them and gives
-    the long-run index. `extra` / `without` add or remove indicator codes for the robustness checks."""
+    `extra` / `without` add or remove indicator codes for the robustness checks."""
     x, log, imp = screen(wide, years, min_coverage)
-    anchors, n_screened = (ANCHORS if kind == "health" else DEV_ANCHORS), x.shape[1]
-    if kind == "health":
-        sf = [c for c in x.columns if is_scale_free(names[c])]
-        mb = [c for c in sf if is_macro_balance(c, names[c])]
-        log.loc[[c for c in x.columns if c not in sf], "stage_dropped"] = "4_not_scale_free"
-        log.loc[[c for c in sf if c not in mb], "stage_dropped"] = "5_not_macro_balance"
-        x = x[[c for c in x.columns if (c in mb or c in extra) and c not in without]]
-    kept = prune(x, names, prune_r, first=anchors if kind == "health" else ())
+    anchors, n_screened = ANCHORS, x.shape[1]
+    sf = [c for c in x.columns if is_scale_free(names[c])]
+    mb = [c for c in sf if is_macro_balance(c, names[c])]
+    log.loc[[c for c in x.columns if c not in sf], "stage_dropped"] = "4_not_scale_free"
+    log.loc[[c for c in sf if c not in mb], "stage_dropped"] = "5_not_macro_balance"
+    x = x[[c for c in x.columns if (c in mb or c in extra) and c not in without]]
+    kept = prune(x, names, prune_r, first=anchors)
     log.loc[[c for c in x.columns if c not in kept], "stage_dropped"] = f"6_pruned_r>{prune_r}"
     xk = x[kept]
     p, scores, load = run_pca(xk)
@@ -241,14 +233,13 @@ def leave_one_year_out(x: pd.DataFrame, load: pd.Series) -> float:
     return float(min(abs(np.corrcoef(run_pca(x.drop(y))[2].PC1, load)[0, 1]) for y in x.index))
 
 
-def export(o: dict, dev: dict) -> dict[str, pd.DataFrame]:
-    """`o` = health run, `dev` = development run. Write fact_pca_scores, pca_loadings, pca_features (processed, CSV + Parquet) and the imputation log."""
+def export(o: dict) -> dict[str, pd.DataFrame]:
+    """Write scores, weights, feature selection and imputation records."""
     from .common import log_missing, write_table
     from .paths import AUDIT, PROCESSED
     sc = o["scores"].iloc[:, :5].copy()
     sc.columns = [c.lower() for c in sc.columns]
     sc["ehi_0_100"] = o["index"]
-    sc["dev_index_0_100"] = dev["index"].reindex(sc.index)
     sc = sc.rename_axis("year").reset_index()
     ld = o["loadings"].iloc[:, :5].rename_axis("indicator_code").reset_index().melt(
         id_vars="indicator_code", var_name="component", value_name="loading")
@@ -257,10 +248,9 @@ def export(o: dict, dev: dict) -> dict[str, pd.DataFrame]:
     ld["abs_rank"] = ld.groupby("component").loading.transform(lambda s: s.abs().rank(ascending=False)).astype(int)
     ft = o["log"].rename_axis("indicator_code").reset_index()
     ft["cluster"] = ft.cluster.astype("Int64")
-    ft["in_dev_index"] = ft.indicator_code.isin(dev["x"].columns)
     ft["coverage_pct"] = ft.pop("coverage") * 100
     ft["short_name"] = ft.name.map(short_name)
-    ft = ft[["indicator_code", "name", "short_name", "coverage_pct", "stage_dropped", "kept_final", "in_compact_subset", "in_dev_index", "cluster",
+    ft = ft[["indicator_code", "name", "short_name", "coverage_pct", "stage_dropped", "kept_final", "in_compact_subset", "cluster",
              "interpretability"]].rename(columns={"name": "indicator_name"})
     evr = np.asarray(o["evr"]) * 100
     va = pd.DataFrame({"component_num": np.arange(1, len(evr) + 1), "explained_variance_pct": evr,

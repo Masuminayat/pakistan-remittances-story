@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Q1: how large are remittances, and where does the economy stand?",
+                    "value": "How much money arrives, and where does the economy stand?",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
@@ -55,7 +55,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Executive overview Q1: how large are remittances, and where does the economy stand?'"
+                  "Value": "'Executive overview How much money arrives, and where does the economy stand?'"
                 }
               }
             }

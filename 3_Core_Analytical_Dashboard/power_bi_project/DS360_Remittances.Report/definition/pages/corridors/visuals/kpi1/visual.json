@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "kpi1",
   "position": {
-    "x": 1272,
+    "x": 1092,
     "y": 18,
     "z": 1000,
     "height": 62,
-    "width": 150,
+    "width": 160,
     "tabOrder": 4
   },
   "visual": {
@@ -211,7 +211,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top three corridors: single number'"
+                  "Value": "'Its share: single number'"
                 }
               }
             }
@@ -271,12 +271,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Top-3 Share %"
+                  "Property": "Leader Share"
                 }
               },
-              "queryRef": "_Measures.Top-3 Share %",
-              "nativeQueryRef": "Top three corridors",
-              "displayName": "Top three corridors"
+              "queryRef": "_Measures.Leader Share",
+              "nativeQueryRef": "Its share",
+              "displayName": "Its share"
             }
           ]
         }

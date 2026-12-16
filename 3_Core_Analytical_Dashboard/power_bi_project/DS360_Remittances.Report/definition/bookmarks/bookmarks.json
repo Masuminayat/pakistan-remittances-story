@@ -20,7 +20,8 @@
         "bm_corridors_reset",
         "bm_drivers_reset",
         "bm_outlook_reset",
-        "bm_health_reset"
+        "bm_health_reset",
+        "bm_drill_reset"
       ]
     },
     {
@@ -36,7 +37,9 @@
         "bm_outlook_info",
         "bm_outlook_info_close",
         "bm_health_info",
-        "bm_health_info_close"
+        "bm_health_info_close",
+        "bm_drill_info",
+        "bm_drill_info_close"
       ]
     }
   ]

@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Source: State Bank of Pakistan; World Bank WDI; IMF World Economic Outlook, October 2026. Project calculations.",
+                    "value": "Source: State Bank of Pakistan; World Bank WDI; IMF World Economic Outlook. Project calculations.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8.5pt",
@@ -41,7 +41,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Source: State Bank of Pakistan; World Bank WDI; IMF World Economic Outlook, October 2026. Project calculations.'"
+                  "Value": "'Source: State Bank of Pakistan; World Bank WDI; IMF World Economic Outlook. Project calculations.'"
                 }
               }
             }

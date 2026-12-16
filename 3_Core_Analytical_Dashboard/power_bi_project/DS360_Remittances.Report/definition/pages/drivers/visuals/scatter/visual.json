@@ -5,8 +5,8 @@
     "x": 276,
     "y": 98,
     "z": 1000,
-    "height": 363,
-    "width": 457,
+    "height": 502,
+    "width": 744,
     "tabOrder": 10
   },
   "visual": {
@@ -32,7 +32,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Driver, 12-month change (log points, about %)'"
+                  "Value": "'Driver change, approx. %'"
                 }
               }
             }
@@ -59,7 +59,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Remittance growth, log points'"
+                  "Value": "'Transfer growth, approx. %'"
                 }
               }
             }
@@ -200,7 +200,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'One dot per month; 12-month changes in log points (about %); dashed line = linear trend'"
+                  "Value": "'All years · each dot compares annual changes for one month. Dashed line shows the overall link.'"
                 }
               }
             },

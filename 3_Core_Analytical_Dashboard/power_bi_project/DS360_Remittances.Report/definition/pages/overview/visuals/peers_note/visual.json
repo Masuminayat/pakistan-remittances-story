@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Pakistan depends more on remittances than India or Bangladesh, and far less than Nepal.",
+                    "value": "Yearly data use the fiscal end year or the latest available year. A larger share means greater dependence.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -41,7 +41,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pakistan depends more on remittances than India or Bangladesh, and far less than Nepal.'"
+                  "Value": "'Yearly data use the fiscal end year or the latest available year. A larger share means greater dependence.'"
                 }
               }
             }

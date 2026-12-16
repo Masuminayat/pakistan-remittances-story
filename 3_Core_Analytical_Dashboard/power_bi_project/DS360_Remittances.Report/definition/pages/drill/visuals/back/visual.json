@@ -3,7 +3,7 @@
   "name": "back",
   "position": {
     "x": 18,
-    "y": 710,
+    "y": 548,
     "z": 2600,
     "height": 36,
     "width": 200,
@@ -193,7 +193,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Go back to the previous page'"
+                  "Value": "'Return to the source page'"
                 }
               }
             }

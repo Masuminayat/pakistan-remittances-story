@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Q4: do remittances respond to a weaker rupee and to inflation?",
+                    "value": "Do transfers move with the rupee or prices?",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
@@ -55,7 +55,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Macro drivers Q4: do remittances respond to a weaker rupee and to inflation?'"
+                  "Value": "'Macro drivers Do transfers move with the rupee or prices?'"
                 }
               }
             }

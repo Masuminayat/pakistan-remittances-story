@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "and South Asia, 2000–2031",
+                    "value": "and South Asia",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "9pt",
@@ -55,7 +55,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pakistan''s Remittances and South Asia, 2000–2031'"
+                  "Value": "'Pakistan''s Remittances and South Asia'"
                 }
               }
             }

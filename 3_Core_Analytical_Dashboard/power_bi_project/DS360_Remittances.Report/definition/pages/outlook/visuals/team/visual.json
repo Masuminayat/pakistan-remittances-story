@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Jihad bil Data · DS-360 · Fall 2026",
+                    "value": "Jihad bil Data · Air University",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8.5pt",
@@ -41,7 +41,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Jihad bil Data · DS-360 · Fall 2026'"
+                  "Value": "'Jihad bil Data · Air University'"
                 }
               }
             }

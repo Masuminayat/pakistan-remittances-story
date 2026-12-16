@@ -98,7 +98,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "SBP changed its corridor list in July 2018 and its method in July 2019, so long corridor comparisons need care.",
+                    "value": "SBP changed its corridor list and later its reporting method, so long corridor comparisons need care.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11.5pt",
@@ -146,7 +146,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Limits   Only formal channels are recorded; hawala and hundi are not.   Correlations do not prove causes. Projections and forecasts are uncertain.   SBP changed its corridor list in July 2018 and its method in July 2019, so long corridor co'"
+                  "Value": "'Limits   Only formal channels are recorded; hawala and hundi are not.   Correlations do not prove causes. Projections and forecasts are uncertain.   SBP changed its corridor list and later its reporting method, so long corridor comparisons '"
                 }
               }
             }

@@ -5,7 +5,7 @@
     "x": 1218,
     "y": 174,
     "z": 1000,
-    "height": 426,
+    "height": 382,
     "width": 246,
     "tabOrder": 32
   },
@@ -185,7 +185,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Table of eight macro indicators with their latest value'"
+                  "Value": "'Table of seven macro indicators with their latest value'"
                 }
               }
             }
@@ -265,8 +265,8 @@
                 }
               },
               "queryRef": "_Measures.KPI Display",
-              "nativeQueryRef": "Latest",
-              "displayName": "Latest"
+              "nativeQueryRef": "Value",
+              "displayName": "Value"
             }
           ]
         }

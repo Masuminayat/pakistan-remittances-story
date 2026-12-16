@@ -161,62 +161,27 @@
   "visualInteractions": [
     {
       "source": "monthly",
-      "target": "annual",
+      "target": "fy",
       "type": "NoFilter"
     },
     {
       "source": "monthly",
-      "target": "tree",
+      "target": "month",
       "type": "NoFilter"
     },
     {
       "source": "monthly",
-      "target": "country",
+      "target": "compare0",
       "type": "NoFilter"
     },
     {
-      "source": "annual",
-      "target": "monthly",
+      "source": "monthly",
+      "target": "compare1",
       "type": "NoFilter"
     },
     {
-      "source": "annual",
-      "target": "tree",
-      "type": "NoFilter"
-    },
-    {
-      "source": "annual",
-      "target": "country",
-      "type": "NoFilter"
-    },
-    {
-      "source": "tree",
-      "target": "monthly",
-      "type": "NoFilter"
-    },
-    {
-      "source": "tree",
-      "target": "annual",
-      "type": "NoFilter"
-    },
-    {
-      "source": "tree",
-      "target": "country",
-      "type": "NoFilter"
-    },
-    {
-      "source": "country",
-      "target": "monthly",
-      "type": "NoFilter"
-    },
-    {
-      "source": "country",
-      "target": "annual",
-      "type": "NoFilter"
-    },
-    {
-      "source": "country",
-      "target": "tree",
+      "source": "monthly",
+      "target": "compare2",
       "type": "NoFilter"
     }
   ]

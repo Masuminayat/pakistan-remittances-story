@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "kpi1",
   "position": {
-    "x": 1304,
+    "x": 1260,
     "y": 18,
     "z": 1000,
     "height": 62,
-    "width": 134,
+    "width": 156,
     "tabOrder": 4
   },
   "visual": {
@@ -211,7 +211,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'PKR per US$ (Nov): single number'"
+                  "Value": "'PKR per US$: single number'"
                 }
               }
             }
@@ -271,12 +271,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "PKR/USD (last month)"
+                  "Property": "Snapshot Rate"
                 }
               },
-              "queryRef": "_Measures.PKR/USD (last month)",
-              "nativeQueryRef": "PKR per US$ (Nov)",
-              "displayName": "PKR per US$ (Nov)"
+              "queryRef": "_Measures.Snapshot Rate",
+              "nativeQueryRef": "PKR per US$",
+              "displayName": "PKR per US$"
             }
           ]
         }

@@ -22,11 +22,11 @@ COUNTRY_COLORS = {
     "PAK": PAKISTAN,
     **{k: CONTEXT_GREY for k in ("IND", "BGD", "LKA", "NPL", "EGY")},      # named by labels or titles, not by colour
     "SAS": "#666666",     # WB South Asia aggregate (excl. PAK): neutral, an aggregate is not an entity hue
-    "PEER_COMPOSITE": CATEGORICAL[6],  # violet: PPP-weighted IND/BGD/LKA/NPL composite (WEO method)
+    "PEER_COMPOSITE": "#484848",  # charcoal: PPP-weighted IND/BGD/LKA/NPL composite (WEO method)
     "G505": "#8c8c8c",    # IMF Emerging & Developing Asia (grey)
     "G400": "#b3b3b3",    # IMF Middle East & Central Asia (light grey)
 }
-COUNTRY_COLORS_DARK = {"PAK": "#338ced", **{k: "#7a7a7a" for k in ("IND", "BGD", "LKA", "NPL", "EGY")}, "SAS": "#9c9c9c", "PEER_COMPOSITE": "#9887ef", "G505": "#7a7a7a",
+COUNTRY_COLORS_DARK = {"PAK": "#338ced", **{k: "#7a7a7a" for k in ("IND", "BGD", "LKA", "NPL", "EGY")}, "SAS": "#9c9c9c", "PEER_COMPOSITE": "#c5c5c5", "G505": "#7a7a7a",
                        "G400": "#5c5c5c"}
 COUNTRY_NAMES = {"PAK": "Pakistan", "IND": "India", "BGD": "Bangladesh", "LKA": "Sri Lanka", "NPL": "Nepal",
                  "EGY": "Egypt", "SAS": "WB South Asia aggregate (excl. Pakistan)",
@@ -36,7 +36,7 @@ COUNTRY_NAMES = {"PAK": "Pakistan", "IND": "India", "BGD": "Bangladesh", "LKA": 
 CORRIDOR_ORDER = ["Saudi Arabia", "UAE", "UK", "USA", "Other GCC", "EU", "Malaysia"]
 CORRIDOR_COLORS = dict(zip(CORRIDOR_ORDER, ["#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2",
                                              "#ec4647"]))
-CORRIDOR_COLORS_DARK = dict(zip(CORRIDOR_ORDER, ["#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef",
+CORRIDOR_COLORS_DARK = dict(zip(CORRIDOR_ORDER, ["#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#c5c5c5",
                                                   "#eb6263"]))
 OTHER_GREY = "#8c8c8c"
 

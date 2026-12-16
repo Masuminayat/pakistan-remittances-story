@@ -52,13 +52,6 @@ table pca_features
 		summarizeBy: none
 		sourceColumn: in_compact_subset
 
-	/// Indicator enters the PCA of the long-run development index.
-	column in_dev_index
-		dataType: boolean
-		lineageTag: 94017a03-9876-5580-97af-998b0a366be7
-		summarizeBy: none
-		sourceColumn: in_dev_index
-
 	/// Ward hierarchical-clustering family of the kept indicator.
 	column cluster
 		dataType: int64
@@ -78,9 +71,9 @@ table pca_features
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(ProjectRoot & "\data\processed\pca_features.csv"), [Delimiter = ",", Columns = 10, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\data\processed\pca_features.csv"), [Delimiter = ",", Columns = 9, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
 				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
-				    Typed = Table.TransformColumnTypes(Blanks, {{"indicator_code", type text}, {"indicator_name", type text}, {"short_name", type text}, {"coverage_pct", type number}, {"stage_dropped", type text}, {"kept_final", type logical}, {"in_compact_subset", type logical}, {"in_dev_index", type logical}, {"cluster", Int64.Type}, {"interpretability", type number}}, "en-US")
+				    Typed = Table.TransformColumnTypes(Blanks, {{"indicator_code", type text}, {"indicator_name", type text}, {"short_name", type text}, {"coverage_pct", type number}, {"stage_dropped", type text}, {"kept_final", type logical}, {"in_compact_subset", type logical}, {"cluster", Int64.Type}, {"interpretability", type number}}, "en-US")
 				in
 				    Typed

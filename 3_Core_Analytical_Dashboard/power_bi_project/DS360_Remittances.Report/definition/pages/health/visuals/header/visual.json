@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Q7: can about 1,500 indicators become one index?   And where are remittances heading?",
+                    "value": "How stable is the economy? How much might families send?",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
@@ -55,7 +55,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Health index & forecast Q7: can about 1,500 indicators become one index?   And where are remittances heading?'"
+                  "Value": "'Health index & forecast How stable is the economy? How much might families send?'"
                 }
               }
             }

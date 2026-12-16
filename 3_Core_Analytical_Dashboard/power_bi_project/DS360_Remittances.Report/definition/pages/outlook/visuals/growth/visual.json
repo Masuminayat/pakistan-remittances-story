@@ -35,6 +35,20 @@
                   "Value": "'WEO year'"
                 }
               }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "2001D"
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "2031D"
+                }
+              }
             }
           }
         }
@@ -128,7 +142,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6a4ce2'"
+                      "Value": "'#484848'"
                     }
                   }
                 }
@@ -146,7 +160,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6a4ce2'"
+                      "Value": "'#484848'"
                     }
                   }
                 }
@@ -240,14 +254,19 @@
             "displayName": {
               "expr": {
                 "Literal": {
-                  "Value": "'FX crisis'"
+                  "Value": "'Selected'"
                 }
               }
             },
             "value": {
               "expr": {
-                "Literal": {
-                  "Value": "2022D"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Latest FY Key"
                 }
               }
             },
@@ -256,16 +275,9 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8c8c8c'"
+                      "Value": "'#191919'"
                     }
                   }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "20D"
                 }
               }
             },
@@ -279,45 +291,61 @@
             "dataLabelShow": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
-            "dataLabelText": {
+            "position": {
               "expr": {
                 "Literal": {
-                  "Value": "'Name'"
-                }
-              }
-            },
-            "dataLabelColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#666666'"
-                    }
-                  }
-                }
-              }
-            },
-            "dataLabelHorizontalPosition": {
-              "expr": {
-                "Literal": {
-                  "Value": "'left'"
-                }
-              }
-            },
-            "dataLabelVerticalPosition": {
-              "expr": {
-                "Literal": {
-                  "Value": "'under'"
+                  "Value": "'front'"
                 }
               }
             }
           },
           "selector": {
-            "id": "1"
+            "id": "selected"
+          }
+        }
+      ],
+      "seriesLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showByDefault": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Pakistan Actual"
           }
         },
         {
@@ -328,88 +356,38 @@
                   "Value": "true"
                 }
               }
-            },
-            "displayName": {
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Pakistan Projection"
+          }
+        },
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'Projections start'"
-                }
-              }
-            },
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "2025.5D"
-                }
-              }
-            },
-            "lineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#8c8c8c'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "20D"
-                }
-              }
-            },
-            "style": {
-              "expr": {
-                "Literal": {
-                  "Value": "'dashed'"
-                }
-              }
-            },
-            "dataLabelShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "dataLabelText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Name'"
-                }
-              }
-            },
-            "dataLabelColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#666666'"
-                    }
-                  }
-                }
-              }
-            },
-            "dataLabelHorizontalPosition": {
-              "expr": {
-                "Literal": {
-                  "Value": "'right'"
-                }
-              }
-            },
-            "dataLabelVerticalPosition": {
-              "expr": {
-                "Literal": {
-                  "Value": "'under'"
+                  "Value": "false"
                 }
               }
             }
           },
           "selector": {
-            "id": "2"
+            "metadata": "_Measures.South Asia Composite Actual"
+          }
+        },
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.South Asia Composite Projection"
           }
         }
       ]
@@ -473,7 +451,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Blue = Pakistan, violet = South Asia composite. Solid = actual, dashed = IMF projection'"
+                  "Value": "'Yearly data · solid actual, dashed IMF estimate · marker at FY end'"
                 }
               }
             },
@@ -525,8 +503,8 @@
                 }
               },
               "queryRef": "_Measures.Pakistan Actual",
-              "nativeQueryRef": "Pakistan (actual)",
-              "displayName": "Pakistan (actual)"
+              "nativeQueryRef": "Pakistan history",
+              "displayName": "Pakistan history"
             },
             {
               "field": {
@@ -555,8 +533,8 @@
                 }
               },
               "queryRef": "_Measures.South Asia Composite Actual",
-              "nativeQueryRef": "South Asia composite (actual)",
-              "displayName": "South Asia composite (actual)"
+              "nativeQueryRef": "South Asia history",
+              "displayName": "South Asia history"
             },
             {
               "field": {
@@ -570,8 +548,8 @@
                 }
               },
               "queryRef": "_Measures.South Asia Composite Projection",
-              "nativeQueryRef": "South Asia composite",
-              "displayName": "South Asia composite"
+              "nativeQueryRef": "South Asia",
+              "displayName": "South Asia"
             }
           ]
         }
@@ -621,7 +599,7 @@
                   },
                   "Right": {
                     "Literal": {
-                      "Value": "2010L"
+                      "Value": "2001L"
                     }
                   }
                 }

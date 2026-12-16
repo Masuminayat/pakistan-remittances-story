@@ -275,8 +275,8 @@
                 }
               },
               "queryRef": "_Measures.Next FY Forecast (US$ bn)",
-              "nativeQueryRef": "Next fiscal year",
-              "displayName": "Next fiscal year"
+              "nativeQueryRef": "Forecast · full FY",
+              "displayName": "Forecast · full FY"
             }
           ]
         }

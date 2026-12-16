@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "generated": "2026-12-13",
+  "generated": "2026-12-17",
   "generator": "src/results.py via notebooks/*.ipynb",
   "rule": "every number shown in Power BI, the web story or the report must trace to this file"
  },
@@ -482,7 +482,7 @@
   "cpi_period": {
    "source": "latest actual",
    "unit": "period",
-   "value": "Nov 2026"
+   "value": "Jun 2026"
   },
   "cpi_status": {
    "source": "src/kpi.py",
@@ -493,7 +493,7 @@
    "note": "On track: inside SBP's medium-term target (5–7%). Watch: within 2 points of it. Alert: further away.",
    "source": "SBP monetary policy statements 2026 (medium-term target 5–7%): https://www.sbp.org.pk",
    "unit": "% YoY",
-   "value": 9.7
+   "value": 11.1
   },
   "ext_debt_period": {
    "source": "latest actual",
@@ -543,26 +543,10 @@
    "unit": "% of GDP",
    "value": 69.848
   },
-  "hhi_period": {
-   "source": "latest actual",
-   "unit": "period",
-   "value": "FY2025-26"
-  },
-  "hhi_status": {
-   "source": "src/kpi.py",
-   "unit": "status",
-   "value": "warning"
-  },
-  "hhi_value": {
-   "note": "On track: up to 1,000 (unconcentrated). Watch: up to 1,800 (moderately concentrated). Alert: above it.",
-   "source": "US DOJ & FTC (2023) Merger Guidelines, Guideline 1 (HHI bands used as an analogy for corridor concentration)",
-   "unit": "index 0–10,000",
-   "value": 1575.854789
-  },
   "pkr_depr_period": {
    "source": "latest actual",
    "unit": "period",
-   "value": "Nov 2026"
+   "value": "Jun 2026"
   },
   "pkr_depr_status": {
    "source": "src/kpi.py",
@@ -573,7 +557,7 @@
    "note": "On track: at or below the average since Jul 2000 (7.1%). Watch: up to 25%. Alert: above 25% (currency-crash threshold).",
    "source": "Frankel & Rose (1996) Currency crashes in emerging markets, Journal of International Economics 41",
    "unit": "% YoY",
-   "value": -1.425511
+   "value": -1.562042
   },
   "remit_gdp_period": {
    "source": "latest actual",
@@ -814,36 +798,6 @@
    "source": "SBP Saudi + UAE + Other GCC, FY2000-01 → FY2025-26",
    "unit": "pp",
    "value": -13.69347
-  },
-  "hhi_base": {
-   "source": "fact_remit_concentration_fy",
-   "unit": "index 0–10,000",
-   "value": 1899.561054
-  },
-  "hhi_latest": {
-   "source": "fact_remit_concentration_fy",
-   "unit": "index 0–10,000",
-   "value": 1575.854789
-  },
-  "hhi_min": {
-   "source": "since FY1972-73",
-   "unit": "index",
-   "value": 1504.304252
-  },
-  "hhi_min_fy": {
-   "source": "SBP",
-   "unit": "label",
-   "value": "FY2022-23"
-  },
-  "hhi_peak": {
-   "source": "since FY1972-73",
-   "unit": "index",
-   "value": 3379.426903
-  },
-  "hhi_peak_fy": {
-   "source": "SBP",
-   "unit": "label",
-   "value": "FY1972-73"
   },
   "latest_fy_label": {
    "source": "SBP",
@@ -2282,51 +2236,6 @@
    "source": "shared with 0.90 run",
    "unit": "indicators",
    "value": 2
-  },
-  "dev_2000": {
-   "source": "development index",
-   "unit": "0–100",
-   "value": 0.0
-  },
-  "dev_latest": {
-   "source": "development index",
-   "unit": "0–100",
-   "value": 100.0
-  },
-  "dev_n_kept": {
-   "source": "|r| ≤ 0.95, levels included",
-   "unit": "indicators",
-   "value": 235
-  },
-  "dev_pc1_var_pct": {
-   "source": "PCA of levels",
-   "unit": "%",
-   "value": 37.537995
-  },
-  "dev_r_gdppc": {
-   "source": "orientation anchor",
-   "unit": "r",
-   "value": 0.982841
-  },
-  "dev_r_life_exp": {
-   "source": "orientation anchor",
-   "unit": "r",
-   "value": 0.976225
-  },
-  "dev_r_u5_mortality": {
-   "source": "orientation anchor",
-   "unit": "r",
-   "value": -0.99486
-  },
-  "dev_r_year": {
-   "source": "development index vs year",
-   "unit": "r",
-   "value": 0.995784
-  },
-  "dev_years_up": {
-   "source": "development index rose vs previous year",
-   "unit": "years",
-   "value": 23
   },
   "ehi_2000": {
    "source": "EHI",

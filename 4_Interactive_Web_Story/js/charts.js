@@ -248,7 +248,6 @@ const indexChart = (id, key, marks, colour) => async () => {
   table(id, () => ({ head: ["Year", "Index"], rows: d.map(r => [r.year, num(r[key])]).reverse() }));
 };
 Charts.ehi = indexChart("ehi", "ehi_0_100", true, () => COLOR.pakistan);
-Charts.dev = indexChart("dev", "dev_index_0_100", false, () => Story.meta.other_grey);
 
 Charts.loadings = async () => {
   const d = [...await load("pca_loadings")].sort((a, b) => a.loading - b.loading), wrap = s => { const w = s.split(" "), n = narrow() ? 24 : 46, out = [""]; w.forEach(x => { if ((out[out.length - 1] + x).length > n) out.push(""); out[out.length - 1] += x + " "; }); return out.map(x => x.trim()).join("<br>"); };

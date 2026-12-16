@@ -374,7 +374,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6a4ce2'"
+                      "Value": "'#484848'"
                     }
                   }
                 }
@@ -538,8 +538,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Pakistan is 4th of 6 in projected growth'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Growth Rank Title"
                 }
               }
             },
@@ -566,7 +571,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Real GDP growth, average of the IMF projections 2026–2031'"
+                  "Value": "'Yearly data · fixed IMF forecast average'"
                 }
               }
             },

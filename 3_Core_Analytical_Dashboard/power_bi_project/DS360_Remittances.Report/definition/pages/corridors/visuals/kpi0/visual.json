@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "kpi0",
   "position": {
-    "x": 1122,
+    "x": 932,
     "y": 18,
     "z": 1000,
     "height": 62,
-    "width": 150,
+    "width": 160,
     "tabOrder": 3
   },
   "visual": {
@@ -211,7 +211,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Largest corridor: single number'"
+                  "Value": "'Largest · full year: single number'"
                 }
               }
             }
@@ -271,12 +271,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Top Corridor"
+                  "Property": "Leader"
                 }
               },
-              "queryRef": "_Measures.Top Corridor",
-              "nativeQueryRef": "Largest corridor",
-              "displayName": "Largest corridor"
+              "queryRef": "_Measures.Leader",
+              "nativeQueryRef": "Largest · full year",
+              "displayName": "Largest · full year"
             }
           ]
         }

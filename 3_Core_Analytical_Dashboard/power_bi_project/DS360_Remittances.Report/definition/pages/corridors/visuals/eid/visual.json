@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "eid",
   "position": {
-    "x": 1138,
-    "y": 418,
+    "x": 1122,
+    "y": 630,
     "z": 1000,
-    "height": 232,
-    "width": 422,
+    "height": 228,
+    "width": 438,
     "tabOrder": 14
   },
   "visual": {
@@ -59,7 +59,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Effect of a month inside the window, %'"
+                  "Value": "'Change, %'"
                 }
               }
             }
@@ -114,122 +114,23 @@
           }
         }
       ],
-      "error": [
+      "labels": [
         {
           "properties": {
-            "errorRange": {
-              "kind": "ErrorRange",
-              "explicit": {
-                "isRelative": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "false"
-                    }
-                  }
-                },
-                "lowerBound": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Measures"
-                        }
-                      },
-                      "Property": "Eid Effect Low %"
-                    }
-                  }
-                },
-                "upperBound": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Measures"
-                        }
-                      },
-                      "Property": "Eid Effect High %"
-                    }
-                  }
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 0
-                }
-              }
-            ],
-            "metadata": "_Measures.Eid Effect %"
-          }
-        },
-        {
-          "properties": {
-            "enabled": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "barShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "barMatchSeriesColor": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "barColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#191919'"
-                    }
-                  }
-                }
-              }
-            },
-            "barWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "2L"
-                }
-              }
-            },
-            "markerShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "markerSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8L"
-                }
-              }
-            },
-            "tooltipShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Eid Effect %"
           }
         }
       ]
@@ -241,7 +142,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bar chart of the estimated Eid effects on remittances with 95 percent confidence intervals'"
+                  "Value": "'Estimated change relative to a normal month'"
                 }
               }
             }
@@ -266,7 +167,7 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Title Eid"
+                  "Property": "Eid Summary"
                 }
               }
             },
@@ -293,7 +194,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'30-day windows; thin lines = 95% confidence interval'"
+                  "Value": "'All years · compared with a normal month after seasonal adjustment'"
                 }
               }
             },
@@ -325,8 +226,8 @@
                 }
               },
               "queryRef": "analysis_eid_effects.effect_label",
-              "nativeQueryRef": "30-day window",
-              "displayName": "30-day window",
+              "nativeQueryRef": "Month",
+              "displayName": "Month",
               "active": true
             }
           ]
@@ -345,42 +246,8 @@
                 }
               },
               "queryRef": "_Measures.Eid Effect %",
-              "nativeQueryRef": "Effect, %",
-              "displayName": "Effect, %"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Eid Effect Low %"
-                }
-              },
-              "queryRef": "_Measures.Eid Effect Low %",
-              "nativeQueryRef": "95% low",
-              "displayName": "95% low"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Eid Effect High %"
-                }
-              },
-              "queryRef": "_Measures.Eid Effect High %",
-              "nativeQueryRef": "95% high",
-              "displayName": "95% high"
+              "nativeQueryRef": "Change",
+              "displayName": "Change"
             }
           ]
         }

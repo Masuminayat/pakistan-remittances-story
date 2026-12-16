@@ -114,6 +114,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "multiSelectWithCtrl": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }

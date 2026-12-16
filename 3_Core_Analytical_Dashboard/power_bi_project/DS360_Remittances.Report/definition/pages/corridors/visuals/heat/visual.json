@@ -3,10 +3,10 @@
   "name": "heat",
   "position": {
     "x": 276,
-    "y": 418,
+    "y": 424,
     "z": 1000,
-    "height": 440,
-    "width": 822,
+    "height": 434,
+    "width": 806,
     "tabOrder": 13
   },
   "visual": {
@@ -65,7 +65,7 @@
                               "Entity": "_Measures"
                             }
                           },
-                          "Property": "Deviation from Trend %"
+                          "Property": "Heat Value"
                         }
                       },
                       "FillRule": {
@@ -129,7 +129,7 @@
                 }
               }
             ],
-            "metadata": "_Measures.Heatmap Label"
+            "metadata": "_Measures.Heat Cell"
           }
         }
       ],
@@ -205,7 +205,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Heatmap Label"
+            "metadata": "_Measures.Heat Cell"
           }
         },
         {
@@ -235,7 +235,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Heatmap Label"
+            "metadata": "_Measures.Heat Cell"
           }
         }
       ]
@@ -266,8 +266,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Remittances rise before Eid, and Eid comes about 11 days earlier each year'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Heat Title"
                 }
               }
             },
@@ -294,7 +299,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Deviation from trend, %. F = Eid-ul-Fitr, A = Eid-ul-Adha. Blue above trend, red below'"
+                  "Value": "'Blue above trend, red below (%) · F = Eid-ul-Fitr · A = Eid-ul-Adha'"
                 }
               }
             },
@@ -362,10 +367,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Heatmap Label"
+                  "Property": "Heat Cell"
                 }
               },
-              "queryRef": "_Measures.Heatmap Label",
+              "queryRef": "_Measures.Heat Cell",
               "nativeQueryRef": "Deviation, %",
               "displayName": "Deviation, %"
             }
