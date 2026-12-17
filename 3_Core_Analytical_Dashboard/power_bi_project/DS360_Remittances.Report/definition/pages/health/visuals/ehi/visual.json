@@ -5,8 +5,8 @@
     "x": 276,
     "y": 98,
     "z": 1000,
-    "height": 363,
-    "width": 954,
+    "height": 347,
+    "width": 792,
     "tabOrder": 10
   },
   "visual": {
@@ -59,7 +59,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Index, 0–100'"
+                  "Value": "'Economic health'"
                 }
               }
             },
@@ -216,7 +216,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Line chart of the Economic Health Index, 2000 to 2024'"
+                  "Value": "'Annual economic stability'"
                 }
               }
             }
@@ -267,8 +267,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Yearly data · higher means more stable. Marker at FY end or latest available.'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Health Note"
                 }
               }
             },
@@ -283,7 +288,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -320,8 +324,8 @@
                 }
               },
               "queryRef": "_Measures.Economic Health Index",
-              "nativeQueryRef": "Index",
-              "displayName": "Index"
+              "nativeQueryRef": "Health",
+              "displayName": "Health"
             }
           ]
         }

@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Source: World Bank WDI; State Bank of Pakistan, Workers' Remittances; project analysis. Index and forecast are project calculations, not official figures.",
+                    "value": "Source: World Bank indicators and SBP remittances. The health score and forecast are project estimates.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8.5pt",
@@ -41,7 +41,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Source: World Bank WDI; State Bank of Pakistan, Workers'' Remittances; project analysis. Index and forecast are project calculations, not official figures.'"
+                  "Value": "'Source: World Bank indicators and SBP remittances. The health score and forecast are project estimates.'"
                 }
               }
             }
@@ -87,7 +87,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

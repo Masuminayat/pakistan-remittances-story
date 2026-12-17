@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "score_key",
   "position": {
-    "x": 1220,
-    "y": 560,
+    "x": 1044,
+    "y": 786,
     "z": 2000,
-    "height": 48,
-    "width": 342,
-    "tabOrder": 45
+    "height": 66,
+    "width": 512,
+    "tabOrder": 40
   },
   "visual": {
     "visualType": "textbox",
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "● On track · ▲ Watch · ■ Alert: an icon and a word, never colour alone. Point at a row for its rule.",
+                    "value": "Each light compares the value with a fixed benchmark. A minus sign on the rupee row means it strengthened.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
+                      "fontSize": "11pt",
                       "color": "#6b7770"
                     }
                   }
@@ -41,7 +41,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'● On track · ▲ Watch · ■ Alert: an icon and a word, never colour alone. Point at a row for its rule.'"
+                  "Value": "'Each light compares the value with a fixed benchmark. A minus sign on the rupee row means it strengthened.'"
                 }
               }
             }
@@ -87,7 +87,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

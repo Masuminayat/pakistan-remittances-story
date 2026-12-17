@@ -6,7 +6,7 @@
     "y": 14,
     "z": 2000,
     "height": 66,
-    "width": 690,
+    "width": 760,
     "tabOrder": 1
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Health index & forecast",
+                    "value": "Economy health and forecast",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "19pt",
@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "How stable is the economy? How much might families send?",
+                    "value": "How stable is the economy, and what might families receive?",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
@@ -55,7 +55,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Health index & forecast How stable is the economy? How much might families send?'"
+                  "Value": "'Economy health and forecast How stable is the economy, and what might families receive?'"
                 }
               }
             }
@@ -101,7 +101,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

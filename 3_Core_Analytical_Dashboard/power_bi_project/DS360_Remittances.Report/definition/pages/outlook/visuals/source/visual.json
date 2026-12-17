@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Source: World Bank WDI; Our World in Data (GDP per capita, PPP); IMF World Economic Outlook; composite = PPP-weighted India, Bangladesh, Sri Lanka and Nepal (project calculation).",
+                    "value": "Source: SBP, World Bank and IMF. South Asia here covers India, Bangladesh, Sri Lanka and Nepal.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8.5pt",
@@ -41,7 +41,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Source: World Bank WDI; Our World in Data (GDP per capita, PPP); IMF World Economic Outlook; composite = PPP-weighted India, Bangladesh, Sri Lanka and Nepal (project calculation).'"
+                  "Value": "'Source: SBP, World Bank and IMF. South Asia here covers India, Bangladesh, Sri Lanka and Nepal.'"
                 }
               }
             }
@@ -87,7 +87,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

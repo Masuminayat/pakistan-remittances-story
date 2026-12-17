@@ -5,8 +5,8 @@
     "x": 276,
     "y": 98,
     "z": 1000,
-    "height": 292,
-    "width": 806,
+    "height": 384,
+    "width": 786,
     "tabOrder": 11
   },
   "visual": {
@@ -107,7 +107,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "10D"
                 }
               }
             }
@@ -444,40 +444,6 @@
           }
         }
       ],
-      "labels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0L"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "labelOverflow": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
       "xAxisReferenceLine": [
         {
           "properties": {
@@ -553,7 +519,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Corridor shares over all fiscal years'"
+                  "Value": "'Full-year shares of cash transfers'"
                 }
               }
             }
@@ -578,7 +544,7 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Title Top Corridor"
+                  "Property": "Mix Title"
                 }
               }
             },
@@ -605,7 +571,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'All full years · vertical line marks selection'"
+                  "Value": "'Each column is a full year. The line marks your year.'"
                 }
               }
             },
@@ -620,7 +586,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {

@@ -3,11 +3,8 @@
   "pageOrder": [
     "overview",
     "corridors",
-    "drivers",
     "outlook",
-    "health",
-    "drill",
-    "tt_kpi"
+    "health"
   ],
   "activePageName": "overview"
 }

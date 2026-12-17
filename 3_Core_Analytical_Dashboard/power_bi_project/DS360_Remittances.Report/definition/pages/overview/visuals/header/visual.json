@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Executive overview",
+                    "value": "Overview",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "19pt",
@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "How much money arrives, and where does the economy stand?",
+                    "value": "How much money do families receive?",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
@@ -55,7 +55,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Executive overview How much money arrives, and where does the economy stand?'"
+                  "Value": "'Overview How much money do families receive?'"
                 }
               }
             }
@@ -101,7 +101,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

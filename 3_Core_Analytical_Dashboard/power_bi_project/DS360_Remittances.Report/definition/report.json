@@ -41,11 +41,6 @@
           "type": "Image"
         },
         {
-          "name": "bg_drivers.png",
-          "path": "bg_drivers.png",
-          "type": "Image"
-        },
-        {
           "name": "bg_outlook.png",
           "path": "bg_outlook.png",
           "type": "Image"
@@ -54,18 +49,12 @@
           "name": "bg_health.png",
           "path": "bg_health.png",
           "type": "Image"
-        },
-        {
-          "name": "bg_drill.png",
-          "path": "bg_drill.png",
-          "type": "Image"
         }
       ]
     }
   ],
   "settings": {
     "useStylableVisualContainerHeader": true,
-    "defaultDrillFilterOtherVisuals": true,
     "useEnhancedTooltips": true
   }
 }

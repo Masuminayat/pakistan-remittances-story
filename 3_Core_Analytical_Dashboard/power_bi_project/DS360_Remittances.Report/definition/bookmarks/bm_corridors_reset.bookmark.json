@@ -1,6 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
-  "displayName": "Reset: Corridors & Eid",
+  "displayName": "Reset: Where and when",
   "name": "bm_corridors_reset",
   "options": {
     "suppressDisplay": true,

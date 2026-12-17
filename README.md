@@ -16,7 +16,7 @@ Egypt? This project answers seven questions with official data.
 |---|---|
 | `1_Data_Wrangling_and_Pipeline` | Original downloads (`data/raw`), cleaned tables (`data/cleaned`), star schema (`data/processed`), the data audit and the Python code |
 | `2_Statistical_Analysis_and_ML` | One notebook for each question and one for the forecast, their charts, and `results.json` with every key number |
-| `3_Core_Analytical_Dashboard` | The Power BI dashboard (5 pages), its screenshots and the Power BI project |
+| `3_Core_Analytical_Dashboard` | The Power BI dashboard (4 pages), its screenshots and the Power BI project |
 | `4_Interactive_Web_Story` | The website with the flow map, the animated bubble chart and the radar charts |
 
 ## Open the dashboard
@@ -24,9 +24,16 @@ Egypt? This project answers seven questions with official data.
 2. Choose Transform data → Edit parameters. `ProjectRoot` must be the full path of the folder `1_Data_Wrangling_and_Pipeline` on your computer.
 3. Click **Refresh**. The pages can also be seen without Power BI in `3_Core_Analytical_Dashboard/screenshots`.
 
-Choose a fiscal year and month in the sidebar. All uses the latest complete year and June for monthly cards. Full-year totals stay annual. Use **Reset filters** to clear both controls. Right-click a corridor or country and select **Drill through** for its history and five-year change.
+The four pages follow one story.
 
-The dashboard shows reliance on the top three senders, timing around Eid, the selected lag, IMF projections in charcoal against Pakistan blue, and a health index with a separate monthly forecast and likely range. The website retains the interactive corridor map.
+1. **Overview** shows the latest complete year, growth, the share of GDP, five economic signals and the next year’s estimate.
+2. **Where and when** ranks senders, compares their shares and marks both Eids on monthly bars.
+3. **Rupee and peers** compares currency movements with transfers in the same month, ranks countries and shows the IMF growth outlook.
+4. **Health and forecast** tracks economic stability and shows a likely range for future transfers.
+
+Choose **FY2022-23** and **Mar** to compare March across years and isolate March 2023 in the monthly charts. Full-year readings stay annual. **Reset filters** restores **All** on both controls. The annual cards then use the latest complete year and monthly signals use June. The forecast always starts from the latest data.
+
+The website follows the same order and adds a corridor flow map, an animated bubble chart and six country profiles.
 
 ## Open the website
 Use the link above, or start it on your own computer and open http://localhost:8000 :

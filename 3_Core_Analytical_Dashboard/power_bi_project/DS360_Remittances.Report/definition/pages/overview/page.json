@@ -60,11 +60,6 @@
   },
   "visualInteractions": [
     {
-      "source": "month",
-      "target": "fy_total",
-      "type": "NoFilter"
-    },
-    {
       "source": "fy_total",
       "target": "fy",
       "type": "NoFilter"
@@ -76,7 +71,17 @@
     },
     {
       "source": "fy_total",
+      "target": "caption0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
       "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "caption1",
       "type": "NoFilter"
     },
     {
@@ -86,52 +91,27 @@
     },
     {
       "source": "fy_total",
+      "target": "caption2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
       "target": "kpi2",
       "type": "NoFilter"
     },
     {
       "source": "fy_total",
-      "target": "hero_label",
+      "target": "caption3",
       "type": "NoFilter"
     },
     {
       "source": "fy_total",
-      "target": "hero",
+      "target": "kpi3",
       "type": "NoFilter"
     },
     {
       "source": "fy_total",
-      "target": "hero_record",
-      "type": "NoFilter"
-    },
-    {
-      "source": "fy_total",
-      "target": "hero_chip",
-      "type": "NoFilter"
-    },
-    {
-      "source": "fy_total",
-      "target": "hero_note",
-      "type": "NoFilter"
-    },
-    {
-      "source": "fy_total",
-      "target": "money",
-      "type": "NoFilter"
-    },
-    {
-      "source": "fy_total",
-      "target": "money_note",
-      "type": "NoFilter"
-    },
-    {
-      "source": "fy_total",
-      "target": "peers",
-      "type": "NoFilter"
-    },
-    {
-      "source": "fy_total",
-      "target": "score_title",
+      "target": "score_sub",
       "type": "NoFilter"
     },
     {
@@ -165,281 +145,6 @@
       "type": "NoFilter"
     },
     {
-      "source": "fy_total",
-      "target": "s_gov_debt",
-      "type": "NoFilter"
-    },
-    {
-      "source": "fy_total",
-      "target": "s_ext_debt",
-      "type": "NoFilter"
-    },
-    {
-      "source": "fy_total",
-      "target": "next_head",
-      "type": "NoFilter"
-    },
-    {
-      "source": "fy_total",
-      "target": "next",
-      "type": "NoFilter"
-    },
-    {
-      "source": "fy_total",
-      "target": "next_note",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
-      "target": "fy",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
-      "target": "month",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
-      "target": "kpi0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
-      "target": "kpi1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
-      "target": "kpi2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
-      "target": "hero_label",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
-      "target": "hero",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
-      "target": "hero_record",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
-      "target": "hero_chip",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
-      "target": "hero_note",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
-      "target": "fy_total",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
-      "target": "money_note",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
-      "target": "peers",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
-      "target": "score_title",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
-      "target": "score",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
-      "target": "s_remit_growth",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
-      "target": "s_remit_gdp",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
-      "target": "s_pkr_depr",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
-      "target": "s_cpi",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
-      "target": "s_gdp_growth",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
-      "target": "s_gov_debt",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
-      "target": "s_ext_debt",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
-      "target": "next_head",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
-      "target": "next",
-      "type": "NoFilter"
-    },
-    {
-      "source": "money",
-      "target": "next_note",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
-      "target": "fy",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
-      "target": "month",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
-      "target": "kpi0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
-      "target": "kpi1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
-      "target": "kpi2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
-      "target": "hero_label",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
-      "target": "hero",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
-      "target": "hero_record",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
-      "target": "hero_chip",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
-      "target": "hero_note",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
-      "target": "fy_total",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
-      "target": "money",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
-      "target": "money_note",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
-      "target": "score_title",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
-      "target": "score",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
-      "target": "s_remit_growth",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
-      "target": "s_remit_gdp",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
-      "target": "s_pkr_depr",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
-      "target": "s_cpi",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
-      "target": "s_gdp_growth",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
-      "target": "s_gov_debt",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
-      "target": "s_ext_debt",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
-      "target": "next_head",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
-      "target": "next",
-      "type": "NoFilter"
-    },
-    {
-      "source": "peers",
-      "target": "next_note",
-      "type": "NoFilter"
-    },
-    {
       "source": "score",
       "target": "fy",
       "type": "NoFilter"
@@ -451,7 +156,17 @@
     },
     {
       "source": "score",
+      "target": "caption0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "score",
       "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "score",
+      "target": "caption1",
       "type": "NoFilter"
     },
     {
@@ -461,32 +176,22 @@
     },
     {
       "source": "score",
+      "target": "caption2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "score",
       "target": "kpi2",
       "type": "NoFilter"
     },
     {
       "source": "score",
-      "target": "hero_label",
+      "target": "caption3",
       "type": "NoFilter"
     },
     {
       "source": "score",
-      "target": "hero",
-      "type": "NoFilter"
-    },
-    {
-      "source": "score",
-      "target": "hero_record",
-      "type": "NoFilter"
-    },
-    {
-      "source": "score",
-      "target": "hero_chip",
-      "type": "NoFilter"
-    },
-    {
-      "source": "score",
-      "target": "hero_note",
+      "target": "kpi3",
       "type": "NoFilter"
     },
     {
@@ -496,22 +201,7 @@
     },
     {
       "source": "score",
-      "target": "money",
-      "type": "NoFilter"
-    },
-    {
-      "source": "score",
-      "target": "money_note",
-      "type": "NoFilter"
-    },
-    {
-      "source": "score",
-      "target": "peers",
-      "type": "NoFilter"
-    },
-    {
-      "source": "score",
-      "target": "score_title",
+      "target": "score_sub",
       "type": "NoFilter"
     },
     {
@@ -537,31 +227,6 @@
     {
       "source": "score",
       "target": "s_gdp_growth",
-      "type": "NoFilter"
-    },
-    {
-      "source": "score",
-      "target": "s_gov_debt",
-      "type": "NoFilter"
-    },
-    {
-      "source": "score",
-      "target": "s_ext_debt",
-      "type": "NoFilter"
-    },
-    {
-      "source": "score",
-      "target": "next_head",
-      "type": "NoFilter"
-    },
-    {
-      "source": "score",
-      "target": "next",
-      "type": "NoFilter"
-    },
-    {
-      "source": "score",
-      "target": "next_note",
       "type": "NoFilter"
     }
   ]

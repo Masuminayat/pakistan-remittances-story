@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
   "name": "health",
-  "displayName": "Health index & forecast",
+  "displayName": "Health and forecast",
   "displayOption": "FitToPage",
   "height": 900,
   "width": 1600,
@@ -60,16 +60,6 @@
   },
   "visualInteractions": [
     {
-      "source": "model",
-      "target": "accuracy",
-      "type": "NoFilter"
-    },
-    {
-      "source": "model",
-      "target": "kpi0",
-      "type": "NoFilter"
-    },
-    {
       "source": "ehi",
       "target": "fy",
       "type": "NoFilter"
@@ -81,71 +71,6 @@
     },
     {
       "source": "ehi",
-      "target": "kpi0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ehi",
-      "target": "kpi1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ehi",
-      "target": "kpi2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ehi",
-      "target": "model",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ehi",
-      "target": "accuracy",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ehi",
-      "target": "fan",
-      "type": "NoFilter"
-    },
-    {
-      "source": "accuracy",
-      "target": "fy",
-      "type": "NoFilter"
-    },
-    {
-      "source": "accuracy",
-      "target": "month",
-      "type": "NoFilter"
-    },
-    {
-      "source": "accuracy",
-      "target": "kpi0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "accuracy",
-      "target": "kpi1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "accuracy",
-      "target": "kpi2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "accuracy",
-      "target": "model",
-      "type": "NoFilter"
-    },
-    {
-      "source": "accuracy",
-      "target": "ehi",
-      "type": "NoFilter"
-    },
-    {
-      "source": "accuracy",
       "target": "fan",
       "type": "NoFilter"
     },
@@ -161,32 +86,7 @@
     },
     {
       "source": "fan",
-      "target": "kpi0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "fan",
-      "target": "kpi1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "fan",
-      "target": "kpi2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "fan",
-      "target": "model",
-      "type": "NoFilter"
-    },
-    {
-      "source": "fan",
       "target": "ehi",
-      "type": "NoFilter"
-    },
-    {
-      "source": "fan",
-      "target": "accuracy",
       "type": "NoFilter"
     }
   ]

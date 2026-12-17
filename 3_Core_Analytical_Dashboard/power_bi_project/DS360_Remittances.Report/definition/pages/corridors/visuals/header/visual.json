@@ -6,7 +6,7 @@
     "y": 14,
     "z": 2000,
     "height": 66,
-    "width": 630,
+    "width": 900,
     "tabOrder": 1
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Corridors & Eid",
+                    "value": "Where and when the money comes",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "19pt",
@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Who sends the most, and when do families send money?",
+                    "value": "Who sends the most, and when do transfers rise?",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
@@ -55,7 +55,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Corridors & Eid Who sends the most, and when do families send money?'"
+                  "Value": "'Where and when the money comes Who sends the most, and when do transfers rise?'"
                 }
               }
             }
@@ -101,7 +101,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

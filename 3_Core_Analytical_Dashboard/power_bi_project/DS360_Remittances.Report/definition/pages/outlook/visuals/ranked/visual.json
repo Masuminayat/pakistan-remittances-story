@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "ranked",
   "position": {
-    "x": 773,
+    "x": 956,
     "y": 98,
     "z": 1000,
-    "height": 363,
-    "width": 457,
+    "height": 362,
+    "width": 604,
     "tabOrder": 11
   },
   "visual": {
@@ -58,13 +58,8 @@
             },
             "titleText": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Selected Unit"
+                "Literal": {
+                  "Value": "'Remittances as % of GDP'"
                 }
               }
             }
@@ -375,7 +370,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ranked bar chart of the six countries on the selected indicator; Pakistan highlighted'"
+                  "Value": "'Six economies compared by remittances relative to GDP'"
                 }
               }
             }
@@ -447,7 +442,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -484,27 +478,8 @@
                 }
               },
               "queryRef": "_Measures.Metric Value (peer year)",
-              "nativeQueryRef": "Value",
-              "displayName": "Value"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Rank (peer year)"
-                }
-              },
-              "queryRef": "_Measures.Rank (peer year)",
-              "nativeQueryRef": "Rank (1 = best)",
-              "displayName": "Rank (1 = best)"
+              "nativeQueryRef": "Share of GDP",
+              "displayName": "Share of GDP"
             }
           ]
         }

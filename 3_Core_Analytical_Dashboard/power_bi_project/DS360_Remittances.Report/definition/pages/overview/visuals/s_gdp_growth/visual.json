@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "s_gdp_growth",
   "position": {
-    "x": 1464,
-    "y": 414,
+    "x": 1440,
+    "y": 689,
     "z": 1000,
-    "height": 28,
-    "width": 94,
+    "height": 36,
+    "width": 114,
     "tabOrder": 37
   },
   "visual": {
@@ -59,7 +59,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Real GDP growth (IMF): traffic-light status'"
+                  "Value": "'Real GDP growth (IMF) status'"
                 }
               }
             }
@@ -98,7 +98,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9.5D"
+                  "Value": "11D"
                 }
               }
             },
@@ -207,8 +207,7 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   },
   "filterConfig": {
     "filters": [

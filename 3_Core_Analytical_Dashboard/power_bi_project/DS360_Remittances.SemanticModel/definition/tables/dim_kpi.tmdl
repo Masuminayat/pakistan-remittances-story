@@ -101,4 +101,4 @@ table dim_kpi
 				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
 				    Typed = Table.TransformColumnTypes(Blanks, {{"kpi_id", type text}, {"kpi_name", type text}, {"sort_order", Int64.Type}, {"unit", type text}, {"good_min", type number}, {"good_max", type number}, {"warn_min", type number}, {"warn_max", type number}, {"rule_text", type text}, {"why_it_matters", type text}, {"benchmark_source", type text}, {"decimals", Int64.Type}}, "en-US")
 				in
-				    Typed
+				    Table.SelectRows(Typed, each List.Contains({"remit_growth","remit_gdp","pkr_depr","cpi","gdp_growth"}, [kpi_id]))

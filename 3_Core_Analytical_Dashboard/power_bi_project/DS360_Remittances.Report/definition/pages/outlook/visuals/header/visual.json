@@ -6,7 +6,7 @@
     "y": 14,
     "z": 2000,
     "height": 66,
-    "width": 800,
+    "width": 760,
     "tabOrder": 1
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "South Asia & IMF outlook",
+                    "value": "Rupee, prices and neighbours",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "19pt",
@@ -33,7 +33,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "How does Pakistan compare, and what does the IMF expect?",
+                    "value": "How do transfers and growth compare?",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10.5pt",
@@ -55,7 +55,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'South Asia & IMF outlook How does Pakistan compare, and what does the IMF expect?'"
+                  "Value": "'Rupee, prices and neighbours How do transfers and growth compare?'"
                 }
               }
             }
@@ -101,7 +101,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

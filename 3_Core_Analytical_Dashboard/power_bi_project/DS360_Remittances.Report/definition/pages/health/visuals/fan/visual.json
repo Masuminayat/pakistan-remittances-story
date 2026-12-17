@@ -3,11 +3,11 @@
   "name": "fan",
   "position": {
     "x": 276,
-    "y": 495,
+    "y": 479,
     "z": 1000,
-    "height": 363,
+    "height": 379,
     "width": 1284,
-    "tabOrder": 13
+    "tabOrder": 26
   },
   "visual": {
     "visualType": "lineChart",
@@ -341,7 +341,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Monthly actuals and forecasts with a calibrated likely range'"
+                  "Value": "'Monthly transfers and the shaded likely range'"
                 }
               }
             }
@@ -392,8 +392,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Shaded = likely range (eight in ten months). All years · marker at selected month.'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Fan Note"
                 }
               }
             },
@@ -408,7 +413,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -471,7 +475,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "health_fan_from2001",
+        "name": "health_fan_from2000",
         "field": {
           "Column": {
             "Expression": {
@@ -511,7 +515,7 @@
                   },
                   "Right": {
                     "Literal": {
-                      "Value": "2001L"
+                      "Value": "2000L"
                     }
                   }
                 }

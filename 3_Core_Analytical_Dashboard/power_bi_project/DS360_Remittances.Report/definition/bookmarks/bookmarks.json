@@ -2,44 +2,13 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
   "items": [
     {
-      "name": "story",
-      "displayName": "Story mode",
-      "children": [
-        "bm_overview",
-        "bm_corridors",
-        "bm_drivers",
-        "bm_outlook",
-        "bm_health"
-      ]
-    },
-    {
       "name": "resets",
       "displayName": "Reset buttons",
       "children": [
         "bm_overview_reset",
         "bm_corridors_reset",
-        "bm_drivers_reset",
         "bm_outlook_reset",
-        "bm_health_reset",
-        "bm_drill_reset"
-      ]
-    },
-    {
-      "name": "panels",
-      "displayName": "Info panel",
-      "children": [
-        "bm_overview_info",
-        "bm_overview_info_close",
-        "bm_corridors_info",
-        "bm_corridors_info_close",
-        "bm_drivers_info",
-        "bm_drivers_info_close",
-        "bm_outlook_info",
-        "bm_outlook_info_close",
-        "bm_health_info",
-        "bm_health_info_close",
-        "bm_drill_info",
-        "bm_drill_info_close"
+        "bm_health_reset"
       ]
     }
   ]

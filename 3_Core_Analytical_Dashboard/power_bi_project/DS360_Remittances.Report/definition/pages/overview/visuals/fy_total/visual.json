@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "fy_total",
   "position": {
-    "x": 526,
-    "y": 98,
+    "x": 276,
+    "y": 248,
     "z": 1000,
-    "height": 314,
-    "width": 656,
-    "tabOrder": 17
+    "height": 610,
+    "width": 724,
+    "tabOrder": 20
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -144,7 +144,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "11D"
                 }
               }
             }
@@ -193,7 +193,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Column chart of remittances per fiscal year since FY2000-01, US$ billion; the chosen year is highlighted'"
+                  "Value": "'Compare complete fiscal years or the same selected months'"
                 }
               }
             }
@@ -244,8 +244,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Full years · blue marks the selected fiscal year'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Year Note"
                 }
               }
             },
@@ -260,7 +265,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {
@@ -312,8 +316,8 @@
                 }
               },
               "queryRef": "_Measures.Chosen FY Total (US$ bn)",
-              "nativeQueryRef": "Chosen fiscal year",
-              "displayName": "Chosen fiscal year"
+              "nativeQueryRef": "Chosen year",
+              "displayName": "Chosen year"
             }
           ]
         }

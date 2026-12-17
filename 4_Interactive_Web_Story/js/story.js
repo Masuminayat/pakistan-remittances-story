@@ -2,12 +2,10 @@
 "use strict";
 
 const PAGES = [
-  ["01_overview", "Overview", "the latest year, the trend, the largest corridors and seven traffic lights"],
-  ["02_corridors_eid", "Corridors & Eid", "ranked senders, top-three share and transfer timing around both Eids"],
-  ["03_macro_drivers", "Macro drivers", "remittances against the rupee and inflation, with the selected lag highlighted"],
-  ["04_south_asia_outlook", "South Asia & IMF outlook", "six countries on six indicators, and IMF projections to 2031"],
-  ["05_health_forecast", "Health index & forecast", "economic stability, forecast range and past errors"],
-  ["06_drill_through", "Drill-through", "yearly history and five-year change for one corridor, country or indicator"],
+  ["01_overview", "Overview", "annual totals, growth and five economic signals"],
+  ["02_where_when", "Where and when the money comes", "the largest senders and the months around Eid"],
+  ["03_rupee_peers", "Rupee, prices and neighbours", "the rupee, reliance on transfers and the growth outlook"],
+  ["04_health_forecast", "Economy health and forecast", "economic stability and the likely range for transfers"],
 ];
 
 function fail(err) {
@@ -24,24 +22,6 @@ function lazyCharts() {
   const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { seen.unobserve(e.target); start(e.target.dataset.lazy); } }), { rootMargin: "900px 0px" });
   Object.keys(Charts).forEach(id => { const el = document.getElementById(id); el.dataset.lazy = id; seen.observe(el); });
   return start;
-}
-
-function scrollSteps(start) {
-  document.querySelectorAll(".scrolly").forEach(box => {
-    const steps = [...box.querySelectorAll(".step")];
-    let current = -1;
-    const io = new IntersectionObserver(es => es.forEach(async e => {
-      if (!e.isIntersecting) return;
-      const i = +e.target.dataset.step;
-      if (i === current) return;
-      const before = current;
-      current = i;
-      steps.forEach((s, k) => s.classList.toggle("on", k === i));
-      const chart = await start(box.dataset.chart);
-      if (current === i && !(before === -1 && i === 0)) chart?.step(i);
-    }), { rootMargin: matchMedia("(max-width: 860px)").matches ? "-62% 0px -22% 0px" : "-45% 0px -45% 0px" });
-    steps.forEach(s => io.observe(s));
-  });
 }
 
 function sectionLinks() {
@@ -67,10 +47,11 @@ function gallery() {
   show(PAGES[0], box.firstElementChild);
 }
 
-/** The line under the headline is the real 12-month total. */
+/** The line under the headline is the real fiscal-year total. */
 async function heroLine() {
-  const d = (await load("pk_monthly")).filter(r => r.remit_roll12_usd_mn !== null), max = Math.max(...d.map(r => r.remit_roll12_usd_mn));
-  const pts = d.map((r, i) => `${(i / (d.length - 1) * 1000).toFixed(1)},${(215 - r.remit_roll12_usd_mn / max * 200).toFixed(1)}`).join(" L");
+  const d = (await load("remit_fy")).filter(r => r.is_complete_fy && r.fy_end_year >= 2001);
+  const max = Math.max(...d.map(r => r.value_usd_mn));
+  const pts = d.map((r,i) => [i / (d.length-1)*1000,215-r.value_usd_mn/max*200].join(",")).join(" L");
   document.getElementById("hero-line").innerHTML = `<path class="area" d="M0,220 L${pts} L1000,220 Z"/><path class="line" d="M${pts}"/>`;
 }
 
@@ -79,9 +60,9 @@ async function heroLine() {
   sectionLinks();
   try {
     Story.meta = await load("meta");
-    heroLine();
+    await heroLine();
     if (!window.Plotly) throw new Error("Plotly.js did not load");
-    scrollSteps(lazyCharts());
+    lazyCharts();
     document.documentElement.dataset.ready = "true";
   } catch (e) { fail(e); }
 })();

@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
   "name": "outlook",
-  "displayName": "South Asia & IMF outlook",
+  "displayName": "Rupee and peers",
   "displayOption": "FitToPage",
   "height": 900,
   "width": 1600,
@@ -60,128 +60,23 @@
   },
   "visualInteractions": [
     {
-      "source": "metric",
-      "target": "growth",
-      "type": "NoFilter"
-    },
-    {
-      "source": "metric",
-      "target": "second",
-      "type": "NoFilter"
-    },
-    {
-      "source": "metric",
-      "target": "avg",
-      "type": "NoFilter"
-    },
-    {
-      "source": "metric",
-      "target": "six",
-      "type": "NoFilter"
-    },
-    {
-      "source": "metric",
-      "target": "imf",
-      "type": "NoFilter"
-    },
-    {
-      "source": "imf",
-      "target": "growth",
-      "type": "NoFilter"
-    },
-    {
-      "source": "imf",
-      "target": "avg",
-      "type": "NoFilter"
-    },
-    {
-      "source": "imf",
-      "target": "multiples",
-      "type": "NoFilter"
-    },
-    {
-      "source": "imf",
-      "target": "ranked",
-      "type": "NoFilter"
-    },
-    {
-      "source": "imf",
-      "target": "six",
-      "type": "NoFilter"
-    },
-    {
-      "source": "imf",
-      "target": "metric",
-      "type": "NoFilter"
-    },
-    {
-      "source": "six",
-      "target": "multiples",
-      "type": "NoFilter"
-    },
-    {
-      "source": "six",
-      "target": "ranked",
-      "type": "NoFilter"
-    },
-    {
-      "source": "six",
-      "target": "growth",
-      "type": "NoFilter"
-    },
-    {
-      "source": "six",
-      "target": "second",
-      "type": "NoFilter"
-    },
-    {
-      "source": "six",
-      "target": "avg",
-      "type": "NoFilter"
-    },
-    {
-      "source": "multiples",
+      "source": "scatter",
       "target": "fy",
       "type": "NoFilter"
     },
     {
-      "source": "multiples",
+      "source": "scatter",
       "target": "month",
       "type": "NoFilter"
     },
     {
-      "source": "multiples",
-      "target": "metric",
-      "type": "NoFilter"
-    },
-    {
-      "source": "multiples",
-      "target": "imf",
-      "type": "NoFilter"
-    },
-    {
-      "source": "multiples",
+      "source": "scatter",
       "target": "ranked",
       "type": "NoFilter"
     },
     {
-      "source": "multiples",
-      "target": "six",
-      "type": "NoFilter"
-    },
-    {
-      "source": "multiples",
+      "source": "scatter",
       "target": "growth",
-      "type": "NoFilter"
-    },
-    {
-      "source": "multiples",
-      "target": "second",
-      "type": "NoFilter"
-    },
-    {
-      "source": "multiples",
-      "target": "avg",
       "type": "NoFilter"
     },
     {
@@ -196,17 +91,7 @@
     },
     {
       "source": "ranked",
-      "target": "metric",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ranked",
-      "target": "imf",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ranked",
-      "target": "six",
+      "target": "scatter",
       "type": "NoFilter"
     },
     {
@@ -215,36 +100,6 @@
       "type": "NoFilter"
     },
     {
-      "source": "ranked",
-      "target": "second",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ranked",
-      "target": "avg",
-      "type": "NoFilter"
-    },
-    {
-      "source": "six",
-      "target": "fy",
-      "type": "NoFilter"
-    },
-    {
-      "source": "six",
-      "target": "month",
-      "type": "NoFilter"
-    },
-    {
-      "source": "six",
-      "target": "metric",
-      "type": "NoFilter"
-    },
-    {
-      "source": "six",
-      "target": "imf",
-      "type": "NoFilter"
-    },
-    {
       "source": "growth",
       "target": "fy",
       "type": "NoFilter"
@@ -256,127 +111,12 @@
     },
     {
       "source": "growth",
-      "target": "metric",
-      "type": "NoFilter"
-    },
-    {
-      "source": "growth",
-      "target": "imf",
-      "type": "NoFilter"
-    },
-    {
-      "source": "growth",
-      "target": "multiples",
+      "target": "scatter",
       "type": "NoFilter"
     },
     {
       "source": "growth",
       "target": "ranked",
-      "type": "NoFilter"
-    },
-    {
-      "source": "growth",
-      "target": "six",
-      "type": "NoFilter"
-    },
-    {
-      "source": "growth",
-      "target": "second",
-      "type": "NoFilter"
-    },
-    {
-      "source": "growth",
-      "target": "avg",
-      "type": "NoFilter"
-    },
-    {
-      "source": "second",
-      "target": "fy",
-      "type": "NoFilter"
-    },
-    {
-      "source": "second",
-      "target": "month",
-      "type": "NoFilter"
-    },
-    {
-      "source": "second",
-      "target": "metric",
-      "type": "NoFilter"
-    },
-    {
-      "source": "second",
-      "target": "imf",
-      "type": "NoFilter"
-    },
-    {
-      "source": "second",
-      "target": "multiples",
-      "type": "NoFilter"
-    },
-    {
-      "source": "second",
-      "target": "ranked",
-      "type": "NoFilter"
-    },
-    {
-      "source": "second",
-      "target": "six",
-      "type": "NoFilter"
-    },
-    {
-      "source": "second",
-      "target": "growth",
-      "type": "NoFilter"
-    },
-    {
-      "source": "second",
-      "target": "avg",
-      "type": "NoFilter"
-    },
-    {
-      "source": "avg",
-      "target": "fy",
-      "type": "NoFilter"
-    },
-    {
-      "source": "avg",
-      "target": "month",
-      "type": "NoFilter"
-    },
-    {
-      "source": "avg",
-      "target": "metric",
-      "type": "NoFilter"
-    },
-    {
-      "source": "avg",
-      "target": "imf",
-      "type": "NoFilter"
-    },
-    {
-      "source": "avg",
-      "target": "multiples",
-      "type": "NoFilter"
-    },
-    {
-      "source": "avg",
-      "target": "ranked",
-      "type": "NoFilter"
-    },
-    {
-      "source": "avg",
-      "target": "six",
-      "type": "NoFilter"
-    },
-    {
-      "source": "avg",
-      "target": "growth",
-      "type": "NoFilter"
-    },
-    {
-      "source": "avg",
-      "target": "second",
       "type": "NoFilter"
     }
   ]

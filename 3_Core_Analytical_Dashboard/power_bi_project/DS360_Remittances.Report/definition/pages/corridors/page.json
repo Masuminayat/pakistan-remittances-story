@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
   "name": "corridors",
-  "displayName": "Corridors & Eid",
+  "displayName": "Where and when",
   "displayOption": "FitToPage",
   "height": 900,
   "width": 1600,
@@ -71,22 +71,7 @@
     },
     {
       "source": "ranking",
-      "target": "kpi0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ranking",
-      "target": "kpi1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ranking",
-      "target": "kpi2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ranking",
-      "target": "kpi3",
+      "target": "top_three",
       "type": "NoFilter"
     },
     {
@@ -96,17 +81,7 @@
     },
     {
       "source": "ranking",
-      "target": "three",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ranking",
-      "target": "heat",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ranking",
-      "target": "eid",
+      "target": "monthly",
       "type": "NoFilter"
     },
     {
@@ -121,22 +96,7 @@
     },
     {
       "source": "shares",
-      "target": "kpi0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "shares",
-      "target": "kpi1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "shares",
-      "target": "kpi2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "shares",
-      "target": "kpi3",
+      "target": "top_three",
       "type": "NoFilter"
     },
     {
@@ -146,167 +106,32 @@
     },
     {
       "source": "shares",
-      "target": "three",
+      "target": "monthly",
       "type": "NoFilter"
     },
     {
-      "source": "shares",
-      "target": "heat",
-      "type": "NoFilter"
-    },
-    {
-      "source": "shares",
-      "target": "eid",
-      "type": "NoFilter"
-    },
-    {
-      "source": "three",
+      "source": "monthly",
       "target": "fy",
       "type": "NoFilter"
     },
     {
-      "source": "three",
+      "source": "monthly",
       "target": "month",
       "type": "NoFilter"
     },
     {
-      "source": "three",
-      "target": "kpi0",
+      "source": "monthly",
+      "target": "top_three",
       "type": "NoFilter"
     },
     {
-      "source": "three",
-      "target": "kpi1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "three",
-      "target": "kpi2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "three",
-      "target": "kpi3",
-      "type": "NoFilter"
-    },
-    {
-      "source": "three",
+      "source": "monthly",
       "target": "ranking",
       "type": "NoFilter"
     },
     {
-      "source": "three",
+      "source": "monthly",
       "target": "shares",
-      "type": "NoFilter"
-    },
-    {
-      "source": "three",
-      "target": "heat",
-      "type": "NoFilter"
-    },
-    {
-      "source": "three",
-      "target": "eid",
-      "type": "NoFilter"
-    },
-    {
-      "source": "heat",
-      "target": "fy",
-      "type": "NoFilter"
-    },
-    {
-      "source": "heat",
-      "target": "month",
-      "type": "NoFilter"
-    },
-    {
-      "source": "heat",
-      "target": "kpi0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "heat",
-      "target": "kpi1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "heat",
-      "target": "kpi2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "heat",
-      "target": "kpi3",
-      "type": "NoFilter"
-    },
-    {
-      "source": "heat",
-      "target": "ranking",
-      "type": "NoFilter"
-    },
-    {
-      "source": "heat",
-      "target": "shares",
-      "type": "NoFilter"
-    },
-    {
-      "source": "heat",
-      "target": "three",
-      "type": "NoFilter"
-    },
-    {
-      "source": "heat",
-      "target": "eid",
-      "type": "NoFilter"
-    },
-    {
-      "source": "eid",
-      "target": "fy",
-      "type": "NoFilter"
-    },
-    {
-      "source": "eid",
-      "target": "month",
-      "type": "NoFilter"
-    },
-    {
-      "source": "eid",
-      "target": "kpi0",
-      "type": "NoFilter"
-    },
-    {
-      "source": "eid",
-      "target": "kpi1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "eid",
-      "target": "kpi2",
-      "type": "NoFilter"
-    },
-    {
-      "source": "eid",
-      "target": "kpi3",
-      "type": "NoFilter"
-    },
-    {
-      "source": "eid",
-      "target": "ranking",
-      "type": "NoFilter"
-    },
-    {
-      "source": "eid",
-      "target": "shares",
-      "type": "NoFilter"
-    },
-    {
-      "source": "eid",
-      "target": "three",
-      "type": "NoFilter"
-    },
-    {
-      "source": "eid",
-      "target": "heat",
       "type": "NoFilter"
     }
   ]

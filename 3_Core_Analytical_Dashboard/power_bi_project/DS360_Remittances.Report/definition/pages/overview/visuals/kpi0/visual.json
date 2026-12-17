@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "kpi0",
   "position": {
-    "x": 1104,
-    "y": 18,
+    "x": 282,
+    "y": 140,
     "z": 1000,
     "height": 62,
-    "width": 156,
-    "tabOrder": 3
+    "width": 279,
+    "tabOrder": 15
   },
   "visual": {
     "visualType": "cardVisual",
@@ -18,7 +18,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "17D"
+                  "Value": "27D"
                 }
               }
             },
@@ -73,46 +73,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'aboveValue'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#5f6a64'"
-                    }
-                  }
-                }
-              }
-            },
-            "horizontalAlignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'left'"
+                  "Value": "false"
                 }
               }
             }
@@ -211,7 +172,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'GDP share · yearly %: single number'"
+                  "Value": "'Full year in US$ billion'"
                 }
               }
             }
@@ -258,7 +219,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Data": {
@@ -271,12 +231,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Pakistan Value (peer year)"
+                  "Property": "Latest FY Remittances (US$ bn)"
                 }
               },
-              "queryRef": "_Measures.Pakistan Value (peer year)",
-              "nativeQueryRef": "GDP share · yearly %",
-              "displayName": "GDP share · yearly %"
+              "queryRef": "_Measures.Latest FY Remittances (US$ bn)",
+              "nativeQueryRef": "Latest FY Remittances (US$ bn)",
+              "displayName": "Latest FY Remittances (US$ bn)"
             }
           ]
         }

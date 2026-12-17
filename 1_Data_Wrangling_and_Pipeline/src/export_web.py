@@ -152,68 +152,24 @@ def export() -> dict[str, int]:
         index=["iso3", "year"], columns="indicator_code", values="value").reset_index()
     out["peers_annual"] = write_json("peers_annual", to_payload(pa, {"source": SRC_WB, "table": "fact_macro_annual"}))
 
-    # 8. WEO outlook: peers + composite + official groups, 2015–2031, actual vs projection
-    w = weo[(weo.year >= 2015) & weo.indicator_id.isin(["NGDP_RPCH", "PCPIPCH", "GGXCNL_NGDP", "GGXWDG_NGDP",
-                                                         "BCA_NGDPD", "PPPPC"])
-            & weo.entity_id.isin(PEERS + ["PEER_COMPOSITE", "G505", "G400"])]
-    w = w[["entity_id", "indicator_id", "year", "value", "is_projection"]]
-    out["weo"] = write_json("weo", to_payload(w, {"source": SRC_WEO, "composite": "PEER_COMPOSITE = IND, BGD, LKA, "
-                                                  "NPL weighted by PPP GDP (WEO aggregation method; validated by "
-                                                  "reproducing G505 from its 30 members)."}))
+    # Growth in the two economies shown on the outlook chart.
+    w = weo[(weo.year >= 2001) & (weo.indicator_id == "NGDP_RPCH") & weo.entity_id.isin(["PAK","PEER_COMPOSITE"])]
+    out["weo"] = write_json("weo", to_payload(w[["entity_id", "indicator_id", "year", "value", "is_projection"]],
+        {"source": SRC_WEO, "neighbours": "India, Bangladesh, Sri Lanka and Nepal"}))
 
-    # 9. monthly top-level corridor values (small-multiples / stacked area), Jul 2001 onwards
-    mm = fm[fm.is_top_level & (fm.month >= "2001-07-01")][["month", "corridor", "value_usd_mn", "share_of_cash_pct"]]
-    out["corridors_monthly"] = write_json("corridors_monthly", to_payload(mm, {"source": SRC_SBP}))
-
-    # 10. reconciliation SBP vs WB
-    rec = pd.read_csv(AUDIT / "reconciliation_sbp_wb.csv")
-    out["reconciliation"] = write_json("reconciliation", to_payload(
-        rec.drop(columns="explanation"), {"source": SRC_SBP + " " + SRC_WB, "explanation": rec.explanation.iloc[0]}))
-
-    # 11–14. Phase 4 outputs (only when the notebooks have run)
+    # Phase 4 outputs (only when the notebooks have run)
     if (PROCESSED / "fact_forecast.parquet").exists():
         ff = p("fact_forecast")
-        ff = ff[(ff.run == "forecast") | ((ff.run == "actual") & (ff.month >= "2020-01-01"))].drop(columns="date_key")
+        from .results import get
+        ff = ff[(ff.run == "forecast") & (ff.model == get("forecast", "preferred_model"))][["month","yhat_usd_mn","lo80_usd_mn","hi80_usd_mn"]]
         out["forecast"] = write_json("forecast", to_payload(ff, {
-            "source": SRC_SBP + " Forecasts: this project (SARIMA and Prophet with Eid regressors), not official.",
+            "source": SRC_SBP + " Forecasts: this project (preferred model with Eid dates), not official.",
             "unit": "US$ mn"}))
     if (PROCESSED / "fact_pca_scores.parquet").exists():
-        sc = p("fact_pca_scores")[["year", "ehi_0_100", "pc1", "pc2"]]
+        sc = p("fact_pca_scores")[["year", "ehi_0_100"]]
         out["ehi"] = write_json("ehi", to_payload(sc, {
             "source": "World Bank WDI, Pakistan all-indicators file; PCA by this project (Q7).", "unit": "0–100"}))
-    if (PROCESSED / "fact_pk_monthly.parquet").exists():
-        from .seasonality import design
-        rm = p("fact_pk_monthly").set_index("month").remit_total_usd_mn.dropna()
-        d = design(rm, "2005-01-01")
-        hm = pd.DataFrame({"month": d.index, "deviation_pct": d.y.values})
-        hm = hm.merge(dd[["date", "eid_fitr_in_month", "eid_adha_in_month"]], left_on="month", right_on="date").drop(columns="date")
-        out["seasonality"] = write_json("seasonality", to_payload(hm, {
-            "source": SRC_SBP + " Detrended with a centred 2×12 moving average; Eid dates Umm al-Qura.",
-            "unit": "% deviation from 12-month trend"}))
     out["radar"] = write_json("radar", radar(macro))
-    if (PROCESSED / "analysis_lag_correlation.parquet").exists():
-        lc = p("analysis_lag_correlation").query("is_main_spec")[["driver", "lag_months", "r", "p_hac", "n"]]
-        out["lag_correlation"] = write_json("lag_correlation", to_payload(lc, {
-            "source": SRC_SBP + " SBP PKR/USD and CPI.", "note": "12-month log changes; Newey–West p-values, 12 lags"}))
-        rc = p("fact_rolling_correlation")
-        out["rolling_correlation"] = write_json("rolling_correlation", to_payload(
-            rc[[c for c in rc.columns if c != "date_key"]], {"source": SRC_SBP + " SBP PKR/USD."}))
-        ee = p("analysis_eid_effects").query("is_main_spec").drop(columns=["is_main_spec", "spec"])
-        out["eid_effects"] = write_json("eid_effects", to_payload(ee, {
-            "source": SRC_SBP + " Regression by this project; Eid dates Umm al-Qura.", "unit": "% effect, 95% interval"}))
-        out["model_accuracy"] = write_json("model_accuracy", to_payload(p("analysis_forecast_accuracy"), {
-            "source": "Tests by this project: 24-month hold-out and rolling 12-month forecasts; interval widths calibrated on past errors.", "unit": "%"}))
-        ld = p("pca_loadings").query("component == 'PC1' and abs_rank <= 10").merge(
-            p("pca_features")[["indicator_code", "short_name"]], on="indicator_code").sort_values("abs_rank")
-        out["pca_loadings"] = write_json("pca_loadings", to_payload(
-            ld[["indicator_code", "short_name", "loading", "abs_rank"]],
-            {"source": "World Bank WDI, Pakistan all-indicators file; PCA by this project (Q7).", "unit": "loading on PC1"}))
-    from .paths import RESULTS_JSON
-    if RESULTS_JSON.exists():
-        res = json.loads(RESULTS_JSON.read_text(encoding="utf-8"))
-        slim = {sec: {k: v["value"] for k, v in d_.items() if k != "figures"} for sec, d_ in res.items() if sec != "_meta"}
-        out["results"] = write_json("results", {"meta": {"source": "results.json (single source of every key number)"},
-                                                "results": slim})
     return out
 
 

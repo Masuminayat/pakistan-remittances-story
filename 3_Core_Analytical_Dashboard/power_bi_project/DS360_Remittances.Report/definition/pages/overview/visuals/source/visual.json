@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Source: State Bank of Pakistan; World Bank WDI; IMF World Economic Outlook. Project calculations.",
+                    "value": "Source: State Bank of Pakistan (SBP), World Bank and IMF. Project forecast.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8.5pt",
@@ -41,7 +41,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Source: State Bank of Pakistan; World Bank WDI; IMF World Economic Outlook. Project calculations.'"
+                  "Value": "'Source: State Bank of Pakistan (SBP), World Bank and IMF. Project forecast.'"
                 }
               }
             }
@@ -87,7 +87,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

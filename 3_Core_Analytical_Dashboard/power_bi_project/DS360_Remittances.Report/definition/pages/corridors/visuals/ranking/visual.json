@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "ranking",
   "position": {
-    "x": 1122,
+    "x": 1102,
     "y": 98,
     "z": 1000,
-    "height": 292,
-    "width": 438,
+    "height": 384,
+    "width": 458,
     "tabOrder": 10
   },
   "visual": {
@@ -437,7 +437,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Full-year amounts by sender with cash share on hover'"
+                  "Value": "'Full-year values by sender'"
                 }
               }
             }
@@ -488,8 +488,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Full year · US$ bn and share of cash transfers'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Ranking Note"
                 }
               }
             },
@@ -504,7 +509,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Category": {

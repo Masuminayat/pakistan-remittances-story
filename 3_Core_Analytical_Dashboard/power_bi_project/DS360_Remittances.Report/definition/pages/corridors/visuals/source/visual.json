@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Source: State Bank of Pakistan, Workers' Remittances · Cash shares use top-level corridors. Eid dates follow Umm al-Qura and may differ locally by a day.",
+                    "value": "Source: SBP workers’ remittances. Eid dates follow Umm al-Qura and may differ locally by a day.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8.5pt",
@@ -41,7 +41,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Source: State Bank of Pakistan, Workers'' Remittances · Cash shares use top-level corridors. Eid dates follow Umm al-Qura and may differ locally by a day.'"
+                  "Value": "'Source: SBP workers’ remittances. Eid dates follow Umm al-Qura and may differ locally by a day.'"
                 }
               }
             }
@@ -87,7 +87,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }
