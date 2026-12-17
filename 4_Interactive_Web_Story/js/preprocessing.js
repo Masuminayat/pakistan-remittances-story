@@ -1,23 +1,4 @@
-/* With scripts disabled, all diagrams and the complete directory remain readable. */
 "use strict";
-
-const routes = [...document.querySelectorAll("#routes article")];
-const choices = document.getElementById("choices");
-function selectRoute(index) {
-  routes.forEach((route, i) => {
-    route.hidden = i !== index;
-    choices.children[i].setAttribute("aria-pressed", i === index);
-  });
-}
-routes.forEach((route, index) => {
-  const title = route.querySelector("h3");
-  const button = document.createElement("button");
-  button.textContent = title.textContent;
-  title.hidden = true;
-  button.addEventListener("click", () => selectRoute(index));
-  choices.append(button);
-});
-selectRoute(0);
 
 const find = document.getElementById("find");
 const files = [...document.querySelectorAll(".catalogue li")];
@@ -39,15 +20,22 @@ document.getElementById("search").hidden = false;
 find.addEventListener("input", filterFiles);
 filterFiles();
 
-// A source may link to a file hidden by an earlier search.
-document.querySelectorAll(".outputs a").forEach(link => {
-  link.addEventListener("click", () => {
+// A source link can point to a CSV hidden by a search or a closed list.
+function revealTarget(hash = location.hash) {
+  const target = document.getElementById(hash.slice(1));
+  if (!target) return;
+  if (target.matches(".catalogue li")) {
     find.value = "";
     filterFiles();
-  });
-});
-function openExample() {
-  if (location.hash === "#example") document.getElementById("example").open = true;
+  }
+  const panel = target.closest("details");
+  if (panel) {
+    panel.open = true;
+    target.scrollIntoView({ block: "nearest" });
+  }
 }
-window.addEventListener("hashchange", openExample);
-openExample();
+document.querySelectorAll(".outputs a").forEach(link => {
+  link.addEventListener("click", () => revealTarget(link.hash));
+});
+window.addEventListener("hashchange", () => revealTarget());
+revealTarget();

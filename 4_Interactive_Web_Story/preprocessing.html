@@ -13,139 +13,52 @@
 <script defer src="js/preprocessing.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the flowchart</a>
+<a class="skip" href="#flow">Skip to the steps</a>
 <header class="hero">
   <div class="wrap">
-    <div class="chapter">Pakistan’s remittances · Data preprocessing</div>
-    <h1>From source files to the dashboard</h1>
-    <p>We used Python and pandas to create <strong>10 cleaned tables</strong> and <strong>27 processed tables</strong>. We linked records by month, country or year so each total is counted once.</p>
+    <a href="index.html">← Back to the story</a>
+    <h1>How we prepared the data</h1>
+    <p>We kept the original files and used Python and pandas to turn the spreadsheets into tables for Power BI and the website.</p>
   </div>
 </header>
-<nav class="toc" aria-label="Data preparation">
-  <div class="wrap">
-    <a href="index.html">← Back to story</a><a href="#flow">Flowchart</a><a href="#sources">Sources</a><a href="#cleaning">Cleaning &amp; calculations</a><a href="#files">CSV files</a>
-  </div>
-</nav>
-<main id="main" class="wrap">
-<section id="flow">
-  <h2>How the data fits together</h2>
-  <div id="choices" role="group" aria-label="Choose a flowchart"></div>
-  <div id="routes">
-    <article>
-      <h3>Monthly transfers</h3>
-      <div class="route">
-        <div class="start">
-          <div>State Bank of Pakistan (SBP) · Transfers<code>remit_corridor_monthly.csv</code></div>
-          <div>SBP · Rupees per dollar<code>pk_fx_monthly.csv</code></div>
-          <div>SBP · Inflation<code>pk_cpi_monthly.csv</code></div>
-        </div>
-        <div class="join"><strong>Match by month</strong>Place transfers, the exchange rate and inflation in one row. Compare transfers with the same month last year.<code>fact_pk_monthly.csv</code></div>
-        <div class="end">
-          <div>Power BI<span>Compare monthly transfers, the rupee and inflation.</span></div>
-          <div>Web story<code>pk_monthly.json</code><span>Plot monthly changes.</span></div>
-        </div>
-      </div>
-      <p>One row represents one month for Pakistan. Adding the national total to every sender’s row would count the same money many times.</p>
-    </article>
-    <article>
-      <h3>Country comparison</h3>
-      <div class="route">
-        <div class="start">
-          <div>World Bank · WDI<code>wb_peers_core_indicators.csv</code></div>
-          <div>Our World in Data<code>owid_gdp_per_capita_ppp.csv</code><code>owid_inflation.csv</code></div>
-        </div>
-        <div class="join"><strong>Match country and year</strong>Stack the indicators in <code>macro_annual.csv</code>Keep the code and unit of each series. Align years to calculate ratios.<code>fact_macro_annual.csv</code></div>
-        <div class="end">
-          <div>Peer comparison<code>peers_annual.json</code><span>Compare transfers as a share of GDP.</span></div>
-          <div>Bubble chart<code>bubble.json</code><span>Match income per person with transfers.</span></div>
-        </div>
-      </div>
-      <p>One observation is one country, year and indicator. Keeping annual GDP separate from monthly transfers prevents counting a year’s GDP twelve times.</p>
-    </article>
-    <article>
-      <h3>Sending countries</h3>
-      <div class="route">
-        <div class="start">
-          <div>SBP · Monthly transfers<code>remit_corridor_monthly.csv</code></div>
-          <div>Natural Earth · Coordinates<code>dim_corridor.csv</code><code>dim_country.csv</code></div>
-        </div>
-        <div class="join"><strong>Group by fiscal year</strong>Sum transfers by sending route from July through June. Match routes to map coordinates for the map only.<code>fact_remit_fy.csv</code></div>
-        <div class="end">
-          <div>Sender shares<code>corridors_fy.json</code><span>Use top-level routes only.</span></div>
-          <div>Flow map<code>flow_map.json</code><span>Show routes with known locations.</span></div>
-        </div>
-      </div>
-      <p>Dubai is already included in the UAE total. We use the parent total once when we calculate each sender’s share of cash transfers.</p>
-    </article>
-    <article>
-      <h3>Eid months</h3>
-      <div class="route">
-        <div class="start">
-          <div>SBP · National totals<code>fact_pk_monthly.csv</code></div>
-          <div>Umm al-Qura · Eid dates<code>dim_date.csv</code></div>
-        </div>
-        <div class="join"><strong>Find each Eid month</strong>Use the calendar to identify each event. Look back one and two months for the actual transfer amounts.</div>
-        <div class="end">
-          <div>Web comparison<code>eid.json</code><span>Did transfers rise or fall before Eid?</span></div>
-          <div>Seasonal analysis<code>fact_eid_profile.csv</code><span>How far were transfers from normal?</span></div>
-        </div>
-      </div>
-      <p>For an Eid in March, compare January with February. We use actual amounts for this comparison. The separate seasonal analysis measures deviations from the trend.</p>
-    </article>
-    <article>
-      <h3>IMF outlook</h3>
-      <div class="route">
-        <div class="start">
-          <div>IMF · World Economic Outlook<code>WEOOct2026all.xlsx</code></div>
-          <div>IMF · Database appendix<span>Definitions and country notes</span></div>
-        </div>
-        <div class="join"><strong>Separate projections</strong>Reshape the workbook into annual rows. Use each series’ last actual year to set the projection flag.<code>weo_annual.csv</code></div>
-        <div class="end">
-          <div>Annual outlook<code>fact_weo.csv</code><span>Add a weighted average for four neighbours.</span></div>
-          <div>Growth chart<code>weo.json</code><span>Export the two growth series from the outlook table.</span></div>
-        </div>
-      </div>
-      <p>The IMF supplies economic projections. We built our own forecast for monthly transfers separately.</p>
-    </article>
-    <article>
-      <h3>Health index</h3>
-      <div class="route">
-        <div class="start">
-          <div>World Bank · Pakistan series<code>wb_pak_wide.csv</code></div>
-          <div>Indicator definitions<code>wb_indicator_meta.csv</code></div>
-        </div>
-        <div class="join"><strong>Build an annual score</strong>Screen 1,498 indicators, standardise the 46 retained series and use principal component analysis (PCA) to summarise their shared movement.</div>
-        <div class="end">
-          <div>Yearly scores<code>fact_pca_scores.csv</code><span>Scale the health index from 0 to 100.</span></div>
-          <div>Health chart<code>ehi.json</code><span>Show how the score changed by year.</span></div>
-        </div>
-      </div>
-      <p>Standardising puts indicators with different units on a comparable scale. We filled 28 internal gaps only in the data prepared for PCA.</p>
-    </article>
-    <article>
-      <h3>Forecast</h3>
-      <div class="route">
-        <div class="start">
-          <div>SBP · Transfer history<code>fact_pk_monthly.csv</code></div>
-          <div>Model trials<code>analysis_forecast_candidates.csv</code></div>
-        </div>
-        <div class="join"><strong>Test on withheld months</strong>Compare predictions with known amounts. Record each model’s errors and forecast the next months.<code>analysis_forecast_accuracy.csv</code></div>
-        <div class="end">
-          <div>Model comparison<code>backtest.json</code><span>Compare past predictions with actual transfers.</span></div>
-          <div>Forecast range<code>fact_forecast.csv</code><code>forecast.json</code></div>
-        </div>
-      </div>
-      <p>We held back 24 months to check accuracy. A forecast range shows the uncertainty around the predicted amount.</p>
-    </article>
-  </div>
-</section>
-
-<section id="sources">
-  <div class="chapter">01 · Collection</div>
-  <h2>Where each file came from</h2>
-  <p>Open a source filename to visit the provider. Select a table below it to see the CSV we created. The <a href="https://github.com/Masuminayat/pakistan-remittances-story/blob/main/1_Data_Wrangling_and_Pipeline/data/raw/MANIFEST.csv">download register</a> records the original URLs, dates and file fingerprints.</p>
-  <div class="register">
-    <article><div class="provider">State Bank of Pakistan (SBP)</div><h3>Workers’ remittances by country</h3><div class="inputs"><a href="https://www.sbp.org.pk/assets/document/Homeremit_Arch.xlsx">sbp_remittances_by_country_monthly.xlsx</a></div><p>We combined three sheets, turned month columns into rows and kept the published fiscal-year figures separately to check our sums. We kept revisions and standardised names such as Behrain to Bahrain.</p><div class="outputs"><strong>Tables created</strong> <a href="#remit_corridor_monthly">remit_corridor_monthly.csv</a> <a href="#remit_fy_reported">remit_fy_reported.csv</a></div></article>
+<main class="wrap">
+  <ol id="flow" aria-label="Four steps from raw files to charts">
+    <li>
+      <h2>Extract</h2>
+      <p>We took monthly remittances, exchange rates and inflation from the State Bank of Pakistan. Annual figures came from the World Bank, Our World in Data and the IMF.</p>
+    </li>
+    <li>
+      <h2>Clean</h2>
+      <p>We turned month columns into rows, fixed country names and checked for gaps. We avoided counting Dubai twice because the UAE total already includes it.</p>
+    </li>
+    <li>
+      <h2>Combine</h2>
+      <p>We put each month’s transfers, dollar rate and inflation in one row. We kept annual data separate and matched it by country and year.</p>
+    </li>
+    <li>
+      <h2>Calculate</h2>
+      <p>We calculated growth and each country’s share of cash transfers. We checked the yearly totals against State Bank figures and saved the results as CSV files.</p>
+    </li>
+  </ol>
+  <section class="sample" aria-labelledby="sample-title">
+    <h2 id="sample-title">What one row looks like · June 2026</h2>
+    <dl>
+      <div><dt>Remittances</dt><dd>US$ 3,473.78 million</dd></div>
+      <div><dt>Exchange rate</dt><dd>PKR 278.6 per dollar</dd></div>
+      <div><dt>Inflation</dt><dd>11.1%</dd></div>
+      <div><dt>Growth we calculated</dt><dd>+2.0% from June 2025</dd></div>
+    </dl>
+    <details id="example">
+      <summary>How did we calculate growth?</summary>
+      <p>We compared US$ 3,473.78 million in June 2026 with US$ 3,406.39 million in June 2025. We divided the difference by the earlier amount and multiplied by 100.</p>
+      <p>We saved this change as <code>remit_yoy_pct</code> in <code>fact_pk_monthly.csv</code>. The 8.6% on Overview compares two full fiscal years.</p>
+    </details>
+  </section>
+  <details id="sources" class="reference">
+    <summary>Original sources</summary>
+    <p>Open the <a href="https://github.com/Masuminayat/pakistan-remittances-story/blob/main/1_Data_Wrangling_and_Pipeline/data/raw/MANIFEST.csv">download register</a> or choose a source below.</p>
+    <div class="register">
+      <article><div class="provider">State Bank of Pakistan (SBP)</div><h3>Workers’ remittances by country</h3><div class="inputs"><a href="https://www.sbp.org.pk/assets/document/Homeremit_Arch.xlsx">sbp_remittances_by_country_monthly.xlsx</a></div><p>We combined three sheets, turned month columns into rows and kept the published fiscal-year figures separately to check our sums. We kept revisions and standardised names such as Behrain to Bahrain.</p><div class="outputs"><strong>Tables created</strong> <a href="#remit_corridor_monthly">remit_corridor_monthly.csv</a> <a href="#remit_fy_reported">remit_fy_reported.csv</a></div></article>
 <article><div class="provider">State Bank of Pakistan</div><h3>Rupees per US dollar</h3><div class="inputs"><a href="https://www.sbp.org.pk/assets/document/IBF_Arch.xls">sbp_pkr_usd_monthly.xls</a></div><p>We read the U.S.A. column, converted dates to months and kept the monthly average separate from the end-of-month rate. We calculated how much the rupee changed over one month and one year.</p><div class="outputs"><strong>Tables created</strong> <a href="#pk_fx_monthly">pk_fx_monthly.csv</a></div></article>
 <article><div class="provider">SBP EasyData · Inflation Snapshot</div><h3>Consumer Price Index (CPI)</h3><div class="inputs"><a href="https://easydata.sbp.org.pk/">sbp_cpi_monthly_base2008.csv</a> <a href="https://easydata.sbp.org.pk/">sbp_cpi_monthly_base2016.csv</a></div><p>We kept both sets of series. For national inflation we used the year-on-year rate from the 2007–08 base through June 2016 and the 2015–16 base from July 2016. This avoids comparing index levels with different bases.</p><div class="outputs"><strong>Tables created</strong> <a href="#pk_cpi_series_monthly">pk_cpi_series_monthly.csv</a> <a href="#pk_cpi_monthly">pk_cpi_monthly.csv</a></div></article>
 <article><div class="provider">World Bank · World Development Indicators (WDI)</div><h3>Country comparisons</h3><div class="inputs"><a href="https://api.worldbank.org/v2/country/PAK;IND;BGD;LKA;NPL;EGY;SAS/indicator/BX.TRF.PWKR.DT.GD.ZS?format=json&amp;date=2000:2025&amp;per_page=20000">wb_peers_core_indicators.csv</a></div><p>We collected eight indicators for Pakistan, India, Bangladesh, Sri Lanka, Nepal, Egypt and the South Asia region for 2000–2025. We kept units and indicator codes, then calculated ratios such as external debt divided by GDP. The API link shows one indicator.</p><div class="outputs"><strong>Tables created</strong> <a href="#macro_annual">macro_annual.csv</a></div></article>
@@ -154,38 +67,19 @@
 <article><div class="provider">International Monetary Fund (IMF)</div><h3>World Economic Outlook · October 2026</h3><div class="inputs"><a href="https://data.imf.org/-/media/iData/External-Storage/Documents/0FA3DC49A04D446E9D69DBEB29979E1C/en/WEOOct2026all.xlsx">WEOOct2026all.xlsx</a> <a href="https://data.imf.org/-/media/iData/External-Storage/Documents/C4182C5C54794FC48892DE8F6C74FF82/en/October-2026-WEO-Database-Appendix.pdf">October 2026 WEO Database Appendix.pdf</a></div><p>We turned year columns into rows and marked projections using the last actual year for each series. We used the appendix for definitions. The neighbour comparison weights India, Bangladesh, Sri Lanka and Nepal by GDP adjusted for purchasing power.</p><div class="outputs"><strong>Tables created</strong> <a href="#weo_annual">weo_annual.csv</a> <a href="#fact_weo">fact_weo.csv</a></div></article>
 <article><div class="provider">Natural Earth · Admin 0 countries</div><h3>Map locations</h3><div class="inputs"><a href="https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson">ne_50m_admin_0_countries.geojson</a></div><p>We matched three-letter country codes to map label coordinates. The map uses these locations for senders and for Pakistan. We wrote the coordinates directly into the two lookup tables.</p><div class="outputs"><strong>Tables created</strong> <a href="#dim_country">dim_country.csv</a> <a href="#dim_corridor">dim_corridor.csv</a></div></article>
 <article><div class="provider">Umm al-Qura calendar · Python hijridate</div><h3>Ramadan and both Eids</h3><div class="inputs"><a href="https://pypi.org/project/hijridate/">hijridate calendar library</a></div><p>We generated calendar dates in Python, counted Ramadan days in each month and marked the months of Eid-ul-Fitr and Eid-ul-Adha. Local moon sightings can differ by a day.</p><div class="outputs"><strong>Tables created</strong> <a href="#dim_date">dim_date.csv</a></div></article>
-  </div>
-</section>
-
-<section id="cleaning">
-  <div class="chapter">02 · Preparation</div>
-  <h2>What we checked and calculated</h2>
-  <div class="checks">
-    <div><h3>Check the originals</h3><p>We verified file fingerprints before processing and kept the downloads unchanged. We compared the monthly sums with SBP’s published fiscal-year totals and flagged incomplete years.</p></div>
-    <div><h3>Distinguish missing from zero</h3><p>We logged gaps. In the SBP workbook, “…” means a negligible amount. We recorded zero with a flag and kept the original text. Before July 2018, Malaysia was part of “Other countries”, so we left its separate history missing.</p></div>
-    <div><h3>Link records at the right level</h3><p>We used <code>date_key</code> for monthly records and <code>fy_end_year</code> for July–June totals. For annual comparisons, <code>iso3</code>, <code>year</code> and <code>indicator_code</code> identify a reading.</p></div>
-    <div><h3>Create new variables</h3><p>We divided each sender’s amount by total cash transfers for <code>share_of_cash_pct</code>. We summed the current and previous eleven months for <code>roll12_usd_mn</code>. The IMF flag <code>is_projection</code> identifies projections.</p></div>
-  </div>
-    <details id="example" class="prep-example">
-      <summary>How we calculated +2.0% transfer growth in June 2026</summary>
-      <p>SBP recorded US$ 3,406.39 million in June 2025 and US$ 3,473.78 million in June 2026. Divide the newer amount by the older one, subtract one and multiply by 100. This compares the same month a year apart.</p>
-      <p>(3,473.78 ÷ 3,406.39 − 1) × 100 ≈ +2.0%</p>
-      <p>We saved the result as <code>remit_yoy_pct</code> in <code>fact_pk_monthly.csv</code>. The 8.6% on Overview compares two full fiscal years.</p>
-    </details>
-</section>
-
-<section id="files">
-  <div class="chapter">03 · Outputs</div>
-  <h2>CSV file directory</h2>
-  <p>Each CSV has a Parquet copy for Python analysis. Power BI imports selected CSVs. The website reads smaller JSON files. Select any filename to open its table on GitHub.</p>
-  <div id="search" hidden>
-    <label for="find">Find a CSV</label>
-    <input type="search" id="find" placeholder="Try inflation, Eid or forecast">
-    <span role="status" id="count"></span>
-  </div>
-  <div class="catalogue">
-    <h3>Cleaned data <code>data/cleaned/</code></h3>
-    <ul><li id="remit_corridor_monthly"><a href="https://github.com/Masuminayat/pakistan-remittances-story/blob/main/1_Data_Wrangling_and_Pipeline/data/cleaned/remit_corridor_monthly.csv">remit_corridor_monthly.csv</a><span>SBP transfers by month and sending route, including published totals and original value flags.</span><small>21,716 rows</small></li>
+    </div>
+  </details>
+  <details id="files" class="reference">
+    <summary>CSV files</summary>
+    <p>We created 10 cleaned tables and 27 processed tables. Power BI reads selected CSVs. We exported smaller JSON files for the website.</p>
+    <div id="search" hidden>
+      <label for="find">Find a CSV</label>
+      <input type="search" id="find" placeholder="Try inflation, Eid or forecast">
+      <span role="status" id="count"></span>
+    </div>
+    <div class="catalogue">
+      <h3>Cleaned data <code>data/cleaned/</code></h3>
+      <ul><li id="remit_corridor_monthly"><a href="https://github.com/Masuminayat/pakistan-remittances-story/blob/main/1_Data_Wrangling_and_Pipeline/data/cleaned/remit_corridor_monthly.csv">remit_corridor_monthly.csv</a><span>SBP transfers by month and sending route, including published totals and original value flags.</span><small>21,716 rows</small></li>
 <li id="remit_fy_reported"><a href="https://github.com/Masuminayat/pakistan-remittances-story/blob/main/1_Data_Wrangling_and_Pipeline/data/cleaned/remit_fy_reported.csv">remit_fy_reported.csv</a><span>Fiscal-year amounts as published by SBP, used to verify monthly sums.</span><small>1,798 rows</small></li>
 <li id="pk_fx_monthly"><a href="https://github.com/Masuminayat/pakistan-remittances-story/blob/main/1_Data_Wrangling_and_Pipeline/data/cleaned/pk_fx_monthly.csv">pk_fx_monthly.csv</a><span>Monthly average and closing rupee rates against the dollar.</span><small>839 rows</small></li>
 <li id="pk_cpi_series_monthly"><a href="https://github.com/Masuminayat/pakistan-remittances-story/blob/main/1_Data_Wrangling_and_Pipeline/data/cleaned/pk_cpi_series_monthly.csv">pk_cpi_series_monthly.csv</a><span>Individual inflation series from the two CPI bases.</span><small>8,085 rows</small></li>
@@ -195,10 +89,10 @@
 <li id="wb_pak_long"><a href="https://github.com/Masuminayat/pakistan-remittances-story/blob/main/1_Data_Wrangling_and_Pipeline/data/cleaned/wb_pak_long.csv">wb_pak_long.csv</a><span>Pakistan’s indicators arranged as individual year and indicator readings.</span><small>45,955 rows</small></li>
 <li id="wb_indicator_meta"><a href="https://github.com/Masuminayat/pakistan-remittances-story/blob/main/1_Data_Wrangling_and_Pipeline/data/cleaned/wb_indicator_meta.csv">wb_indicator_meta.csv</a><span>World Bank indicator names, descriptions and sources.</span><small>1,498 rows</small></li>
 <li id="weo_annual"><a href="https://github.com/Masuminayat/pakistan-remittances-story/blob/main/1_Data_Wrangling_and_Pipeline/data/cleaned/weo_annual.csv">weo_annual.csv</a><span>IMF annual series with flags for projected values.</span><small>4,472 rows</small></li></ul>
-  </div>
-  <div class="catalogue">
-    <h3>Processed data and analysis <code>data/processed/</code></h3>
-    <ul><li id="dim_date"><a href="https://github.com/Masuminayat/pakistan-remittances-story/blob/main/1_Data_Wrangling_and_Pipeline/data/processed/dim_date.csv">dim_date.csv</a><span>Month keys, July–June fiscal labels, Ramadan days and Eid flags.</span><small>672 rows</small></li>
+    </div>
+    <div class="catalogue">
+      <h3>Processed data and analysis <code>data/processed/</code></h3>
+      <ul><li id="dim_date"><a href="https://github.com/Masuminayat/pakistan-remittances-story/blob/main/1_Data_Wrangling_and_Pipeline/data/processed/dim_date.csv">dim_date.csv</a><span>Month keys, July–June fiscal labels, Ramadan days and Eid flags.</span><small>672 rows</small></li>
 <li id="dim_fy"><a href="https://github.com/Masuminayat/pakistan-remittances-story/blob/main/1_Data_Wrangling_and_Pipeline/data/processed/dim_fy.csv">dim_fy.csv</a><span>Fiscal-year boundaries and checks for full years of transfers.</span><small>56 rows</small></li>
 <li id="dim_year"><a href="https://github.com/Masuminayat/pakistan-remittances-story/blob/main/1_Data_Wrangling_and_Pipeline/data/processed/dim_year.csv">dim_year.csv</a><span>Calendar years, decades and the IMF projection window.</span><small>72 rows</small></li>
 <li id="dim_country"><a href="https://github.com/Masuminayat/pakistan-remittances-story/blob/main/1_Data_Wrangling_and_Pipeline/data/processed/dim_country.csv">dim_country.csv</a><span>Country codes, names, regions and map coordinates.</span><small>38 rows</small></li>
@@ -225,10 +119,8 @@
 <li id="analysis_forecast_candidates"><a href="https://github.com/Masuminayat/pakistan-remittances-story/blob/main/1_Data_Wrangling_and_Pipeline/data/processed/analysis_forecast_candidates.csv">analysis_forecast_candidates.csv</a><span>Trial model settings and their errors on withheld months.</span><small>16 rows</small></li>
 <li id="analysis_forecast_accuracy"><a href="https://github.com/Masuminayat/pakistan-remittances-story/blob/main/1_Data_Wrangling_and_Pipeline/data/processed/analysis_forecast_accuracy.csv">analysis_forecast_accuracy.csv</a><span>Comparison of forecast errors, bias and interval coverage by model.</span><small>4 rows</small></li>
 <li id="fact_forecast"><a href="https://github.com/Masuminayat/pakistan-remittances-story/blob/main/1_Data_Wrangling_and_Pipeline/data/processed/fact_forecast.csv">fact_forecast.csv</a><span>Actual transfers, model predictions and uncertainty intervals by month.</span><small>218 rows</small></li></ul>
-  </div>
-  <a href="#flow">↑ Back to the flowchart</a>
-</section>
+    </div>
+  </details>
 </main>
-<footer><div class="wrap"><a href="index.html">← Return to Pakistan’s remittances story</a></div></footer>
 </body>
 </html>
