@@ -119,5 +119,5 @@ h2, h3, .stats strong, #example strong, .chapter { color: var(--emerald); }
   .wrap { width: calc(100% - 1.5rem); }
 }
 
-.toc a[href="preprocessing.html"] { color: var(--emerald); font-weight: 600; }
-.toc a[href="preprocessing.html"]::after { content: " ↗"; }
+.toc a[href*="preprocessing"] { color: var(--emerald); font-weight: 600; }
+.toc a[href*="preprocessing"]::after { content: " ↗"; }
