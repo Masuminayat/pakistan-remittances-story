@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pakistan's remittances and South Asia: a data story</title>
 <meta name="description" content="Where Pakistan's remittances come from, what moves them, and how Pakistan compares with its neighbours. An interactive data story with official data.">
-<meta name="theme-color" content="#0e3d7e">
+<meta name="theme-color" content="#0b3d2e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230e3d7e'/%3E%3Cpath d='M2 12l4-3 3 1 5-7' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/palette.css">
 <link rel="stylesheet" href="css/style.css">
@@ -19,8 +19,9 @@
 
 <header class="hero">
   <div class="wrap">
+    <div class="chapter">Pakistan · Remittances and South Asia</div>
     <h1>Pakistanis abroad sent home US$&nbsp;41.6&nbsp;billion in <span class="nw">FY2025-26</span></h1>
-    <p class="dek">That is 38 times the amount of <span class="nw">FY2000-01</span>. The World Bank puts personal remittances at 9.9% of GDP in 2025. Where does the money come from, what moves it, and how does Pakistan compare with its neighbours?</p>
+    <p class="dek">The highest year on record. That’s 8.6% more than a year earlier and 38 times the <span class="nw">FY2000-01</span> total.</p>
   </div>
   <svg id="hero-line" class="hero-line" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"></svg>
 </header>
@@ -36,21 +37,70 @@
 <p class="wrap notice" id="load-error" role="alert" hidden></p>
 
 <section id="growth">
-  <div class="wrap prose"><h2>Money sent home keeps rising</h2><p>From US$ 1.1 billion in <span class="nw">FY2000-01</span> to US$ 41.6 billion in <span class="nw">FY2025-26</span>. The latest full year was up 8.6% on the previous one.</p></div>
+  <div class="wrap prose"><div class="chapter">01 · Overview</div><h2>Money sent home keeps rising</h2>
+    <p><span class="nw">FY2025-26</span> brought more money home than the year before. Transfers fell in just 3 years since <span class="nw">FY2000-01</span>.</p>
+  </div>
   <div class="wrap">
+    <div class="stats">
+      <div>Remittances / GDP<strong>9.9%</strong>World Bank · 2025</div>
+      <div>PKR per US$<strong>278.6</strong>SBP · Jun 2026</div>
+      <div>CPI inflation<strong>11.1%</strong>SBP · Jun 2026</div>
+    </div>
     <figure>
       <h3>How much reached Pakistan each year?</h3>
-      <p class="sub">Each bar adds July to June. The dark bar is the latest complete year.</p>
-      <div class="plot" id="trend" role="img" aria-label="How much reached Pakistan each year?. Each bar adds July to June. The dark bar is the latest complete year." ></div>
+      <p class="sub">Each bar adds July to June. Dark blue marks the latest complete year. Transfers fell in <span class="nw">FY2003-04</span>, <span class="nw">FY2016-17</span> and <span class="nw">FY2022-23</span>.</p>
+      <div class="plot" id="trend" role="img" aria-label="How much reached Pakistan each year? Each bar adds July to June. Dark blue marks the latest complete year. Transfers fell in FY2003-04, FY2016-17 and FY2022-23."></div>
       <details class="data"><summary>Show the data as a table</summary></details>
       <figcaption>Source — State Bank of Pakistan, workers’ remittances</figcaption>
     </figure>
+    <div class="two">
+    <figure>
+      <h3>Where the money comes from</h3>
+      <p class="sub">Saudi Arabia, the UAE and the UK supplied 60% of cash transfers in <span class="nw">FY2025-26</span>.</p>
+      <div class="plot" id="sources" role="img" aria-label="Where the money comes from. Saudi Arabia, the UAE and the UK supplied 60% of cash transfers in FY2025-26."></div>
+      <details class="data"><summary>Show the data as a table</summary></details>
+      <figcaption>Source — State Bank of Pakistan, workers’ remittances</figcaption>
+    </figure>
+    <figure>
+      <h3>Pakistan vs neighbours · 2025</h3>
+      <p class="sub">Transfers equalled 9.9% of Pakistan’s GDP and 3.8% of India’s.</p>
+      <div class="plot" id="comparison" role="img" aria-label="Pakistan vs neighbours · 2025. Transfers equalled 9.9% of Pakistan’s GDP and 3.8% of India’s."></div>
+      <details class="data"><summary>Show the data as a table</summary></details>
+      <figcaption>Source — World Bank, personal remittances as a share of GDP</figcaption>
+    </figure>
+    </div>
+    <figure id="signals">
+      <h3>What the economic signals mean</h3>
+      <p class="sub">Each light compares the value with the rule shown. Check On track first, then Watch. Values outside both ranges trigger Alert. Figures are rounded.</p>
+      <div class="signals">
+        <div><div><strong>Transfer growth</strong><small><span class="nw">FY2025-26</span></small></div><b>8.6%</b><span>On track at or above the previous 10-year average of 8.0%. Watch down to 0%.</span><strong class="light good">On track</strong></div>
+        <div><div><strong>Share of GDP</strong><small>2025</small></div><b>9.9%</b><span>On track at or above the 10-year average of 7.4%. Watch down to the 10-year low of 5.9%.</span><strong class="light good">On track</strong></div>
+        <div><div><strong>Rupee fall</strong><small>Jun 2026</small></div><b>−1.6%</b><span>On track up to 7.1%, the average since July 2000. Watch up to 25% (Frankel &amp; Rose).</span><strong class="light good">On track</strong></div>
+        <div><div><strong>CPI inflation</strong><small>Jun 2026</small></div><b>11.1%</b><span>On track within the SBP target of 5–7%. Watch down to 3% or up to 9%.</span><strong class="light critical">Alert</strong></div>
+        <div><div><strong>Real GDP growth</strong><small>2025</small></div><b>3.2%</b><span>On track at or above the neighbours’ 7.3%. Watch down to Pakistan’s 10-year average of 3.5%.</span><strong class="light critical">Alert</strong></div>
+      </div>
+      <figcaption>Sources — SBP transfers, exchange rates and prices, World Bank GDP shares and IMF growth. We use Frankel &amp; Rose (1996) for the currency threshold and set our own watch range around the SBP inflation target.</figcaption>
+    </figure>
+    <a class="outlook" href="#forecast">SARIMA forecast · <span class="nw">FY2026-27</span> <strong>US$ 46.9 billion</strong> +12.7% vs <span class="nw">FY2025-26</span> · See how we tested it ↓</a>
   </div>
 </section>
 <section id="corridors">
-  <div class="wrap prose"><h2>Where and when the money comes</h2><p>Saudi Arabia, the UAE and the UK sent 60% of cash transfers in <span class="nw">FY2025-26</span>. Changes in the Gulf can affect many households at once.</p></div>
+  <div class="wrap prose"><div class="chapter">02 · Sources and timing</div><h2>Where and when the money comes</h2><p>In <span class="nw">FY2025-26</span>, the three largest senders supplied 60% of cash transfers. A shock in just a few countries could affect many families.</p></div>
   <div class="wrap">
-<figure>
+    <div class="stats">
+      <div>Largest sender<strong>Saudi Arabia</strong>US$ 9.8 billion</div>
+      <div>Top three<strong>59.9%</strong>Saudi Arabia, UAE and UK</div>
+      <div>Gulf share<strong>54.2%</strong>−13.7 points vs <span class="nw">FY2000-01</span></div>
+      <div>EU and UK share<strong>27.8%</strong>+17.7 points vs <span class="nw">FY2000-01</span></div>
+    </div>
+    <figure>
+      <h3>Saudi Arabia sends the most</h3>
+      <p class="sub">Compare dollars in <span class="nw">FY2025-26</span>. Saudi Arabia alone accounted for 23.5% of cash transfers.</p>
+      <div class="plot" id="ranking" role="img" aria-label="Saudi Arabia sends the most. Compare dollars in FY2025-26. Saudi Arabia alone accounted for 23.5% of cash transfers."></div>
+      <details class="data"><summary>Show the data as a table</summary></details>
+      <figcaption>Source — State Bank of Pakistan, workers’ remittances</figcaption>
+    </figure>
+    <figure>
         <h3 id="flow-title">Remittances to Pakistan by country</h3>
         <p class="sub">Wider lines carry more money to Pakistan. Press Play to see routes change over time, or pause and point at a circle to see the amount.</p>
         <div class="controls">
@@ -70,21 +120,30 @@
       <figcaption>Source — State Bank of Pakistan, workers’ remittances</figcaption>
     </figure>
     <figure>
-      <h3>Money often rises before Eid</h3>
-      <p class="sub">In <span class="nw">FY2025-26</span>, the dark bars mark the Eid months. Across years, transfers in the 30 days before Eid-ul-Fitr were about 14% above normal after allowing for seasonal patterns.</p>
-      <div class="plot" id="monthly" role="img" aria-label="Money often rises before Eid. In FY2025-26, the dark bars mark the Eid months. Across years, transfers in the 30 days before Eid-ul-Fitr were about 14% above normal after allowing for seasonal patterns." ></div>
+      <h3>How often did transfers rise before Eid?</h3>
+      <p class="sub">We compared the last two full calendar months before each Eid. A year counts when the second month brought in more than the first.</p>
+      <div class="plot" id="eid" role="img" aria-label="Transfers rose before Eid-ul-Fitr in 17 of 21 years and before Eid-ul-Adha in 15 of 21 years."></div>
+      <p class="take">Before Fitr, transfers rose in <b>17 of 21 years</b>. Before Adha, they rose in <b>15 of 21 years</b>.</p>
+      <div class="controls"><label for="eid-year">See one fiscal year</label><select id="eid-year"></select></div>
+      <div id="example" aria-live="polite"></div>
       <details class="data"><summary>Show the data as a table</summary></details>
-      <figcaption>Source — State Bank of Pakistan, workers’ remittances and Umm al-Qura dates. Local dates may differ by a day.</figcaption>
+      <figcaption>Sources — SBP workers’ remittances and Umm al-Qura dates. We exclude the Eid month. When the same Eid falls twice in a fiscal year, we average the two earlier amounts and the two later amounts before comparing.</figcaption>
     </figure>
   </div>
 </section>
 <section id="rupee">
-  <div class="wrap prose"><h2>Rupee, prices and neighbours</h2><p>When the rupee fell sharply, dollar transfers often grew more slowly. The link with inflation was less clear. Neither pattern proves a cause.</p></div>
+  <div class="wrap prose"><div class="chapter">03 · Comparisons</div><h2>Rupee, prices and neighbours</h2><p>A weaker rupee often coincided with slower transfer growth, especially during the currency crisis. The link with inflation was less clear.</p></div>
   <div class="wrap">
+    <div class="stats">
+      <div>PKR per US$ · Jun 2026<strong>278.6</strong>Rupees for one dollar</div>
+      <div>Rupee change · Jun 2026<strong>−1.6%</strong>Minus means a stronger rupee</div>
+      <div>CPI inflation · Jun 2026<strong>11.1%</strong>Price change over a year</div>
+      <div>Transfer growth · Jun 2026<strong>+2.0%</strong>Same month a year earlier</div>
+    </div>
     <figure>
       <h3>Larger rupee falls often accompany slower transfers</h3>
-      <p class="sub">One dot per month. Both changes compare with the same month a year earlier. The currency crisis accounts for much of the downward slope.</p>
-      <div class="plot" id="scatter" role="img" aria-label="Larger rupee falls often accompany slower transfers. One dot per month. Both changes compare with the same month a year earlier. The currency crisis accounts for much of the downward slope." data-from="2009-08-01" data-to="2026-10-01"></div>
+      <p class="sub">One dot per month. Both changes compare with the same month a year earlier. Orange diamonds mark July 2022 to September 2023. The rupee fell sharply and official transfers fell overall. The slope alone cannot establish a cause.</p>
+      <div class="plot" id="scatter" role="img" aria-label="Larger rupee falls often accompany slower transfers. One dot per month. Both changes compare with the same month a year earlier. Orange diamonds mark July 2022 to September 2023. The rupee fell sharply and official transfers fell overall. The slope alone cannot establish a cause." data-from="2009-08-01" data-to="2026-10-01"></div>
       <details class="data"><summary>Show the data as a table</summary></details>
       <figcaption>Source — SBP, August 2009 to October 2026</figcaption>
     </figure>
@@ -107,42 +166,44 @@
       <details class="data"><summary>Show the data as a table</summary></details>
       <figcaption>Sources: Our World in Data (GDP per capita, PPP); World Bank WDI (remittances).</figcaption>
     </figure>
-<figure>
-      <h3>How do the six economies compare?</h3>
-      <p class="sub">Compare one spoke at a time with Pakistan’s blue outline. Further out means stronger performance on that measure. Switch periods to see whether the pattern lasts.</p>
-      <div class="controls">
-        <label for="radar-period">Period</label>
-        <select id="radar-period"></select>
-      </div>
-      <div class="radars" id="radar"></div>
-      <details class="data"><summary>Show the data as a table</summary></details>
-      <figcaption>Sources — World Bank and Our World in Data. Lower inflation, debt and currency loss score higher. A larger remittance share brings foreign currency but also means greater reliance.</figcaption>
-    </figure>
     <figure>
-      <h3>IMF expects slower growth in Pakistan</h3>
-      <p class="sub">Over 2026–31, growth averages 4.2% in Pakistan and 6.5% across four neighbours. Solid lines show actual growth and dashes show forecasts.</p>
-      <div class="plot" id="weo" role="img" aria-label="IMF expects slower growth in Pakistan. Over 2026–31, growth averages 4.2% in Pakistan and 6.5% across four neighbours. Solid lines show actual growth and dashes show forecasts." ></div>
+      <h3>IMF growth to 2031 · Pakistan 4.2% a year, neighbours 6.5%</h3>
+      <p class="sub">Solid lines show actual growth. Dashes show IMF forecasts for 2026–31. The neighbours’ average covers India, Bangladesh, Sri Lanka and Nepal. Larger economies carry more weight, based on GDP adjusted for purchasing power.</p>
+      <div class="plot" id="weo" role="img" aria-label="IMF growth to 2031 · Pakistan 4.2% a year, neighbours 6.5%. Solid lines show actual growth. Dashes show IMF forecasts for 2026–31. The neighbours’ average covers India, Bangladesh, Sri Lanka and Nepal. Larger economies carry more weight, based on GDP adjusted for purchasing power."></div>
       <details class="data"><summary>Show the data as a table</summary></details>
-      <figcaption>Source — International Monetary Fund (IMF) World Economic Outlook. We combined India, Bangladesh, Sri Lanka and Nepal using their economic sizes.</figcaption>
+      <figcaption>Source — International Monetary Fund (IMF) World Economic Outlook, October 2026. Project calculation for neighbours.</figcaption>
     </figure>
   </div>
 </section>
 <section id="index">
-  <div class="wrap prose"><h2>Economy health and forecast</h2><p>Growth and enough reserves to pay for imports help stability. Rising inflation, unemployment and debt put it under pressure.</p></div>
+  <div class="wrap prose"><div class="chapter">04 · Stability and outlook</div><h2>Economy health and forecast</h2><p>Stability improved after the low point in 2023. In a separate test of remittance forecasts, SARIMA came closest to the recorded amounts.</p></div>
   <div class="wrap">
+    <div class="stats">
+      <div>Health score · 2024<strong>18.4</strong>Out of 100</div>
+      <div>Best year<strong>2006</strong>Highest stability</div>
+      <div>Worst year<strong>2023</strong>Lowest stability</div>
+    </div>
     <figure>
       <h3>Healthiest in 2006, weakest in 2023</h3>
-      <p class="sub">Higher means more stable. The score describes the economy, not a family’s standard of living.</p>
-      <div class="plot" id="ehi" role="img" aria-label="Healthiest in 2006, weakest in 2023. Higher means more stable. The score describes the economy, not a family’s standard of living." ></div>
+      <p class="sub">The score combines growth, inflation, reserves, unemployment, debt and other indicators. Higher means more stable. Household living standards can follow a different path.</p>
+      <div class="plot" id="ehi" role="img" aria-label="Healthiest in 2006, weakest in 2023. The score combines growth, inflation, reserves, unemployment, debt and other indicators. Higher means more stable. Household living standards can follow a different path."></div>
       <details class="data"><summary>Show the data as a table</summary></details>
       <figcaption>Source — World Bank indicators, project calculations</figcaption>
     </figure>
+    <div id="forecast">
+    <div class="stats">
+      <div>SARIMA · test error<strong>4.0%</strong>Average absolute percentage error</div>
+      <div>Prophet · test error<strong>12.8%</strong>Same 24 test months</div>
+      <div>Model used<strong>SARIMA</strong>Lowest test error</div>
+    </div>
+    </div>
     <figure>
-      <h3>About US$ 46.9 billion expected next year</h3>
-      <p class="sub">For <span class="nw">FY2026-27</span> we combine months already reported with our estimates. The dashed line is the forecast. The shaded range aims to cover about eight in ten monthly outcomes.</p>
-      <div class="plot" id="fc" role="img" aria-label="About US$ 46.9 billion expected next year. For FY2026-27 we combine months already reported with our estimates. The dashed line is the forecast. The shaded range aims to cover about eight in ten monthly outcomes." ></div>
+      <h3>SARIMA forecast · US$ 46.9 billion in <span class="nw">FY2026-27</span></h3>
+      <p class="sub">We trained through Oct 2024 (grey), tested on the next 24 months (peach), then used all recorded months since January 2012 to forecast through June 2028. The blue band aims to cover eight in ten future monthly amounts.</p>
+      <div class="plot" id="fc" role="img" aria-label="Recorded transfers and SARIMA test predictions, followed by a forecast and its 80% monthly range."></div>
+      <p class="take">Test error (MAPE) averages the size of each miss as a percentage of that month’s actual transfers. For <span class="nw">FY2026-27</span> we added reported transfers through October 2026 to forecasts for the remaining months.</p>
       <details class="data"><summary>Show the data as a table</summary></details>
-      <figcaption>Source — State Bank of Pakistan, workers’ remittances and project forecast. Estimates can change.</figcaption>
+      <figcaption>Source — State Bank of Pakistan and project estimates. The chart shows data from 2018. The forecast can change.</figcaption>
     </figure>
   </div>
 </section>
@@ -153,7 +214,7 @@
   </div>
   <div class="wrap gallery">
     <figure>
-      <a id="shot-link" href="img/pbi_01_overview.webp"><img id="shot" src="img/pbi_01_overview.webp" width="1327" height="746" loading="lazy" alt="Power BI page: Overview"></a>
+      <a id="shot-link" href="img/pbi_01_overview.webp?v=68bebcd2b51b"><img id="shot" src="img/pbi_01_overview.webp?v=68bebcd2b51b" width="1327" height="746" loading="lazy" alt="Power BI page: Overview"></a>
       <figcaption id="shot-caption">Overview: annual totals, growth and five economic signals</figcaption>
     </figure>
     <div class="thumbs" role="group" aria-label="Choose a dashboard page"></div>

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "caption0",
   "position": {
-    "x": 282,
-    "y": 104,
+    "x": 1020,
+    "y": 12,
     "z": 1000,
-    "height": 34,
-    "width": 279,
-    "tabOrder": 10
+    "height": 29,
+    "width": 182,
+    "tabOrder": 3
   },
   "visual": {
     "visualType": "shape",
@@ -59,7 +59,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Full year in US$ billion'"
+                  "Value": "'GDP Caption'"
                 }
               }
             }
@@ -84,7 +84,7 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "FY Caption"
+                  "Property": "GDP Caption"
                 }
               }
             },
@@ -98,7 +98,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             },
@@ -107,7 +107,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1d2a24'"
+                      "Value": "'#5f6a64'"
                     }
                   }
                 }

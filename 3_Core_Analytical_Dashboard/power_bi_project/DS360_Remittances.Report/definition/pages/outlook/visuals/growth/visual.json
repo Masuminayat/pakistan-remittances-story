@@ -3,11 +3,11 @@
   "name": "growth",
   "position": {
     "x": 276,
-    "y": 494,
+    "y": 586,
     "z": 1000,
-    "height": 364,
+    "height": 272,
     "width": 1284,
-    "tabOrder": 12
+    "tabOrder": 50
   },
   "visual": {
     "visualType": "lineChart",
@@ -445,8 +445,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Yearly data · solid lines show actual growth, dashes show forecasts. The vertical line marks your year.'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "IMF Note"
                 }
               }
             },
@@ -527,8 +532,8 @@
                 }
               },
               "queryRef": "_Measures.South Asia Composite Actual",
-              "nativeQueryRef": "South Asia history",
-              "displayName": "South Asia history"
+              "nativeQueryRef": "Neighbours’ history",
+              "displayName": "Neighbours’ history"
             },
             {
               "field": {
@@ -542,8 +547,8 @@
                 }
               },
               "queryRef": "_Measures.South Asia Composite Projection",
-              "nativeQueryRef": "South Asia",
-              "displayName": "South Asia"
+              "nativeQueryRef": "Neighbours’ average (India, Bangladesh, Sri Lanka, Nepal)",
+              "displayName": "Neighbours’ average (India, Bangladesh, Sri Lanka, Nepal)"
             }
           ]
         }

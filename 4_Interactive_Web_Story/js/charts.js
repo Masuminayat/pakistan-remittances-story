@@ -53,15 +53,57 @@ Charts.shares = async () => {
   table("shares",()=>({head:["Year",...names],rows:years.map((y,i)=>[fyName(y),...values.map(a=>num(a[i])+"%")])}));
 };
 
-Charts.monthly = async () => {
-  const fy=(await complete()).at(-1).fy_label;
-  const d=(await load("pk_monthly")).filter(r=>r.fy_label===fy);
-  const eid=r=>r.eid_fitr_in_month?"Fitr":r.eid_adha_in_month?"Adha":"";
-  draw("monthly",[{type:"bar",x:d.map(r=>monthName(r.month).slice(0,3)),y:d.map(r=>r.remit_total_usd_mn/1000),
-      marker:{color:d.map(r=>eid(r)?COLOR.navy:"#98c8f9")},text:d.map(eid),textposition:"outside",cliponaxis:false,
-      hovertemplate:"%{x} · US$ %{y:.2f} bn<extra></extra>"}],
-      layout({margin:{l:55,r:15,t:36,b:65},xaxis:axis(fy,{type:"category",tickangle:narrow()?-55:0}),yaxis:axis("US$ billion")}));
-  table("monthly",()=>({head:["Month","US$ billion","Eid"],rows:d.map(r=>[monthName(r.month),num(r.remit_total_usd_mn/1000,2),eid(r)])}));
+async function routes(id, share) {
+  const year = (await complete()).at(-1).fy_end_year;
+  const rows = (await load("corridors_fy")).filter(r => r.fy_end_year === year);
+  const byName = new Map();
+  for (const row of rows) {
+    const name = Story.meta.corridor_order.includes(row.corridor) ? row.corridor : "All others";
+    const sum = byName.get(name) || {name, amount:0, share:0};
+    sum.amount += row.value_usd_mn / 1000;
+    sum.share += row.share_of_cash_pct;
+    byName.set(name, sum);
+  }
+  const d = [...byName.values()].sort((a,b) => b.amount - a.amount);
+  draw(id, [{type:"bar", orientation:"h", x:d.map(r=>share?r.share:r.amount), y:d.map(r=>r.name),
+    text:d.map(r=>share?num(r.share)+"%":num(r.amount)), textposition:"outside", cliponaxis:false,
+    marker:{color:d.map(r=>corridorColor(r.name))}, hovertemplate:"%{y} · %{text}<extra></extra>"}],
+    layout({margin:{l:90,r:48,t:16,b:50}, xaxis:axis(share?"Share of cash (%)":"US$ billion"), yaxis:axis("",{autorange:"reversed"})}));
+  table(id,()=>({head:["Sender","US$ billion","Share of cash"],rows:d.map(r=>[r.name,num(r.amount),num(r.share)+"%"])}));
+}
+Charts.sources = () => routes("sources", true);
+Charts.ranking = () => routes("ranking", false);
+
+Charts.eid = async () => {
+  const d = await load("eid"), years = [...new Set(d.map(r=>r.fy_end_year))].sort((a,b)=>b-a);
+  const names = [...new Set(d.map(r=>r.festival))];
+  const counts = names.map(name=>d.filter(r=>r.festival===name && r.rose).length);
+  draw("eid", [{type:"bar", orientation:"h", y:names, x:counts, text:counts.map(String),
+    textposition:"outside", cliponaxis:false, marker:{color:COLOR.pakistan},
+    hovertemplate:"%{y} · %{x} of "+years.length+" years<extra></extra>"}],
+    layout({margin:{l:84,r:16,t:12,b:48}, xaxis:axis("Years with a rise",{range:[0,years.length],dtick:5}),
+      yaxis:axis("",{autorange:"reversed"})}));
+  const select = $("#eid-year"), box = $("#example");
+  select.replaceChildren(...years.map(y=>new Option(fyName(y),y)));
+  const show = () => {
+    const rows = d.filter(r=>r.fy_end_year===+select.value);
+    box.replaceChildren(...rows.map(r=>{
+      const card = document.createElement("div");
+      const title = document.createElement("strong"), line = document.createElement("p");
+      title.textContent = r.festival + " · " + r.eid_month;
+      const verb = r.rose ? "rose" : r.later_usd_mn < r.earlier_usd_mn ? "fell" : "held steady";
+      const amount = key => "US$ " + num(r[key+"_usd_mn"]/1000,2) + " billion in " + r[key+"_months"];
+      line.textContent = (r.eid_month.includes("/") ? "Average transfers " : "Transfers ") + verb +
+        " from " + amount("earlier") + " to " + amount("later") + ".";
+      card.append(title, line);
+      return card;
+    }));
+  };
+  select.onchange = show;
+  show();
+  table("eid",()=>({head:["Fiscal year","Festival","Eid month","Two months before","US$ bn","One month before","US$ bn","Rise?"],
+    rows:d.map(r=>[fyName(r.fy_end_year),r.festival,r.eid_month,r.earlier_months,num(r.earlier_usd_mn/1000,2),
+      r.later_months,num(r.later_usd_mn/1000,2),r.rose?"Yes":"No"])}));
 };
 
 Charts.scatter = async () => {
@@ -71,20 +113,24 @@ Charts.scatter = async () => {
   const mean=a=>a.reduce((s,v)=>s+v,0)/a.length, mx=mean(x), my=mean(y);
   const slope=mean(x.map((v,i)=>(v-mx)*(y[i]-my)))/mean(x.map(v=>(v-mx)**2));
   const ends=[Math.min(...x),Math.max(...x)];
-  draw("scatter",[{x,y,text:d.map(r=>monthName(r.month)),mode:"markers",marker:{color:COLOR.pakistan,opacity:0.65},
+  const crisis = r => r.month >= "2022-07-01" && r.month <= "2023-09-01";
+  draw("scatter",[{x,y,text:d.map(r=>monthName(r.month)),mode:"markers",marker:{
+      color:d.map(r=>crisis(r)?Story.meta.highlight:COLOR.pakistan), symbol:d.map(r=>crisis(r)?"diamond":"circle"),
+      size:d.map(r=>crisis(r)?10:7),opacity:0.8},
       hovertemplate:"%{text} · rupee fall %{x:.1f}% · transfers %{y:.1f}%<extra></extra>"},
     {x:ends,y:ends.map(v=>my+slope*(v-mx)),mode:"lines",line:{dash:"dash",color:dark()},hoverinfo:"skip"}],
     layout({xaxis:axis("Rupee fall vs dollar (approx. %)"),yaxis:axis("Transfer growth (approx. %)")}));
   table("scatter",()=>({head:["Month","Rupee fall, approx. %","Transfer growth, approx. %"],rows:d.map((r,i)=>[monthName(r.month),num(x[i]),num(y[i])])}));
 };
 
-Charts.peers = async () => {
+Charts.comparison = () => Charts.peers("comparison");
+Charts.peers = async (id="peers") => {
   const k="BX.TRF.PWKR.DT.GD.ZS";
   const d=(await load("peers_annual")).filter(r=>r.year===2025 && Story.meta.peers.includes(r.iso3)).sort((a,b)=>b[k]-a[k]);
-  draw("peers",[{type:"bar",orientation:"h",x:d.map(r=>r[k]),y:d.map(r=>country(r.iso3)),text:d.map(r=>num(r[k])+"%"),
+  draw(id,[{type:"bar",orientation:"h",x:d.map(r=>r[k]),y:d.map(r=>country(r.iso3)),text:d.map(r=>num(r[k])+"%"),
     textposition:"outside",cliponaxis:false,marker:{color:d.map(r=>cColor(r.iso3))},hovertemplate:"%{y} · %{x:.1f}%<extra></extra>"}],
     layout({margin:{l:86,r:45,t:16,b:55},xaxis:axis("Share of GDP (%)"),yaxis:axis("",{autorange:"reversed"})}));
-  table("peers",()=>({head:["Country","Share of GDP (%)"],rows:d.map(r=>[country(r.iso3),num(r[k])])}));
+  table(id,()=>({head:["Country","Share of GDP (%)"],rows:d.map(r=>[country(r.iso3),num(r[k])])}));
 };
 
 Charts.bubble = async () => {
@@ -110,59 +156,57 @@ Charts.bubble = async () => {
   player($("#bubble-play"), $("#bubble-year"), years.length, years.length - 1, frame, REDUCED ? 1600 : 650);
 };
 
-Charts.radar = async () => {
-  const d = await load("radar"), sel = $("#radar-period"), box = $("#radar");
-  const short = { "Remittances, % of GDP": "Remittances", "CPI inflation, %": "Low<br>inflation", "GDP per capita, PPP": "Income", "External debt, % of GDP": "Low<br>debt", "Real GDP growth, %": "Growth", "Exchange-rate index (up = weaker)": "Stable<br>currency" };
-  const metrics = Object.keys(short), isos = ["PAK", ...Story.meta.peers.filter(p => p !== "PAK")];
-  sel.replaceChildren(...[...new Set(d.map(r => r.period))].map(p => new Option(p, p)));
-  box.replaceChildren(...isos.map(i => { const c = document.createElement("div"); c.innerHTML = `<h4></h4><div class="plot" id="radar-${i}" role="img"></div>`; $("h4", c).textContent = country(i); return c; }));
-  const show = () => {
-    const row = (iso, m) => d.find(r => r.period === sel.value && r.iso3 === iso && r.metric === m), close = a => [...a, a[0]];
-    const trace = (iso, fill) => ({ type: "scatterpolar", r: close(metrics.map(m => row(iso, m).score)), theta: close(metrics.map(m => short[m])), mode: "lines", fill: fill ? "toself" : "none", fillcolor: cColor(iso) + "4d", line: { color: cColor(iso), width: fill ? 2 : 1.5 }, customdata: close(metrics.map(m => [m, num(row(iso, m).value, Math.abs(row(iso, m).value) > 100 ? 0 : 1)])), hovertemplate: `<b>${country(iso)}</b><br>%{customdata[0]}: %{customdata[1]}<br>Score %{r:.0f}<extra></extra>` });
-    isos.forEach(iso => {
-      const ranked = metrics.map(m => [m, row(iso, m).score]);
-      document.getElementById(`radar-${iso}`).setAttribute("aria-label", `Radar for ${country(iso)}: ` + ranked.map(([m, s]) => `${m} ${num(s, 0)}`).join(", "));
-      draw(`radar-${iso}`, iso === "PAK" ? [trace("PAK", true)] : [trace(iso, true), trace("PAK", false)], layout({ margin: { l: 58, r: 58, t: 26, b: 44 }, polar: { bgcolor: "rgba(0,0,0,0)", radialaxis: { range: [0, 100], tickvals: [50, 100], showticklabels: false, gridcolor: "#d5dbe3", showline: false, ticks: "" }, angularaxis: { tickfont: { size: 11, color: COLOR.muted }, gridcolor: COLOR.grid, linecolor: "#c2c2c2", rotation: 90, direction: "clockwise" } } }));
-    });
-  };
-  sel.onchange = () => { show(); fillTable(); };
-  const fillTable = () => { const sub = d.filter(r => r.period === sel.value); const f = box.closest("figure").querySelector("details.data"); f.id ||= "radar-data"; table("radar", () => ({ head: [`Measure (${sel.value})`, "Better when", ...isos.map(country)], rows: metrics.map(m => [m, sub.find(r => r.metric === m).higher_is_better ? "higher" : "lower", ...isos.map(i => { const q = sub.find(r => r.metric === m && r.iso3 === i); return `${num(q.value, Math.abs(q.value) > 100 ? 0 : 1)} (score ${num(q.score, 0)})`; })]) })); };
-  show(); fillTable();
-};
-
-
 Charts.weo = async () => {
   const d=await load("weo"), traces=[], annotations=[];
   for (const iso of ["PAK","PEER_COMPOSITE"]) {
     const a=d.filter(r=>r.entity_id===iso).sort((r,s)=>r.year-s.year);
-    const name=iso==="PAK"?"Pakistan":"South Asia", color=cColor(iso);
+    const name=iso==="PAK"?"Pakistan":"Neighbours’ average", color=cColor(iso);
     const actual=a.filter(r=>!r.is_projection), forecast=[actual.at(-1),...a.filter(r=>r.is_projection)];
     for (const rows of [actual,forecast]) traces.push({x:rows.map(r=>r.year),y:rows.map(r=>r.value),mode:"lines",
+      name,legendgroup:iso,showlegend:narrow() && rows===actual,
       line:{color,width:3,dash:rows===actual?"solid":"dash"},hovertemplate:name+" · %{x} · %{y:.1f}%<extra></extra>"});
-    annotations.push(endLabel(a.at(-1).year,a.at(-1).value,name,{font:{color,size:12}}));
+    if (!narrow()) annotations.push(endLabel(a.at(-1).year,a.at(-1).value,iso==="PAK"?name:"Neighbours’<br>average",{yshift:12,font:{color,size:12}}));
   }
-  draw("weo",traces,layout({annotations,margin:{l:50,r:88,t:16,b:50},xaxis:axis("Year"),yaxis:axis("Real GDP growth (%)")}));
-  table("weo",()=>({head:["Economy","Year","Growth (%)","Period"],rows:d.map(r=>[r.entity_id==="PAK"?"Pakistan":"South Asia",r.year,num(r.value),r.is_projection?"Forecast":"Actual"])}));
+  const years = d.map(r=>r.year);
+  draw("weo",traces,layout({annotations,showlegend:narrow(),legend:{orientation:"h",y:1.02,yanchor:"bottom",font:{size:11}},
+    margin:{l:50,r:narrow()?15:105,t:16,b:50},
+    xaxis:axis("Year",{range:[Math.min(...years),Math.max(...years)],dtick:narrow()?10:5}),
+    yaxis:axis("Real GDP growth (%)") }));
+  table("weo",()=>({head:["Economy","Year","Growth (%)","Period"],rows:d.map(r=>[r.entity_id==="PAK"?"Pakistan":"Neighbours’ average",r.year,num(r.value),r.is_projection?"Forecast":"Actual"])}));
 };
 
 Charts.ehi = async () => {
   const d=await load("ehi");
+  const events = [[2008,"Financial crisis"],[2020,"COVID"],[2022,"Rupee crisis"]];
   draw("ehi",[{mode:"lines+markers",x:d.map(r=>r.year),y:d.map(r=>r.ehi_0_100),line:{color:COLOR.pakistan,width:3},
-    hovertemplate:"%{x} · %{y:.0f}<extra></extra>"}],layout({xaxis:axis("Year"),yaxis:axis("Economic health")}));
+    hovertemplate:"%{x} · %{y:.0f}<extra></extra>"}],layout({
+    shapes:events.map(([x])=>({type:"line",x0:x,x1:x,y0:0,y1:1,yref:"paper",layer:"below",line:{color:COLOR.axis,dash:"dot"}})),
+    annotations:events.map(([x,text],i)=>({x,text,yref:"paper",y:[0.1,0.85,0.65][i],xanchor:i?"right":"center",
+      showarrow:false,bgcolor:COLOR.surface,font:{size:11}})),
+    xaxis:axis("Year"),yaxis:axis("Economic health")}));
   table("ehi",()=>({head:["Year","Economic health"],rows:d.map(r=>[r.year,num(r.ehi_0_100)])}));
 };
 
 Charts.fc = async () => {
-  const act=(await load("pk_monthly")).filter(r=>r.month>="2020-01-01" && r.remit_total_usd_mn!==null);
-  const fc=await load("forecast");
-  const series=(rows,key,line,name,extra={})=>({x:rows.map(r=>r.month),y:rows.map(r=>r[key]/1000),mode:"lines",line,name,
+  const [months, test, fc] = await Promise.all(["pk_monthly","backtest","forecast"].map(load));
+  const actual = months.filter(r=>r.month >= "2018-01-01" && r.remit_total_usd_mn!==null);
+  const predictions = new Map(test.map(r=>[r.month,r.yhat_usd_mn]));
+  const series = (rows,key,line,name,extra={}) => ({x:rows.map(r=>r.month),y:rows.map(r=>r[key]/1000),mode:"lines",line,name,
     hovertemplate:name+" · %{x|%b %Y} · US$ %{y:.2f} bn<extra></extra>",...extra});
-  draw("fc",[series(fc,"lo80_usd_mn",{width:0},"",{hoverinfo:"skip",hovertemplate:null}),
-    series(fc,"hi80_usd_mn",{width:0},"Likely range",{fill:"tonexty",fillcolor:"rgba(37,125,224,0.24)",hoverinfo:"skip",hovertemplate:null}),
-    series(act,"remit_total_usd_mn",{color:COLOR.pakistan,width:2.5},"Actual"),
+  const shade = (x0,x1,fillcolor) => ({type:"rect",x0,x1,yref:"paper",y0:0,y1:1,fillcolor,line:{width:0},layer:"below"});
+  const band = {hoverinfo:"skip",hovertemplate:null,showlegend:false};
+  draw("fc",[
+    series(fc,"lo80_usd_mn",{width:0},"",band),
+    series(fc,"hi80_usd_mn",{width:0},"80% range",{...band,fill:"tonexty",fillcolor:COLOR.pakistan+"44"}),
+    series(actual,"remit_total_usd_mn",{color:COLOR.pakistan,width:2.5},"Actual"),
+    series(test,"yhat_usd_mn",{color:Story.meta.highlight,width:2.5,dash:"dot"},"Test prediction"),
     series(fc,"yhat_usd_mn",{color:dark(),dash:"dash",width:2.5},"Forecast")],
-    layout({xaxis:axis("Month"),yaxis:axis("US$ billion")}));
-  table("fc",()=>({head:["Month","Period","US$ billion","Likely range (bn)"],rows:[
-    ...act.map(r=>[monthName(r.month),"Actual",num(r.remit_total_usd_mn/1000,2),"—"]),
-    ...fc.map(r=>[monthName(r.month),"Forecast",num(r.yhat_usd_mn/1000,2),num(r.lo80_usd_mn/1000,2)+" to "+num(r.hi80_usd_mn/1000,2)])]}));
+    layout({showlegend:true,legend:{traceorder:"normal",orientation:"h",y:1.02,yanchor:"bottom",font:{size:11}},
+      shapes:[shade(actual[0].month,test[0].month,Story.meta.context_grey+"33"),
+        shade(test[0].month,fc[0].month,Story.meta.highlight+"33"),shade(fc[0].month,fc.at(-1).month,COLOR.pakistan+"0d")],
+      xaxis:axis("Month"),yaxis:axis("US$ billion")}));
+  table("fc",()=>({head:["Month","Period","Actual (US$ bn)","Estimate (US$ bn)","80% range (US$ bn)"],rows:[
+    ...actual.map(r=>[monthName(r.month),predictions.has(r.month)?"Test":"Training",num(r.remit_total_usd_mn/1000,2),
+      predictions.has(r.month)?num(predictions.get(r.month)/1000,2):"—","—"]),
+    ...fc.map(r=>[monthName(r.month),"Forecast","—",num(r.yhat_usd_mn/1000,2),num(r.lo80_usd_mn/1000,2)+" to "+num(r.hi80_usd_mn/1000,2)])]}));
 };

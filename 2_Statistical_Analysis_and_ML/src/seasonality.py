@@ -99,3 +99,37 @@ def stl(remit: pd.Series, start: str):
     """Robust STL (period 12) on 100·ln(remittances)."""
     s = 100 * np.log(remit.asfreq("MS").loc[start:].dropna())
     return STL(s, period=12, robust=True).fit()
+
+
+def around_eid(monthly: pd.DataFrame, dates: pd.DataFrame) -> pd.DataFrame:
+    """Return paired calendar-month profiles for complete fiscal years since July 2005.
+
+    Fit robust STL on monthly log transfers starting in January 2003, retaining
+    observations on both sides of the reporting window. The trend plus the
+    usual seasonal component is the normal month. Convert the remainder back
+    to a percentage of this baseline. Align five Gregorian months to each Eid,
+    even when they cross a fiscal boundary. Average repeat festivals within
+    the same fiscal year before averaging years, so every year has equal weight.
+    Unlike the 30-day regression, this describes whole observed calendar months.
+    """
+    total = monthly.set_index("month").remit_total_usd_mn.dropna().sort_index()
+    data = total.loc["2003-01":].asfreq("MS")
+    if data.isna().any() or (data <= 0).any():
+        raise ValueError("Eid profiles require consecutive positive monthly totals")
+    fit_stl = STL(np.log(data), period=12, seasonal=25, robust=True).fit()
+    adjusted = 100 * np.expm1(fit_stl.resid)
+    complete = dates[dates.date.isin(total.index)].groupby("fy_end_year").size()
+    rows = []
+    for year in complete[(complete == 12) & (complete.index >= 2006)].index:
+        for kind, label in (("fitr", "Eid-ul-Fitr"), ("adha", "Eid-ul-Adha")):
+            events = dates.loc[(dates.fy_end_year == year) & dates[f"eid_{kind}_in_month"], "date"]
+            windows = [pd.date_range(d - pd.DateOffset(months=2), periods=5, freq="MS") for d in events]
+            if not windows or any(not w.isin(adjusted.index).all() for w in windows):
+                continue
+            values = np.mean([adjusted.loc[w].to_numpy() for w in windows], axis=0)
+            for offset, period in enumerate(("2 months before", "1 month before", "Eid month",
+                                             "1 month after", "2 months after"), start=-2):
+                rows.append((year, label, offset, period, len(windows), values[offset + 2]))
+    columns = ["fy_end_year", "festival", "month_offset", "eid_period", "event_count", "vs_normal_pct"]
+    result = pd.DataFrame(rows, columns=columns)
+    return result[result.groupby("fy_end_year").festival.transform("nunique") == 2].reset_index(drop=True)

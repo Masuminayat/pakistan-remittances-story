@@ -3,10 +3,10 @@
   "name": "header",
   "position": {
     "x": 258,
-    "y": 14,
+    "y": 5,
     "z": 2000,
-    "height": 66,
-    "width": 760,
+    "height": 49,
+    "width": 700,
     "tabOrder": 1
   },
   "visual": {
@@ -19,25 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Overview",
+                    "value": "Executive overview",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "19pt",
                       "color": "#1d2a24",
                       "fontWeight": "bold"
-                    }
-                  }
-                ],
-                "horizontalTextAlignment": "left"
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "How much money do families receive?",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
-                      "color": "#5f6a64"
                     }
                   }
                 ],
@@ -55,7 +42,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Overview How much money do families receive?'"
+                  "Value": "'Executive overview'"
                 }
               }
             }

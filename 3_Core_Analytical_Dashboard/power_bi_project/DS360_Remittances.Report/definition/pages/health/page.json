@@ -61,12 +61,57 @@
   "visualInteractions": [
     {
       "source": "ehi",
+      "target": "message",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ehi",
       "target": "fy",
       "type": "NoFilter"
     },
     {
       "source": "ehi",
       "target": "month",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ehi",
+      "target": "caption0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ehi",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ehi",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ehi",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ehi",
+      "target": "kpi3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ehi",
+      "target": "kpi4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ehi",
+      "target": "kpi5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ehi",
+      "target": "reason",
       "type": "NoFilter"
     },
     {
@@ -75,6 +120,16 @@
       "type": "NoFilter"
     },
     {
+      "source": "ehi",
+      "target": "guide",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fan",
+      "target": "message",
+      "type": "NoFilter"
+    },
+    {
       "source": "fan",
       "target": "fy",
       "type": "NoFilter"
@@ -86,7 +141,52 @@
     },
     {
       "source": "fan",
+      "target": "caption0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fan",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fan",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fan",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fan",
+      "target": "kpi3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fan",
+      "target": "kpi4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fan",
+      "target": "kpi5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fan",
+      "target": "reason",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fan",
       "target": "ehi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fan",
+      "target": "guide",
       "type": "NoFilter"
     }
   ]

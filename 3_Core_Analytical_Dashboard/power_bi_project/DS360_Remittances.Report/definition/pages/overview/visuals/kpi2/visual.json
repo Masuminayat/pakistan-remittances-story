@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "kpi2",
   "position": {
-    "x": 944,
-    "y": 140,
+    "x": 1388,
+    "y": 41,
     "z": 1000,
-    "height": 62,
-    "width": 279,
-    "tabOrder": 17
+    "height": 38,
+    "width": 180,
+    "tabOrder": 8
   },
   "visual": {
     "visualType": "cardVisual",
@@ -18,7 +18,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "27D"
+                  "Value": "17D"
                 }
               }
             },
@@ -172,7 +172,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Remittances as a share of GDP'"
+                  "Value": "'Price Reading'"
                 }
               }
             }
@@ -231,12 +231,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Pakistan Value (peer year)"
+                  "Property": "Price Reading"
                 }
               },
-              "queryRef": "_Measures.Pakistan Value (peer year)",
-              "nativeQueryRef": "Pakistan Value (peer year)",
-              "displayName": "Pakistan Value (peer year)"
+              "queryRef": "_Measures.Price Reading",
+              "nativeQueryRef": "Price Reading",
+              "displayName": "Price Reading"
             }
           ]
         }

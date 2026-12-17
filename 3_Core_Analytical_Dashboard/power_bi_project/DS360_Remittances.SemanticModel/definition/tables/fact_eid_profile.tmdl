@@ -1,0 +1,66 @@
+/// Fiscal year of Eid × festival × calendar month offset. Compare monthly SBP totals with the usual seasonal level and trend from robust STL on log transfers since January 2003. The profile starts in FY2005-06. Average repeat events within each year, then weight years equally. Require complete five-month windows for both festivals. The calendar months differ from notebook 03’s 30-day windows.
+table fact_eid_profile
+	lineageTag: 82e33fa0-cb78-575b-a6b3-188e27aaff02
+
+	/// Pakistan fiscal year identified by its ending calendar year (FY2025-26 → 2026).
+	column fy_end_year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8bdda172-078b-5921-a94b-2895fc7cdc76
+		summarizeBy: none
+		sourceColumn: fy_end_year
+
+	/// Eid-ul-Fitr or Eid-ul-Adha according to the monthly Umm al-Qura calendar.
+	column festival
+		dataType: string
+		isHidden
+		lineageTag: 4fa0f32a-1141-533e-9a14-5d96747ed615
+		summarizeBy: none
+		sourceColumn: festival
+
+	/// Gregorian month relative to the month containing Eid, from minus two to plus two.
+	column month_offset
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a1da5ecd-3424-51d3-98bf-b89294a01762
+		summarizeBy: none
+		sourceColumn: month_offset
+
+	/// Chart label sorted by month_offset.
+	column eid_period
+		dataType: string
+		isHidden
+		lineageTag: f6d90e9d-1bc6-59dd-80d6-7a1dea24043a
+		summarizeBy: none
+		sourceColumn: eid_period
+		sortByColumn: month_offset
+
+	/// Number of celebrations of this festival in the fiscal year.
+	column event_count
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0a58636e-18e0-51b6-ae51-a3fb6a210baf
+		summarizeBy: none
+		sourceColumn: event_count
+
+	/// Percent above or below the usual month, 100 × (exp(log STL remainder) − 1), averaged within fiscal year and festival.
+	column vs_normal_pct
+		dataType: double
+		isHidden
+		lineageTag: 579b41ac-d8f9-531d-a87f-e78e60e0336b
+		summarizeBy: none
+		sourceColumn: vs_normal_pct
+
+	partition fact_eid_profile = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectRoot & "\data\processed\fact_eid_profile.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"fy_end_year", Int64.Type}, {"festival", type text}, {"month_offset", Int64.Type}, {"eid_period", type text}, {"event_count", Int64.Type}, {"vs_normal_pct", type number}}, "en-US")
+				in
+				    Typed

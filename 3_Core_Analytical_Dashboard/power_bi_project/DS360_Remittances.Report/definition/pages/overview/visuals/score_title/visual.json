@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "score_title",
   "position": {
-    "x": 1042,
-    "y": 252,
+    "x": 1080,
+    "y": 96,
     "z": 2000,
-    "height": 42,
-    "width": 516,
-    "tabOrder": 30
+    "height": 40,
+    "width": 482,
+    "tabOrder": 50
   },
   "visual": {
     "visualType": "textbox",
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "How is the economy doing?",
+                    "value": "What the economic signals mean",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "15pt",
+                      "fontSize": "14pt",
                       "color": "#1d2a24",
                       "fontWeight": "bold"
                     }
@@ -42,7 +42,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'How is the economy doing?'"
+                  "Value": "'What the economic signals mean'"
                 }
               }
             }

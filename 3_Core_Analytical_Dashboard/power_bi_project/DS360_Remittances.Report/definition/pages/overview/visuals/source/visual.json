@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Source: State Bank of Pakistan (SBP), World Bank and IMF. Project forecast.",
+                    "value": "Source: SBP workers’ remittances, prices and PKR per dollar. World Bank shares. IMF growth. Project forecast.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8.5pt",
@@ -41,7 +41,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Source: State Bank of Pakistan (SBP), World Bank and IMF. Project forecast.'"
+                  "Value": "'Source: SBP workers’ remittances, prices and PKR per dollar. World Bank shares. IMF growth. Project forecast.'"
                 }
               }
             }

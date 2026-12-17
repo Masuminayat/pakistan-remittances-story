@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Source: World Bank indicators and SBP remittances. The health score and forecast are project estimates.",
+                    "value": "Source: World Bank indicators and SBP transfers. Health measures stability. Test error is the average absolute percentage missed.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8.5pt",
@@ -41,7 +41,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Source: World Bank indicators and SBP remittances. The health score and forecast are project estimates.'"
+                  "Value": "'Source: World Bank indicators and SBP transfers. Health measures stability. Test error is the average absolute percentage missed.'"
                 }
               }
             }

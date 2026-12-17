@@ -61,12 +61,77 @@
   "visualInteractions": [
     {
       "source": "scatter",
+      "target": "message",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scatter",
       "target": "fy",
       "type": "NoFilter"
     },
     {
       "source": "scatter",
       "target": "month",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scatter",
+      "target": "caption0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scatter",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scatter",
+      "target": "detail0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scatter",
+      "target": "caption1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scatter",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scatter",
+      "target": "detail1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scatter",
+      "target": "caption2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scatter",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scatter",
+      "target": "detail2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scatter",
+      "target": "caption3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scatter",
+      "target": "kpi3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scatter",
+      "target": "detail3",
       "type": "NoFilter"
     },
     {
@@ -76,7 +141,22 @@
     },
     {
       "source": "scatter",
+      "target": "crisis",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scatter",
+      "target": "peer_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "scatter",
       "target": "growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "message",
       "type": "NoFilter"
     },
     {
@@ -87,6 +167,66 @@
     {
       "source": "ranked",
       "target": "month",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "caption0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "detail0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "caption1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "detail1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "caption2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "detail2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "caption3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "kpi3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "detail3",
       "type": "NoFilter"
     },
     {
@@ -96,7 +236,22 @@
     },
     {
       "source": "ranked",
+      "target": "crisis",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "peer_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
       "target": "growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "growth",
+      "target": "message",
       "type": "NoFilter"
     },
     {
@@ -107,6 +262,66 @@
     {
       "source": "growth",
       "target": "month",
+      "type": "NoFilter"
+    },
+    {
+      "source": "growth",
+      "target": "caption0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "growth",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "growth",
+      "target": "detail0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "growth",
+      "target": "caption1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "growth",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "growth",
+      "target": "detail1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "growth",
+      "target": "caption2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "growth",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "growth",
+      "target": "detail2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "growth",
+      "target": "caption3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "growth",
+      "target": "kpi3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "growth",
+      "target": "detail3",
       "type": "NoFilter"
     },
     {
@@ -117,6 +332,16 @@
     {
       "source": "growth",
       "target": "ranked",
+      "type": "NoFilter"
+    },
+    {
+      "source": "growth",
+      "target": "crisis",
+      "type": "NoFilter"
+    },
+    {
+      "source": "growth",
+      "target": "peer_note",
       "type": "NoFilter"
     }
   ]

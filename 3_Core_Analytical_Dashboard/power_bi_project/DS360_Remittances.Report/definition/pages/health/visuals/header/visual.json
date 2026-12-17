@@ -3,10 +3,10 @@
   "name": "header",
   "position": {
     "x": 258,
-    "y": 14,
+    "y": 5,
     "z": 2000,
-    "height": 66,
-    "width": 760,
+    "height": 49,
+    "width": 1200,
     "tabOrder": 1
   },
   "visual": {
@@ -29,19 +29,6 @@
                   }
                 ],
                 "horizontalTextAlignment": "left"
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "How stable is the economy, and what might families receive?",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
-                      "color": "#5f6a64"
-                    }
-                  }
-                ],
-                "horizontalTextAlignment": "left"
               }
             ]
           }
@@ -55,7 +42,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Economy health and forecast How stable is the economy, and what might families receive?'"
+                  "Value": "'Economy health and forecast'"
                 }
               }
             }

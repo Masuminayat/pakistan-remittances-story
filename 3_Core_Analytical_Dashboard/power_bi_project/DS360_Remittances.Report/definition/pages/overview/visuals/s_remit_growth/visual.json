@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "s_remit_growth",
   "position": {
-    "x": 1440,
-    "y": 437,
+    "x": 1445,
+    "y": 228,
     "z": 1000,
-    "height": 36,
+    "height": 34,
     "width": 114,
-    "tabOrder": 33
+    "tabOrder": 60
   },
   "visual": {
     "visualType": "shape",
@@ -98,7 +98,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
                 }
               }
             },

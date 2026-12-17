@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Source: SBP workers’ remittances. Eid dates follow Umm al-Qura and may differ locally by a day.",
+                    "value": "Source: SBP workers’ remittances. Eid dates follow Umm al-Qura. If an Eid falls twice in a fiscal year, we average the two amounts for each month before it.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8.5pt",
@@ -41,7 +41,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Source: SBP workers’ remittances. Eid dates follow Umm al-Qura and may differ locally by a day.'"
+                  "Value": "'Source: SBP workers’ remittances. Eid dates follow Umm al-Qura. If an Eid falls twice in a fiscal year, we average the two amounts for each month before it.'"
                 }
               }
             }

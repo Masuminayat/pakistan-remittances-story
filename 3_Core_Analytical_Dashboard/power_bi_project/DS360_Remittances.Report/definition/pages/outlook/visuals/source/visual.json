@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Source: SBP, World Bank and IMF. South Asia here covers India, Bangladesh, Sri Lanka and Nepal.",
+                    "value": "Source: SBP, World Bank and IMF World Economic Outlook. Monthly cards use year-on-year changes.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8.5pt",
@@ -41,7 +41,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Source: SBP, World Bank and IMF. South Asia here covers India, Bangladesh, Sri Lanka and Nepal.'"
+                  "Value": "'Source: SBP, World Bank and IMF World Economic Outlook. Monthly cards use year-on-year changes.'"
                 }
               }
             }

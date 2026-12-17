@@ -1,0 +1,211 @@
+fy_end_year,festival,month_offset,eid_period,event_count,vs_normal_pct
+2006,Eid-ul-Fitr,-2,2 months before,1,-4.15945926770001
+2006,Eid-ul-Fitr,-1,1 month before,1,1.4824950531933228
+2006,Eid-ul-Fitr,0,Eid month,1,-6.196204879624919
+2006,Eid-ul-Fitr,1,1 month after,1,0.2614499173981343
+2006,Eid-ul-Fitr,2,2 months after,1,2.855473702623564
+2006,Eid-ul-Adha,-2,2 months before,1,-6.196204879624919
+2006,Eid-ul-Adha,-1,1 month before,1,0.2614499173981343
+2006,Eid-ul-Adha,0,Eid month,1,2.855473702623564
+2006,Eid-ul-Adha,1,1 month after,1,-1.4995266399497558
+2006,Eid-ul-Adha,2,2 months after,1,2.5998784087315654
+2007,Eid-ul-Fitr,-2,2 months before,1,1.6100981710980296
+2007,Eid-ul-Fitr,-1,1 month before,1,-2.9212639360232986
+2007,Eid-ul-Fitr,0,Eid month,1,-8.685676223040915
+2007,Eid-ul-Fitr,1,1 month after,1,9.994260540980731
+2007,Eid-ul-Fitr,2,2 months after,1,3.845290155399349
+2007,Eid-ul-Adha,-2,2 months before,1,-8.685676223040915
+2007,Eid-ul-Adha,-1,1 month before,1,9.994260540980731
+2007,Eid-ul-Adha,0,Eid month,1,3.845290155399349
+2007,Eid-ul-Adha,1,1 month after,1,-15.986302708512845
+2007,Eid-ul-Adha,2,2 months after,1,2.4126956497446206
+2008,Eid-ul-Fitr,-2,2 months before,1,-5.264904453637871
+2008,Eid-ul-Fitr,-1,1 month before,1,-1.007260012284317
+2008,Eid-ul-Fitr,0,Eid month,1,8.688965423113613
+2008,Eid-ul-Fitr,1,1 month after,1,4.3894090200204054
+2008,Eid-ul-Fitr,2,2 months after,1,-11.055668016315884
+2008,Eid-ul-Adha,-2,2 months before,1,8.688965423113613
+2008,Eid-ul-Adha,-1,1 month before,1,4.3894090200204054
+2008,Eid-ul-Adha,0,Eid month,1,-11.055668016315884
+2008,Eid-ul-Adha,1,1 month after,1,2.7549597197863727
+2008,Eid-ul-Adha,2,2 months after,1,-3.452389166733807
+2009,Eid-ul-Fitr,-2,2 months before,1,-4.15733719382752
+2009,Eid-ul-Fitr,-1,1 month before,1,5.2114566734182315
+2009,Eid-ul-Fitr,0,Eid month,1,-27.626853570309333
+2009,Eid-ul-Fitr,1,1 month after,1,4.97414138523583
+2009,Eid-ul-Fitr,2,2 months after,1,2.3525068824437776
+2009,Eid-ul-Adha,-2,2 months before,1,-27.626853570309333
+2009,Eid-ul-Adha,-1,1 month before,1,4.97414138523583
+2009,Eid-ul-Adha,0,Eid month,1,2.3525068824437776
+2009,Eid-ul-Adha,1,1 month after,1,-3.2453167317036624
+2009,Eid-ul-Adha,2,2 months after,1,0.8080271371553843
+2010,Eid-ul-Fitr,-2,2 months before,1,2.256185431935984
+2010,Eid-ul-Fitr,-1,1 month before,1,6.839675603816476
+2010,Eid-ul-Fitr,0,Eid month,1,10.024111751786455
+2010,Eid-ul-Fitr,1,1 month after,1,2.4485201730306954
+2010,Eid-ul-Fitr,2,2 months after,1,9.922193389098924
+2010,Eid-ul-Adha,-2,2 months before,1,10.024111751786455
+2010,Eid-ul-Adha,-1,1 month before,1,2.4485201730306954
+2010,Eid-ul-Adha,0,Eid month,1,9.922193389098924
+2010,Eid-ul-Adha,1,1 month after,1,-5.858352569314229
+2010,Eid-ul-Adha,2,2 months after,1,-8.296024284564785
+2011,Eid-ul-Fitr,-2,2 months before,1,-3.831178463237215
+2011,Eid-ul-Fitr,-1,1 month before,1,12.095803365144546
+2011,Eid-ul-Fitr,0,Eid month,1,8.214804888777476
+2011,Eid-ul-Fitr,1,1 month after,1,-2.340115163230712
+2011,Eid-ul-Fitr,2,2 months after,1,13.037177847252906
+2011,Eid-ul-Adha,-2,2 months before,1,8.214804888777476
+2011,Eid-ul-Adha,-1,1 month before,1,-2.340115163230712
+2011,Eid-ul-Adha,0,Eid month,1,13.037177847252906
+2011,Eid-ul-Adha,1,1 month after,1,-5.171502630051405
+2011,Eid-ul-Adha,2,2 months after,1,-8.089469865334664
+2012,Eid-ul-Fitr,-2,2 months before,1,4.627853878581384
+2012,Eid-ul-Fitr,-1,1 month before,1,4.9264145314747445
+2012,Eid-ul-Fitr,0,Eid month,1,25.750209278350955
+2012,Eid-ul-Fitr,1,1 month after,1,-15.793908391416666
+2012,Eid-ul-Fitr,2,2 months after,1,-4.829347770853683
+2012,Eid-ul-Adha,-2,2 months before,1,-15.793908391416666
+2012,Eid-ul-Adha,-1,1 month before,1,-4.829347770853683
+2012,Eid-ul-Adha,0,Eid month,1,-6.814920418196821
+2012,Eid-ul-Adha,1,1 month after,1,0.6175598887348348
+2012,Eid-ul-Adha,2,2 months after,1,6.583261177512907
+2013,Eid-ul-Fitr,-2,2 months before,1,-6.544669208448006
+2013,Eid-ul-Fitr,-1,1 month before,1,2.1089487989637865
+2013,Eid-ul-Fitr,0,Eid month,1,9.381311766122769
+2013,Eid-ul-Fitr,1,1 month after,1,-1.4923877803240682
+2013,Eid-ul-Fitr,2,2 months after,1,18.76352335530718
+2013,Eid-ul-Adha,-2,2 months before,1,9.381311766122769
+2013,Eid-ul-Adha,-1,1 month before,1,-1.4923877803240682
+2013,Eid-ul-Adha,0,Eid month,1,18.76352335530718
+2013,Eid-ul-Adha,1,1 month after,1,-4.453560522786093
+2013,Eid-ul-Adha,2,2 months after,1,-0.9777250944498812
+2014,Eid-ul-Fitr,-2,2 months before,1,-7.809606359815197
+2014,Eid-ul-Fitr,-1,1 month before,1,10.40361269646352
+2014,Eid-ul-Fitr,0,Eid month,1,-0.46956779367992335
+2014,Eid-ul-Fitr,1,1 month after,1,1.5312612509079924
+2014,Eid-ul-Fitr,2,2 months after,1,5.802549183688656
+2014,Eid-ul-Adha,-2,2 months before,1,-0.46956779367992335
+2014,Eid-ul-Adha,-1,1 month before,1,1.5312612509079924
+2014,Eid-ul-Adha,0,Eid month,1,5.802549183688656
+2014,Eid-ul-Adha,1,1 month after,1,-5.962298434027268
+2014,Eid-ul-Adha,2,2 months after,1,6.500133463095892
+2015,Eid-ul-Fitr,-2,2 months before,1,0.039934892357116905
+2015,Eid-ul-Fitr,-1,1 month before,1,2.029707389099663
+2015,Eid-ul-Fitr,0,Eid month,1,12.423110713889653
+2015,Eid-ul-Fitr,1,1 month after,1,-6.737425674609199
+2015,Eid-ul-Fitr,2,2 months after,1,18.666159015292884
+2015,Eid-ul-Adha,-2,2 months before,1,-6.737425674609199
+2015,Eid-ul-Adha,-1,1 month before,1,18.666159015292884
+2015,Eid-ul-Adha,0,Eid month,1,-4.882106226794495
+2015,Eid-ul-Adha,1,1 month after,1,-4.285869515066108
+2015,Eid-ul-Adha,2,2 months after,1,7.992299603282235
+2016,Eid-ul-Fitr,-2,2 months before,1,0.5599839694139367
+2016,Eid-ul-Fitr,-1,1 month before,1,8.512397460582054
+2016,Eid-ul-Fitr,0,Eid month,1,-1.7664912717278558
+2016,Eid-ul-Fitr,1,1 month after,1,-5.88501896846114
+2016,Eid-ul-Fitr,2,2 months after,1,8.480954175886957
+2016,Eid-ul-Adha,-2,2 months before,1,-1.7664912717278558
+2016,Eid-ul-Adha,-1,1 month before,1,-5.88501896846114
+2016,Eid-ul-Adha,0,Eid month,1,8.480954175886957
+2016,Eid-ul-Adha,1,1 month after,1,-5.442395864658201
+2016,Eid-ul-Adha,2,2 months after,1,2.2167762433396208
+2017,Eid-ul-Fitr,-2,2 months before,2,-1.2333264703706381
+2017,Eid-ul-Fitr,-1,1 month before,2,13.283878982237201
+2017,Eid-ul-Fitr,0,Eid month,2,-8.1343672228025
+2017,Eid-ul-Fitr,1,1 month after,2,-2.0586293192837286
+2017,Eid-ul-Fitr,2,2 months after,2,7.583949063054154
+2017,Eid-ul-Adha,-2,2 months before,1,-21.756115809260535
+2017,Eid-ul-Adha,-1,1 month before,1,6.787800849604246
+2017,Eid-ul-Adha,0,Eid month,1,-2.9083398311563338
+2017,Eid-ul-Adha,1,1 month after,1,-5.500432105494739
+2017,Eid-ul-Adha,2,2 months after,1,4.957532167300901
+2018,Eid-ul-Fitr,-2,2 months before,1,-2.2077636931332165
+2018,Eid-ul-Fitr,-1,1 month before,1,-1.2294386271696367
+2018,Eid-ul-Fitr,0,Eid month,1,-10.65176472957408
+2018,Eid-ul-Fitr,1,1 month after,1,8.862643573361764
+2018,Eid-ul-Fitr,2,2 months after,1,20.272952116943816
+2018,Eid-ul-Adha,-2,2 months before,1,-10.905059488171704
+2018,Eid-ul-Adha,-1,1 month before,1,18.07623795726464
+2018,Eid-ul-Adha,0,Eid month,1,-22.157272909396188
+2018,Eid-ul-Adha,1,1 month after,1,-1.2238270193980174
+2018,Eid-ul-Adha,2,2 months after,1,0.09057155560032876
+2019,Eid-ul-Fitr,-2,2 months before,1,-0.996478222143736
+2019,Eid-ul-Fitr,-1,1 month before,1,19.780698493707238
+2019,Eid-ul-Fitr,0,Eid month,1,-14.583744963496176
+2019,Eid-ul-Fitr,1,1 month after,1,5.8757351321638
+2019,Eid-ul-Fitr,2,2 months after,1,-8.595456303117679
+2019,Eid-ul-Adha,-2,2 months before,1,-10.65176472957408
+2019,Eid-ul-Adha,-1,1 month before,1,8.862643573361764
+2019,Eid-ul-Adha,0,Eid month,1,20.272952116943816
+2019,Eid-ul-Adha,1,1 month after,1,-15.0931543988253
+2019,Eid-ul-Adha,2,2 months after,1,16.495909577877214
+2020,Eid-ul-Fitr,-2,2 months before,1,-13.587467546588753
+2020,Eid-ul-Fitr,-1,1 month before,1,-14.37093234747061
+2020,Eid-ul-Fitr,0,Eid month,1,-18.051222954950507
+2020,Eid-ul-Fitr,1,1 month after,1,8.98242731663885
+2020,Eid-ul-Fitr,2,2 months after,1,21.43882313054702
+2020,Eid-ul-Adha,-2,2 months before,1,-14.583744963496176
+2020,Eid-ul-Adha,-1,1 month before,1,5.8757351321638
+2020,Eid-ul-Adha,0,Eid month,1,-8.595456303117679
+2020,Eid-ul-Adha,1,1 month after,1,-6.780805244855586
+2020,Eid-ul-Adha,2,2 months after,1,4.651416473082667
+2021,Eid-ul-Fitr,-2,2 months before,1,0.5905471768052474
+2021,Eid-ul-Fitr,-1,1 month before,1,10.618153623765203
+2021,Eid-ul-Fitr,0,Eid month,1,-8.829190435010885
+2021,Eid-ul-Fitr,1,1 month after,1,0.7238606823266572
+2021,Eid-ul-Fitr,2,2 months after,1,2.8167424719618674
+2021,Eid-ul-Adha,-2,2 months before,1,-18.051222954950507
+2021,Eid-ul-Adha,-1,1 month before,1,8.98242731663885
+2021,Eid-ul-Adha,0,Eid month,1,21.43882313054702
+2021,Eid-ul-Adha,1,1 month after,1,-4.8531202269928455
+2021,Eid-ul-Adha,2,2 months after,1,1.6052205394569454
+2022,Eid-ul-Fitr,-2,2 months before,1,3.999522729891568
+2022,Eid-ul-Fitr,-1,1 month before,1,26.545374947876955
+2022,Eid-ul-Fitr,0,Eid month,1,-11.485515167163502
+2022,Eid-ul-Fitr,1,1 month after,1,9.89305012576831
+2022,Eid-ul-Fitr,2,2 months after,1,5.1860699927487
+2022,Eid-ul-Adha,-2,2 months before,1,-8.829190435010885
+2022,Eid-ul-Adha,-1,1 month before,1,0.7238606823266572
+2022,Eid-ul-Adha,0,Eid month,1,2.8167424719618674
+2022,Eid-ul-Adha,1,1 month after,1,5.917579735352439
+2022,Eid-ul-Adha,2,2 months after,1,9.697404484854117
+2023,Eid-ul-Fitr,-2,2 months before,1,-0.22885656592671189
+2023,Eid-ul-Fitr,-1,1 month before,1,5.557863877329879
+2023,Eid-ul-Fitr,0,Eid month,1,0.9245991510582913
+2023,Eid-ul-Fitr,1,1 month after,1,-11.94740542597583
+2023,Eid-ul-Fitr,2,2 months after,1,-5.6077470532162295
+2023,Eid-ul-Adha,-2,2 months before,2,-5.280458008052605
+2023,Eid-ul-Adha,-1,1 month before,2,-1.0271776501037602
+2023,Eid-ul-Adha,0,Eid month,2,-0.21083853023376475
+2023,Eid-ul-Adha,1,1 month after,2,4.89594618184578
+2023,Eid-ul-Adha,2,2 months after,2,1.4843255834376845
+2024,Eid-ul-Fitr,-2,2 months before,1,-4.327196983775634
+2024,Eid-ul-Fitr,-1,1 month before,1,0.2601057330776738
+2024,Eid-ul-Fitr,0,Eid month,1,3.648039177157532
+2024,Eid-ul-Fitr,1,1 month after,1,6.4076028682522495
+2024,Eid-ul-Fitr,2,2 months after,1,5.947097476150248
+2024,Eid-ul-Adha,-2,2 months before,1,3.648039177157532
+2024,Eid-ul-Adha,-1,1 month before,1,6.4076028682522495
+2024,Eid-ul-Adha,0,Eid month,1,5.947097476150248
+2024,Eid-ul-Adha,1,1 month after,1,0.7590121415990702
+2024,Eid-ul-Adha,2,2 months after,1,2.1087524562027986
+2025,Eid-ul-Fitr,-2,2 months before,1,1.267939499785219
+2025,Eid-ul-Fitr,-1,1 month before,1,8.068652518988264
+2025,Eid-ul-Fitr,0,Eid month,1,12.991712099013128
+2025,Eid-ul-Fitr,1,1 month after,1,-1.5974695499730736
+2025,Eid-ul-Fitr,2,2 months after,1,2.4448424876985975
+2025,Eid-ul-Adha,-2,2 months before,1,-1.5974695499730736
+2025,Eid-ul-Adha,-1,1 month before,1,2.4448424876985975
+2025,Eid-ul-Adha,0,Eid month,1,-1.4236269062116047
+2025,Eid-ul-Adha,1,1 month after,1,-5.149649602358941
+2025,Eid-ul-Adha,2,2 months after,1,-3.304180379464598
+2026,Eid-ul-Fitr,-2,2 months before,1,6.264548059916486
+2026,Eid-ul-Fitr,-1,1 month before,1,3.122428511463745
+2026,Eid-ul-Fitr,0,Eid month,1,-3.971381597185069
+2026,Eid-ul-Fitr,1,1 month after,1,-0.7400796130916957
+2026,Eid-ul-Fitr,2,2 months after,1,6.455313863560683
+2026,Eid-ul-Adha,-2,2 months before,1,-3.971381597185069
+2026,Eid-ul-Adha,-1,1 month before,1,-0.7400796130916957
+2026,Eid-ul-Adha,0,Eid month,1,6.455313863560683
+2026,Eid-ul-Adha,1,1 month after,1,-8.877763671277872
+2026,Eid-ul-Adha,2,2 months after,1,-2.6238041930818414

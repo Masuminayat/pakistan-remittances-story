@@ -3,11 +3,11 @@
   "name": "shares",
   "position": {
     "x": 276,
-    "y": 98,
+    "y": 229,
     "z": 1000,
-    "height": 384,
+    "height": 301,
     "width": 786,
-    "tabOrder": 11
+    "tabOrder": 30
   },
   "visual": {
     "visualType": "hundredPercentStackedColumnChart",

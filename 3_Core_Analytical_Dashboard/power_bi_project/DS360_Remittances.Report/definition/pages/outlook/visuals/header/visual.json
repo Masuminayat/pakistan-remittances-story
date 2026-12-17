@@ -3,10 +3,10 @@
   "name": "header",
   "position": {
     "x": 258,
-    "y": 14,
+    "y": 5,
     "z": 2000,
-    "height": 66,
-    "width": 760,
+    "height": 49,
+    "width": 1210,
     "tabOrder": 1
   },
   "visual": {
@@ -29,19 +29,6 @@
                   }
                 ],
                 "horizontalTextAlignment": "left"
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "How do transfers and growth compare?",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10.5pt",
-                      "color": "#5f6a64"
-                    }
-                  }
-                ],
-                "horizontalTextAlignment": "left"
               }
             ]
           }
@@ -55,7 +42,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Rupee, prices and neighbours How do transfers and growth compare?'"
+                  "Value": "'Rupee, prices and neighbours'"
                 }
               }
             }

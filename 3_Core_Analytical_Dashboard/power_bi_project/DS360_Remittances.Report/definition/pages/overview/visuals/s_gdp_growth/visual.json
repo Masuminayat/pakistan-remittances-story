@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "s_gdp_growth",
   "position": {
-    "x": 1440,
-    "y": 689,
+    "x": 1445,
+    "y": 568,
     "z": 1000,
-    "height": 36,
+    "height": 34,
     "width": 114,
-    "tabOrder": 37
+    "tabOrder": 80
   },
   "visual": {
     "visualType": "shape",
@@ -98,7 +98,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
                 }
               }
             },

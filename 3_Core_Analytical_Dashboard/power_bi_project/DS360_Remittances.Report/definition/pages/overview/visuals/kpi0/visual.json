@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "kpi0",
   "position": {
-    "x": 282,
-    "y": 140,
+    "x": 1020,
+    "y": 41,
     "z": 1000,
-    "height": 62,
-    "width": 279,
-    "tabOrder": 15
+    "height": 38,
+    "width": 180,
+    "tabOrder": 4
   },
   "visual": {
     "visualType": "cardVisual",
@@ -18,7 +18,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "27D"
+                  "Value": "17D"
                 }
               }
             },
@@ -172,7 +172,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Full year in US$ billion'"
+                  "Value": "'Pakistan Value (peer year)'"
                 }
               }
             }
@@ -231,12 +231,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Latest FY Remittances (US$ bn)"
+                  "Property": "Pakistan Value (peer year)"
                 }
               },
-              "queryRef": "_Measures.Latest FY Remittances (US$ bn)",
-              "nativeQueryRef": "Latest FY Remittances (US$ bn)",
-              "displayName": "Latest FY Remittances (US$ bn)"
+              "queryRef": "_Measures.Pakistan Value (peer year)",
+              "nativeQueryRef": "Pakistan Value (peer year)",
+              "displayName": "Pakistan Value (peer year)"
             }
           ]
         }

@@ -61,6 +61,11 @@
   "visualInteractions": [
     {
       "source": "ranking",
+      "target": "message",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
       "target": "fy",
       "type": "NoFilter"
     },
@@ -71,7 +76,67 @@
     },
     {
       "source": "ranking",
-      "target": "top_three",
+      "target": "caption0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "detail0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "caption1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "detail1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "caption2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "detail2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "caption3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "kpi3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "detail3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "rank_note",
       "type": "NoFilter"
     },
     {
@@ -81,7 +146,42 @@
     },
     {
       "source": "ranking",
-      "target": "monthly",
+      "target": "mix_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "eid",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "eid_summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "eid_year",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "fitr_value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "adha_value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "eid_result",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "message",
       "type": "NoFilter"
     },
     {
@@ -96,7 +196,62 @@
     },
     {
       "source": "shares",
-      "target": "top_three",
+      "target": "caption0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "detail0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "caption1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "detail1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "caption2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "detail2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "caption3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "kpi3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "detail3",
       "type": "NoFilter"
     },
     {
@@ -106,32 +261,162 @@
     },
     {
       "source": "shares",
-      "target": "monthly",
+      "target": "rank_note",
       "type": "NoFilter"
     },
     {
-      "source": "monthly",
+      "source": "shares",
+      "target": "mix_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "eid",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "eid_summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "eid_year",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "fitr_value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "adha_value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "shares",
+      "target": "eid_result",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "message",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
       "target": "fy",
       "type": "NoFilter"
     },
     {
-      "source": "monthly",
+      "source": "eid",
       "target": "month",
       "type": "NoFilter"
     },
     {
-      "source": "monthly",
-      "target": "top_three",
+      "source": "eid",
+      "target": "caption0",
       "type": "NoFilter"
     },
     {
-      "source": "monthly",
+      "source": "eid",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "detail0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "caption1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "detail1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "caption2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "detail2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "caption3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "kpi3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "detail3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
       "target": "ranking",
       "type": "NoFilter"
     },
     {
-      "source": "monthly",
+      "source": "eid",
+      "target": "rank_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
       "target": "shares",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "mix_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "eid_summary",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "eid_year",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "fitr_value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "adha_value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "eid",
+      "target": "eid_result",
       "type": "NoFilter"
     }
   ]

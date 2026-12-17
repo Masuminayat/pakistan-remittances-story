@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "score_sub",
   "position": {
-    "x": 1046,
-    "y": 300,
+    "x": 1085,
+    "y": 138,
     "z": 1000,
-    "height": 38,
-    "width": 508,
-    "tabOrder": 31
+    "height": 32,
+    "width": 474,
+    "tabOrder": 51
   },
   "visual": {
     "visualType": "shape",
@@ -59,7 +59,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Periods used for the lights'"
+                  "Value": "'Light legend'"
                 }
               }
             }
@@ -98,7 +98,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10.5D"
                 }
               }
             },
@@ -107,7 +107,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1d2a24'"
+                      "Value": "'#6b7770'"
                     }
                   }
                 }

@@ -17,7 +17,7 @@ Egypt? This project answers seven questions with official data.
 | `1_Data_Wrangling_and_Pipeline` | Original downloads (`data/raw`), cleaned tables (`data/cleaned`), star schema (`data/processed`), the data audit and the Python code |
 | `2_Statistical_Analysis_and_ML` | One notebook for each question and one for the forecast, their charts, and `results.json` with every key number |
 | `3_Core_Analytical_Dashboard` | The Power BI dashboard (4 pages), its screenshots and the Power BI project |
-| `4_Interactive_Web_Story` | The website with the flow map, the animated bubble chart and the radar charts |
+| `4_Interactive_Web_Story` | The website with the flow map, the animated bubble chart and a year-by-year Eid comparison |
 
 ## Open the dashboard
 1. Open `3_Core_Analytical_Dashboard/power_bi_project/DS360_Remittances.pbip` in Power BI Desktop.
@@ -27,13 +27,15 @@ Egypt? This project answers seven questions with official data.
 The four pages follow one story.
 
 1. **Overview** shows the latest complete year, growth, the share of GDP, five economic signals and the next year’s estimate.
-2. **Where and when** ranks senders, compares their shares and marks both Eids on monthly bars.
+2. **Where and when** ranks senders, compares their shares and counts years when transfers rose before each Eid.
 3. **Rupee and peers** compares currency movements with transfers in the same month, ranks countries and shows the IMF growth outlook.
-4. **Health and forecast** tracks economic stability and shows a likely range for future transfers.
+4. **Health and forecast** tracks economic stability and compares test errors and shows a likely range for future transfers.
 
-Choose **FY2022-23** and **Mar** to compare March across years and isolate March 2023 in the monthly charts. Full-year readings stay annual. **Reset filters** restores **All** on both controls. The annual cards then use the latest complete year and monthly signals use June. The forecast always starts from the latest data.
+Choose **FY2022-23** and **Mar** to compare March across years and isolate March 2023 in the scatter. Full-year readings stay annual. **Reset filters** restores **All** on both controls. The annual cards then use the latest complete year and monthly signals use June. The forecast always starts from the latest data.
 
-The website follows the same order and adds a corridor flow map, an animated bubble chart and six country profiles.
+The Eid bars compare the last two full calendar months before each festival across 21 fiscal years. Transfers rose in 17 years before Fitr and 15 before Adha. The example follows the fiscal year. In FY2025-26, both comparisons fell. Notebook 03 separately estimates an adjusted 30-day effect.
+
+The website follows the same order and adds a corridor flow map, an animated bubble chart and a year selector for Eid.
 
 ## Open the website
 Use the link above, or start it on your own computer and open http://localhost:8000 :

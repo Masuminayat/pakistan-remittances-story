@@ -54,30 +54,29 @@ def write_json(name: str, payload: dict) -> int:
     return len(txt.encode("utf-8"))
 
 
-def radar(macro: pd.DataFrame, years: int = 5) -> dict:
-    """Min-max scores (0 = weakest of the six countries, 100 = strongest) for the latest year and the last-`years` average.
-
-    Direction comes from dim_metric.higher_is_better: where lower is better the score is inverted (100 - score).
-    """
-    dm = p("dim_metric").query("dataset == 'World Bank / OWID'")
-    d = macro[macro.iso3.isin(PEERS) & macro.indicator_code.isin(dm.indicator_code)][["iso3", "indicator_code", "year", "value"]]
-    base = d[(d.indicator_code == "PA.NUS.FCRF") & (d.year == 2000)].set_index("iso3").value
-    fx = d.indicator_code == "PA.NUS.FCRF"
-    d = d.assign(value=d.value.where(~fx, d.value / d.iso3.map(base) * 100))           # exchange rate → index, 2000 = 100
-    last = int(d.groupby(["iso3", "indicator_code"]).year.max().min())                  # latest year that every series has
+def eid_comparisons() -> pd.DataFrame:
+    """One pair of monthly SBP totals per festival and complete event FY, as in Power BI."""
+    profile = p("fact_eid_profile").query("month_offset == 0")
+    dates = p("dim_date")
+    amounts = p("fact_pk_monthly").set_index("month").remit_total_usd_mn
     rows = []
-    for period, lo in ((str(last), last), (f"{last - years + 1}–{last} average", last - years + 1)):
-        v = d[d.year.between(lo, last)].groupby(["indicator_code", "iso3"]).value.mean().unstack()
-        for x in dm.itertuples():
-            raw = v.loc[x.indicator_code, PEERS]
-            score = (raw - raw.min()) / (raw.max() - raw.min()) * 100
-            if not x.higher_is_better:
-                score = 100 - score
-            rows += [{"period": period, "metric": x.metric_name, "unit": x.unit, "higher_is_better": bool(x.higher_is_better),
-                      "iso3": i, "value": raw[i], "score": score[i]} for i in PEERS]
-    return to_payload(pd.DataFrame(rows), {
-        "source": SRC_WB, "note": "Min-max score among the six countries: 100 = best, 0 = weakest. Inverted where lower is better "
-        "(inflation, external debt, exchange-rate index). Scores compare these six countries only."})
+    for name, flag in (("Eid-ul-Fitr", "eid_fitr_in_month"), ("Eid-ul-Adha", "eid_adha_in_month")):
+        years = profile[profile.festival == name].set_index("fy_end_year").event_count
+        for year, count in years.items():
+            events = dates.loc[dates[flag] & (dates.fy_end_year == year), "date"].sort_values()
+            if len(events) != count:
+                raise ValueError(f"Inconsistent event calendar for {name} in {year}")
+            row = dict(fy_end_year=year, festival=name, eid_month=events.dt.strftime("%b %Y").str.cat(sep=" / "))
+            for offset, key in ((2, "earlier"), (1, "later")):
+                months = events - pd.DateOffset(months=offset)
+                values = amounts.loc[months]
+                if values.isna().any():
+                    raise ValueError(f"Missing amounts for {name} in {year}")
+                row[key + "_months"] = months.dt.strftime("%b %Y").str.cat(sep=" / ")
+                row[key + "_usd_mn"] = values.mean()
+            row["rose"] = row["later_usd_mn"] > row["earlier_usd_mn"]
+            rows.append(row)
+    return pd.DataFrame(rows).sort_values("fy_end_year", kind="stable")
 
 
 def export() -> dict[str, int]:
@@ -145,7 +144,7 @@ def export() -> dict[str, int]:
                   "% of GDP and US$).", "x_unit": "constant 2021 int'l $ (PPP)",
         "y_unit": "% of GDP", "size_unit": "remittances, US$ billion"}))
 
-    # 7. peer annual panel (Q5 / radar inputs): wide by indicator, incl. SAS
+    # 7. peer annual panel (Q5): wide by indicator, incl. SAS
     keep = ["BX.TRF.PWKR.DT.GD.ZS", "FP.CPI.TOTL.ZG", "NY.GDP.PCAP.PP.CD", "DERIVED.DEBT_GDP_PCT",
             "NY.GDP.MKTP.KD.ZG", "PA.NUS.FCRF", "BX.TRF.PWKR.CD.DT", "DT.DOD.DECT.CD", "OWID.GDPPC_PPP_2021"]
     pa = macro[macro.indicator_code.isin(keep) & (macro.year >= 2000)].pivot_table(
@@ -161,6 +160,9 @@ def export() -> dict[str, int]:
     if (PROCESSED / "fact_forecast.parquet").exists():
         ff = p("fact_forecast")
         from .results import get
+        test = ff[(ff.run == "backtest") & (ff.model == get("forecast", "preferred_model"))]
+        out["backtest"] = write_json("backtest", to_payload(test[["month", "actual_usd_mn", "yhat_usd_mn"]], {
+            "source": SRC_SBP + " Project predictions on the held-out months.", "unit": "US$ mn"}))
         ff = ff[(ff.run == "forecast") & (ff.model == get("forecast", "preferred_model"))][["month","yhat_usd_mn","lo80_usd_mn","hi80_usd_mn"]]
         out["forecast"] = write_json("forecast", to_payload(ff, {
             "source": SRC_SBP + " Forecasts: this project (preferred model with Eid dates), not official.",
@@ -169,7 +171,9 @@ def export() -> dict[str, int]:
         sc = p("fact_pca_scores")[["year", "ehi_0_100"]]
         out["ehi"] = write_json("ehi", to_payload(sc, {
             "source": "World Bank WDI, Pakistan all-indicators file; PCA by this project (Q7).", "unit": "0–100"}))
-    out["radar"] = write_json("radar", radar(macro))
+    out["eid"] = write_json("eid", to_payload(eid_comparisons(), {
+        "source": SRC_SBP + " Umm al-Qura calendar.",
+        "note": "Compare full months two and one before Eid. Average repeated events within each fiscal year."}))
     return out
 
 

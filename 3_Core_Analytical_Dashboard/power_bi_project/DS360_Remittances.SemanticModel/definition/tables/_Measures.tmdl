@@ -338,11 +338,6 @@ table _Measures
 		displayFolder: Report
 		lineageTag: 1b744e07-0b4f-5981-9b8c-26efcb6d589f
 
-	/// Title Forecast for the selected period.
-	measure 'Title Forecast' = "About US$ " & FORMAT([Next FY Forecast (US$ bn)],"0") & " bn expected next year"
-		displayFolder: Report
-		lineageTag: 7cc3678d-663a-5391-ad1c-810c1a242723
-
 	/// Corridor remittances in the latest complete fiscal year of the selection, US$ billion.
 	measure 'Latest FY Corridor (US$ bn)' =
 			VAR k = [Latest FY Key]
@@ -476,29 +471,26 @@ table _Measures
 		displayFolder: 2 Corridors
 		lineageTag: 4698a587-89d3-5680-85ba-c39f83512907
 
-	/// History Actual for the selected period.
-	measure 'History Actual' =
-			VAR y=MIN(2020,[Latest FY Key]-1)
-			VAR currentDate=CALCULATE(MAX(dim_date[date]),REMOVEFILTERS(dim_fy))
-			RETURN IF(YEAR(currentDate)>=y,CALCULATE([Total Remittances],REMOVEFILTERS(dim_fy)))
+	/// Monthly observations on the forecast chart, including the test period.
+	measure 'History Actual' = CALCULATE(MAX(fact_forecast[actual_usd_mn]),REMOVEFILTERS(dim_date),REMOVEFILTERS(dim_fy),fact_forecast[run]="actual")
 		formatString: #,0
 		displayFolder: Report
 		lineageTag: f56fe86d-5cae-5fa3-a93a-8d7698947f2a
 
 	/// Monthly series preserving the full forecast horizon.
-	measure 'History Forecast' = CALCULATE([Forecast],REMOVEFILTERS(dim_fy))
+	measure 'History Forecast' = CALCULATE([Forecast],REMOVEFILTERS(dim_fy),REMOVEFILTERS(dim_date))
 		formatString: #,0
 		displayFolder: A Forecast
 		lineageTag: 8a9bba2f-10fb-5faa-bae4-b87eb0b33db7
 
 	/// Monthly series preserving the full forecast horizon.
-	measure 'History Low' = CALCULATE([Forecast Low 80],REMOVEFILTERS(dim_fy))
+	measure 'History Low' = CALCULATE([Forecast Low 80],REMOVEFILTERS(dim_fy),REMOVEFILTERS(dim_date))
 		formatString: #,0
 		displayFolder: A Forecast
 		lineageTag: b5cfa7e5-4fc2-571a-9530-3847798c0b76
 
 	/// Monthly series preserving the full forecast horizon.
-	measure 'History High' = CALCULATE([Forecast High 80],REMOVEFILTERS(dim_fy))
+	measure 'History High' = CALCULATE([Forecast High 80],REMOVEFILTERS(dim_fy),REMOVEFILTERS(dim_date))
 		formatString: #,0
 		displayFolder: A Forecast
 		lineageTag: eba7f057-fdf2-5577-afa2-7e9b2d7dcb25
@@ -515,11 +507,6 @@ table _Measures
 		displayFolder: Report
 		lineageTag: f27b006a-bcfb-563e-a813-ae12c86ceb8d
 
-	/// Three Note for the selected period.
-	measure 'Three Note' = "Top three send " & FORMAT([Three Share],"0") & "%"
-		displayFolder: Report
-		lineageTag: bc4b8b54-29c6-5abc-98f3-743810107b1f
-
 	/// Monthly Amount for the selected period.
 	measure 'Monthly Amount' =
 			VAR y=[Latest FY Key]
@@ -528,40 +515,8 @@ table _Measures
 		displayFolder: Report
 		lineageTag: 7aa38def-e5fc-573d-a938-fa86fad753e5
 
-	/// Eid Name for the selected period.
-	measure 'Eid Name' =
-			VAR y=[Latest FY Key]
-			VAR f=CALCULATE(COUNTROWS(dim_date),dim_fy[fy_end_year]=y,dim_date[eid_fitr_in_month]=TRUE())
-			VAR a=CALCULATE(COUNTROWS(dim_date),dim_fy[fy_end_year]=y,dim_date[eid_adha_in_month]=TRUE())
-			RETURN SWITCH(TRUE(),f>0,"Fitr",a>0,"Adha","")
-		displayFolder: Report
-		lineageTag: 7edb27f3-40f4-5ce0-a0af-42f5b1424ef5
-
-	/// Other Months for the selected period.
-	measure 'Other Months' = IF([Eid Name]="",[Monthly Amount])
-		formatString: 0.00
-		displayFolder: Report
-		lineageTag: 1470b05d-71a2-5d34-9f40-14a95566580e
-
-	/// Eid Fitr for the selected period.
-	measure 'Eid Fitr' = IF([Eid Name]="Fitr",[Monthly Amount])
-		formatString: 0.00 " Fitr"
-		displayFolder: Report
-		lineageTag: 7c88ca99-9846-5e8a-a37a-95a6f1f83dcb
-
-	/// Eid Adha for the selected period.
-	measure 'Eid Adha' = IF([Eid Name]="Adha",[Monthly Amount])
-		formatString: 0.00 " Adha"
-		displayFolder: Report
-		lineageTag: d959a89b-5bbc-5380-98dd-96f50994086a
-
-	/// Eid Note for the selected period.
-	measure 'Eid Note' = [Latest FY Label] & IF(ISFILTERED(dim_date[month_short])," · clear Month to compare both Eids"," · Fitr and Adha mark Eid months. Compare each with the month before.")
-		displayFolder: Report
-		lineageTag: dbbaba13-7e90-5b00-b093-bf65e368a2b1
-
 	/// Year Note for the selected period.
-	measure 'Year Note' = [Latest FY Label] & " in dark blue · " & IF(ISFILTERED(dim_date[month_short]),"selected months only","full fiscal years")
+	measure 'Year Note' = [Latest FY Label] & " in dark blue · " & IF(ISFILTERED(dim_date[month_short]),SELECTEDVALUE(dim_date[month_name],"selected months") & " only","full fiscal years")
 		displayFolder: Report
 		lineageTag: ef5e5296-8010-5f30-acdf-e833610a5643
 
@@ -570,26 +525,11 @@ table _Measures
 		displayFolder: Report
 		lineageTag: c67fa93c-1c39-5649-a79e-89e4283575b1
 
-	/// FY Caption for the selected period.
-	measure 'FY Caption' = "Money home · " & [Latest FY Label] & " · US$ bn"
-		displayFolder: Report
-		lineageTag: a281bb4c-e872-5d14-8ad7-fb8d926fbbca
-
-	/// Next Caption for the selected period.
-	measure 'Next Caption' = "Forecast · " & [Forecast Period]
-		displayFolder: Report
-		lineageTag: e3592fe4-06ee-510f-804c-41afc7a43ad2
-
 	/// Rupee Change for the selected period.
 	measure 'Rupee Change' = AVERAGE(fact_pk_monthly[fx_dlog12])
 		formatString: 0.0
 		displayFolder: Report
 		lineageTag: 3c6a6f45-256c-551e-9803-dbead0b99a7c
-
-	/// Annual change in total remittances.
-	measure 'Growth Caption' = "Growth vs last fiscal year"
-		displayFolder: Report
-		lineageTag: f6599af4-edeb-5415-a880-e7f64b1d3e30
 
 	/// The finding describes the full sample.
 	measure 'Scatter Title' = IF(ISFILTERED(dim_fy[fy_label]) || ISFILTERED(dim_date[month_short]),"Rupee and transfer changes","Larger rupee falls often accompany slower transfers")
@@ -601,35 +541,558 @@ table _Measures
 		displayFolder: Report
 		lineageTag: d88bfc87-0f54-58bc-a9a5-be22f2d572eb
 
-	/// Health Note for the selected period.
-	measure 'Health Note' = "Higher means more stable. The line marks " & [Health Year] & ", the selected or latest available year."
-		displayFolder: Report
-		lineageTag: 9466fb3d-cad7-5ada-9a32-552fc544b60d
+	/// Snapshot Rate for the displayed period.
+	measure 'Snapshot Rate' = VAR dt=[Snapshot Date] RETURN CALCULATE(MAX(fact_pk_monthly[pkr_per_usd]),dim_date[date]=dt)
+		formatString: #,0.0
+		displayFolder: Presentation
+		lineageTag: fd02f2de-45f7-5e90-afe2-674bc01f07c6
 
-	/// Fan Note for the selected period.
-	measure 'Fan Note' = "Solid = actual · dashed = forecast for " & [Forecast Period] & " and beyond · shading shows the likely range · marker at " & [Snapshot Period]
-		displayFolder: Report
-		lineageTag: 9d03aa6c-566c-5317-bcdc-aa39a8f19e12
+	/// Snapshot Transfers for the displayed period.
+	measure 'Snapshot Transfers' = VAR dt=[Snapshot Date] RETURN CALCULATE(MAX(fact_pk_monthly[remit_yoy_pct]),dim_date[date]=dt)
+		formatString: +0.0"%";-0.0"%";0.0"%"
+		displayFolder: Presentation
+		lineageTag: 9e530f30-c84c-5734-9202-c374050d52b0
 
-	/// Score Note for the selected period.
-	measure 'Score Note' = "Annual totals plus rupee and prices for " & [Snapshot Period]
-		displayFolder: Report
+	/// FX Caption for the displayed period.
+	measure 'FX Caption' = "PKR per US$ · " & [Snapshot Period]
+		displayFolder: Presentation
+		lineageTag: 9fdeae6a-4a12-5878-b5d4-9886271b9aca
+
+	/// CPI Caption for the displayed period.
+	measure 'CPI Caption' = "CPI inflation · " & [Snapshot Period]
+		displayFolder: Presentation
+		lineageTag: f1860270-ebca-595d-860d-28949ffb0ffd
+
+	/// Change Caption for the displayed period.
+	measure 'Change Caption' = "Rupee change · " & [Snapshot Period]
+		displayFolder: Presentation
+		lineageTag: 49a5f6d3-9f56-5b07-aec4-665579c60e4e
+
+	/// Transfers Caption for the displayed period.
+	measure 'Transfers Caption' = "Transfer growth · " & [Snapshot Period]
+		displayFolder: Presentation
+		lineageTag: 03432651-eadb-58e4-b9cd-fbed20fc900f
+
+	/// FX Arrow for the displayed period.
+	measure 'FX Arrow' = IF(ISBLANK([Snapshot FX]),"N/A",FORMAT([Snapshot FX],"▲ +0.0;▼ -0.0;0.0") & "%")
+		displayFolder: Presentation
+		lineageTag: 94b4e90e-3f3e-5291-9aff-9846e33de21c
+
+	/// Price Reading for the displayed period.
+	measure 'Price Reading' = IF(ISBLANK([Snapshot CPI]),"N/A",FORMAT([Snapshot CPI],"0.0") & "%")
+		displayFolder: Presentation
+		lineageTag: 3f0cf09b-fc2a-57fc-809d-56fddd260bae
+
+	/// FY Caption for the displayed period.
+	measure 'FY Caption' = "Workers’ remittances · " & [Latest FY Label]
+		displayFolder: Presentation
+		lineageTag: a281bb4c-e872-5d14-8ad7-fb8d926fbbca
+
+	/// Hero Record for the displayed period.
+	measure 'Hero Record' =
+			VAR peak = MAXX(FILTER(ALL(dim_fy),dim_fy[is_complete_remit_fy]), [Latest FY Remittances (US$ bn)])
+			RETURN IF([Latest FY Remittances (US$ bn)] >= peak, "The highest year on record", "Below the record high")
+		displayFolder: Presentation
+		lineageTag: 5e3fd947-caaf-52d0-891a-6be0cc539cbc
+
+	/// Growth Chip for the displayed period.
+	measure 'Growth Chip' =
+			VAR y=[Latest FY Key]-1
+			VAR priorName=CALCULATE(MAX(dim_fy[fy_label]),REMOVEFILTERS(dim_fy),dim_fy[fy_end_year]=y)
+			RETURN FORMAT([Latest FY YoY %],"▲ +0.0;▼ -0.0;0.0") & "% on " & priorName
+		displayFolder: Presentation
+		lineageTag: 485d3029-bc57-5559-885e-1aaa9e9b1eff
+
+	/// Growth Fill for the displayed period.
+	measure 'Growth Fill' = IF([Latest FY YoY %]<0,"#dc3c3d","#eaf3ee")
+		displayFolder: Presentation
+		lineageTag: 37609f4b-5a81-5a69-a55d-850cc076b263
+
+	/// Growth Ink for the displayed period.
+	measure 'Growth Ink' = IF([Latest FY YoY %]<0,"#ffffff","#0b5a3e")
+		displayFolder: Presentation
+		lineageTag: b17f3def-028a-565f-a02a-30a6a0fa9e54
+
+	/// History Message for the displayed period.
+	measure 'History Message' =
+			VAR y=[Latest FY Key]
+			VAR baseValue=CALCULATE([Latest FY Remittances (US$ bn)],REMOVEFILTERS(dim_fy),dim_fy[fy_end_year]=2001)
+			VAR drops=FILTER(ALL(dim_fy),dim_fy[fy_end_year]>2001 && dim_fy[fy_end_year]<=y && [Latest FY YoY %]<0)
+			VAR namesList=CONCATENATEX(drops,dim_fy[fy_label],", ",dim_fy[fy_end_year],ASC)
+			RETURN FORMAT(DIVIDE([Latest FY Remittances (US$ bn)],baseValue),IF(y>=2020,"0","0.0")) & "× the FY2000-01 level. " &
+			 IF(ISEMPTY(drops),"No falls since then.","Annual falls in " & namesList & ".")
+		displayFolder: Presentation
+		lineageTag: 9a2ad8f8-65fa-5861-9554-1a51053df1a5
+
+	/// Score Note for the displayed period.
+	measure 'Score Note' = "Each light compares the value with the rule shown."
+		displayFolder: Presentation
 		lineageTag: a5af759f-1e12-577c-ad18-93983dad8453
 
-	/// Show the Eid comparison only when all months are visible.
-	measure 'Monthly Title' = IF(ISFILTERED(dim_date[month_short]),"Money sent in the selected months","Money often rises before Eid")
-		displayFolder: Report
-		lineageTag: efb07095-8125-5e04-a3f2-fdf94a241f4c
+	/// Benchmark for the displayed period.
+	measure Benchmark =
+			VAR keyId=SELECTEDVALUE(dim_kpi[kpi_id])
+			VAR lowGood=FORMAT(MAX(dim_kpi[good_min]),"0.0")
+			VAR highGood=FORMAT(MAX(dim_kpi[good_max]),"0.0")
+			VAR lowWatch=FORMAT(MAX(dim_kpi[warn_min]),"0.0")
+			VAR highWatch=FORMAT(MAX(dim_kpi[warn_max]),"0.0")
+			VAR sourceName=SWITCH(keyId,"remit_growth","10-year average","remit_gdp","10-year average / low","gdp_growth","Region / 10-year average")
+			RETURN SWITCH(keyId,
+			 "cpi","SBP target " & lowGood & "–" & highGood & "%. Watch to " & lowWatch & "% or " & highWatch & "%.",
+			 "pkr_depr","On track ≤ " & highGood & "% avg. Watch to " & highWatch & "% (Frankel & Rose).",
+			 "On track ≥ " & lowGood & "%. Watch to " & lowWatch & "%. " & sourceName & ".")
+		displayFolder: Presentation
+		lineageTag: 5ab6a032-df09-5f48-bf4a-48401c447d26
 
-	/// Full history of the sources of transfers.
-	measure 'Mix Title' = IF(ISFILTERED(dim_fy[fy_label]),"How the sources changed over time","Gulf share fell as UK and Europe grew")
-		displayFolder: Report
+	/// Forecast Growth for the displayed period.
+	measure 'Forecast Growth' =
+			VAR lastActual=CALCULATE([Latest FY Remittances (US$ bn)],REMOVEFILTERS(dim_fy),REMOVEFILTERS(dim_date))
+			RETURN 100*(DIVIDE([Next FY Forecast (US$ bn)],lastActual)-1)
+		formatString: +0.0"%";-0.0"%";0.0"%"
+		displayFolder: Presentation
+		lineageTag: 349a1747-7ddc-5fc0-b5d1-fdf1d6f418db
+
+	/// Next Caption for the displayed period.
+	measure 'Next Caption' = "Next year · " & [Forecast Model] & " forecast"
+		displayFolder: Presentation
+		lineageTag: e3592fe4-06ee-510f-804c-41afc7a43ad2
+
+	/// Next Change for the displayed period.
+	measure 'Next Change' = [Forecast Period] & "  ·  " & FORMAT([Forecast Growth],"+0.0;-0.0;0.0") & "% vs last full year"
+		displayFolder: Presentation
+		lineageTag: ed6e77bb-b74c-5827-8002-f02b300f32cc
+
+	/// Peer Message for the displayed period.
+	measure 'Peer Message' =
+			VAR y=[Peer Year]
+			VAR india=CALCULATE([Metric Value (peer year)],dim_country[iso3]="IND")
+			RETURN "In " & y & ", transfers were " & FORMAT([Pakistan Value (peer year)],"0.0") &
+			 "% of Pakistan’s GDP and " & FORMAT(india,"0.0") & "% of India’s."
+		displayFolder: Presentation
+		lineageTag: 8d98e4a4-eb53-5457-96e2-0a94dac5a5b3
+
+	/// Leader Amount for the displayed period.
+	measure 'Leader Amount' = VAR who=[Leader] RETURN CALCULATE([Latest FY Corridor (US$ bn)],dim_corridor[corridor]=who)
+		formatString: """US$ ""0.0"" bn"""
+		displayFolder: Presentation
+		lineageTag: 3614cdce-9404-5dea-bcb2-c3287ed456da
+
+	/// Three Names for the displayed period.
+	measure 'Three Names' =
+			VAR y=[Latest FY Key]
+			VAR routes=CALCULATETABLE(SUMMARIZE(fact_remit_monthly,fact_remit_monthly[corridor],"@amount",SUM(fact_remit_monthly[value_usd_mn])),
+			 REMOVEFILTERS(dim_date),REMOVEFILTERS(dim_fy),dim_fy[fy_end_year]=y,fact_remit_monthly[is_top_level]=TRUE())
+			VAR topNames=TOPN(3,routes,[@amount],DESC,fact_remit_monthly[corridor],ASC)
+			RETURN SUBSTITUTE(CONCATENATEX(topNames,fact_remit_monthly[corridor],", ",[@amount],DESC),", "," and ",2)
+		displayFolder: Presentation
+		lineageTag: 0bd8fa45-0a86-5fda-b55c-a1ff37dfb8c5
+
+	/// Routes Message for the displayed period.
+	measure 'Routes Message' = [Three Names] & " sent " & FORMAT([Three Share],"0") & "% of cash transfers."
+		displayFolder: Presentation
+		lineageTag: a0952543-ccc9-5aa6-bb1d-1008a3e5aea1
+
+	/// Gulf Share for the displayed period.
+	measure 'Gulf Share' = CALCULATE([Corridor Share % (chosen FY)],dim_corridor[corridor] IN {"Saudi Arabia","UAE","Other GCC"})
+		formatString: 0.0"%"
+		displayFolder: Presentation
+		lineageTag: 6a3478e7-83ec-59fe-9905-d459527b885a
+
+	/// Gulf Shift for the displayed period.
+	measure 'Gulf Shift' = [Gulf Share]-CALCULATE([Gulf Share],REMOVEFILTERS(dim_fy),dim_fy[fy_end_year]=2001)
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Presentation
+		lineageTag: 68e4561a-cb8a-5f57-ae33-b44041ad58b9
+
+	/// Gulf Delta for the displayed period.
+	measure 'Gulf Delta' = FORMAT([Gulf Shift],"▲ +0.0;▼ -0.0;0.0") & " pts vs FY2000-01"
+		displayFolder: Presentation
+		lineageTag: e5e572d0-f3a5-56eb-8ed4-186aade1f5b2
+
+	/// EU and UK Share for the displayed period.
+	measure 'EU and UK Share' = CALCULATE([Corridor Share % (chosen FY)],dim_corridor[corridor] IN {"EU","UK"})
+		formatString: 0.0"%"
+		displayFolder: Presentation
+		lineageTag: 9ba2eb83-f822-55d8-a71e-94345556213c
+
+	/// EU and UK Shift for the displayed period.
+	measure 'EU and UK Shift' = [EU and UK Share]-CALCULATE([EU and UK Share],REMOVEFILTERS(dim_fy),dim_fy[fy_end_year]=2001)
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Presentation
+		lineageTag: f2e3f7f8-b3f6-5839-ab10-40c25b00394d
+
+	/// EU and UK Delta for the displayed period.
+	measure 'EU and UK Delta' = FORMAT([EU and UK Shift],"▲ +0.0;▼ -0.0;0.0") & " pts vs FY2000-01"
+		displayFolder: Presentation
+		lineageTag: 7f1e4635-2d3a-5558-a05f-558929b139c8
+
+	/// Mix Title for the displayed period.
+	measure 'Mix Title' = IF([Gulf Shift]<0 && [EU and UK Shift]>0,"Gulf share fell as UK and Europe grew","How the sources changed over time")
+		displayFolder: Presentation
 		lineageTag: 0fb7c3c2-ca58-55ad-9cac-0a3a207f6c00
 
-	/// Regional outlook or selected historical context.
-	measure 'Growth Title' = IF(ISFILTERED(dim_fy[fy_label]),"Growth in Pakistan and its neighbours","IMF expects slower growth in Pakistan")
-		displayFolder: Report
+	/// Mix Message for the displayed period.
+	measure 'Mix Message' = "In " & [Latest FY Label] & ", Gulf countries supplied " & FORMAT([Gulf Share],"0.0") & "% and the UK and EU supplied " & FORMAT([EU and UK Share],"0.0") & "%."
+		displayFolder: Presentation
+		lineageTag: 82890b28-00fd-514a-b67e-20de862272e3
+
+	/// Year Sources for the displayed period.
+	measure 'Year Sources' = "Top three share · " & [Latest FY Label]
+		displayFolder: Presentation
+		lineageTag: 9c66c4d1-e7c2-5d13-9701-9e1dc4a76136
+
+	/// Largest Caption for the displayed period.
+	measure 'Largest Caption' = "Largest sender · " & [Latest FY Label]
+		displayFolder: Presentation
+		lineageTag: 57a1806b-c8e5-5460-b846-0916fadd76b2
+
+	/// Eid Fitr for the displayed period.
+	measure 'Eid Fitr' = CALCULATE(AVERAGE(fact_eid_profile[vs_normal_pct]),fact_eid_profile[festival]="Eid-ul-Fitr")
+		formatString: +0.0"%";-0.0"%";0.0"%"
+		displayFolder: Presentation
+		lineageTag: 7c88ca99-9846-5e8a-a37a-95a6f1f83dcb
+
+	/// Eid Adha for the displayed period.
+	measure 'Eid Adha' = CALCULATE(AVERAGE(fact_eid_profile[vs_normal_pct]),fact_eid_profile[festival]="Eid-ul-Adha")
+		formatString: +0.0"%";-0.0"%";0.0"%"
+		displayFolder: Presentation
+		lineageTag: d959a89b-5bbc-5380-98dd-96f50994086a
+
+	/// Selected Fitr for the displayed period.
+	measure 'Selected Fitr' = VAR y=[Latest FY Key] RETURN CALCULATE([Eid Fitr],fact_eid_profile[fy_end_year]=y,fact_eid_profile[month_offset]=-1)
+		formatString: +0.0"%";-0.0"%";0.0"%"
+		displayFolder: Presentation
+		lineageTag: 6545f7d2-183a-50ea-afcf-9aceee42ffaa
+
+	/// Eid Earlier for the displayed period.
+	measure 'Eid Earlier' =
+			VAR y=COALESCE(SELECTEDVALUE(fact_eid_profile[fy_end_year]),[Latest FY Key])
+			VAR isFitr=SELECTEDVALUE(fact_eid_profile[festival])="Eid-ul-Fitr"
+			VAR events=FILTER(ALL(dim_date),dim_date[fy_end_year]=y &&
+			    IF(isFitr,dim_date[eid_fitr_in_month],dim_date[eid_adha_in_month]))
+			RETURN AVERAGEX(events,
+			    VAR targetMonth=dim_date[month_index]-2
+			    RETURN CALCULATE([Total Remittances (US$ bn)],REMOVEFILTERS(dim_date),
+			        REMOVEFILTERS(dim_fy),dim_date[month_index]=targetMonth))
+		formatString: 0.00
+		displayFolder: Presentation
+		lineageTag: a65fd60f-150a-50c2-9b77-bd6eb10ff4dc
+
+	/// Eid Later for the displayed period.
+	measure 'Eid Later' =
+			VAR y=COALESCE(SELECTEDVALUE(fact_eid_profile[fy_end_year]),[Latest FY Key])
+			VAR isFitr=SELECTEDVALUE(fact_eid_profile[festival])="Eid-ul-Fitr"
+			VAR events=FILTER(ALL(dim_date),dim_date[fy_end_year]=y &&
+			    IF(isFitr,dim_date[eid_fitr_in_month],dim_date[eid_adha_in_month]))
+			RETURN AVERAGEX(events,
+			    VAR targetMonth=dim_date[month_index]-1
+			    RETURN CALCULATE([Total Remittances (US$ bn)],REMOVEFILTERS(dim_date),
+			        REMOVEFILTERS(dim_fy),dim_date[month_index]=targetMonth))
+		formatString: 0.00
+		displayFolder: Presentation
+		lineageTag: 3655e04e-71a0-5369-94bc-3d7ef36be3f4
+
+	/// Eid Rise Years for the displayed period.
+	measure 'Eid Rise Years' =
+			SUMX(VALUES(fact_eid_profile[fy_end_year]),
+			    VAR earlierValue=[Eid Earlier]
+			    VAR laterValue=[Eid Later]
+			    RETURN IF(NOT ISBLANK(earlierValue) && laterValue>earlierValue,1,0))
+		formatString: 0
+		displayFolder: Presentation
+		lineageTag: 578d928b-4a7a-535c-9a8c-51afba0ec33b
+
+	/// Eid Years for the displayed period.
+	measure 'Eid Years' = DISTINCTCOUNT(fact_eid_profile[fy_end_year])
+		formatString: 0
+		displayFolder: Presentation
+		lineageTag: eb5b3d5c-9daa-534c-a698-45a4d39baae2
+
+	/// Monthly Title for the displayed period.
+	measure 'Monthly Title' = "How often did transfers rise before Eid?"
+		displayFolder: Presentation
+		lineageTag: efb07095-8125-5e04-a3f2-fdf94a241f4c
+
+	/// Eid Note for the displayed period.
+	measure 'Eid Note' = "We compared the month before each Eid with the previous month, across " & [Eid Years] & " fiscal years."
+		displayFolder: Presentation
+		lineageTag: dbbaba13-7e90-5b00-b093-bf65e368a2b1
+
+	/// Eid Summary for the displayed period.
+	measure 'Eid Summary' =
+			VAR fitrCount=CALCULATE([Eid Rise Years],fact_eid_profile[festival]="Eid-ul-Fitr")
+			VAR adhaCount=CALCULATE([Eid Rise Years],fact_eid_profile[festival]="Eid-ul-Adha")
+			RETURN "Transfers rose in " & fitrCount & " of " & [Eid Years] & " years before Fitr and " & adhaCount &
+			    " of " & [Eid Years] & " before Adha."
+		displayFolder: Presentation
+		lineageTag: c14d82f3-f31d-552b-a243-13586fdfab3a
+
+	/// Eid Example Result for the displayed period.
+	measure 'Eid Example Result' =
+			VAR fitrDelta=CALCULATE([Eid Later]-[Eid Earlier],fact_eid_profile[festival]="Eid-ul-Fitr")
+			VAR adhaDelta=CALCULATE([Eid Later]-[Eid Earlier],fact_eid_profile[festival]="Eid-ul-Adha")
+			RETURN SWITCH(TRUE(),
+			    fitrDelta>0 && adhaDelta>0,"Transfers rose before both Eids this year.",
+			    fitrDelta<0 && adhaDelta<0,"This year was an exception. Both amounts fell.",
+			    fitrDelta>0,"Transfers rose only before Fitr this year.",
+			    adhaDelta>0,"Transfers rose only before Adha this year.",
+			    "Neither amount rose this year.")
+		displayFolder: Presentation
+		lineageTag: 23bc17da-d701-5f1b-880b-6cae26043b8c
+
+	/// Eid Example Title for the displayed period.
+	measure 'Eid Example Title' = [Latest FY Label] & " · US$ billion"
+		displayFolder: Presentation
+		lineageTag: d42b82b7-72df-5140-a66b-941054bc00f2
+
+	/// Eid Example for the displayed period.
+	measure 'Eid Example' =
+			VAR y=[Latest FY Key]
+			VAR isFitr=SELECTEDVALUE(fact_eid_profile[festival])="Eid-ul-Fitr"
+			VAR events=FILTER(ALL(dim_date),dim_date[fy_end_year]=y &&
+			    IF(isFitr,dim_date[eid_fitr_in_month],dim_date[eid_adha_in_month]))
+			VAR dt=MAXX(events,dim_date[date])
+			VAR repeated=COUNTROWS(events)>1
+			VAR firstLabel=IF(repeated,"Avg ",FORMAT(EDATE(dt,-2),"mmm") & " ")
+			VAR lastLabel=IF(repeated,"Avg ",FORMAT(EDATE(dt,-1),"mmm") & " ")
+			RETURN firstLabel & FORMAT([Eid Earlier],"0.00") & "  →  " & lastLabel & FORMAT([Eid Later],"0.00")
+		displayFolder: Presentation
+		lineageTag: b024e735-6d6e-571a-bc7c-ac8a5884b915
+
+	/// Crisis Note for the displayed period.
+	measure 'Crisis Note' = IF([Latest FY Key]<2010,"Monthly comparisons begin in Aug 2009. Choose a later year to see the dots.","Orange marks Jul 2022–Sep 2023. The rupee fell sharply and official transfers fell overall.")
+		displayFolder: Presentation
+		lineageTag: e016deb7-3ad0-5224-a28e-3715ddef7ae4
+
+	/// Growth Title for the displayed period.
+	measure 'Growth Title' =
+			VAR endYear=CALCULATE(MAX(fact_weo[year]),REMOVEFILTERS())
+			VAR startYear=CALCULATE([WEO Last Actual Year],REMOVEFILTERS())+1
+			VAR horizon=FILTER(ALL(dim_year),dim_year[year]>=startYear && dim_year[year]<=endYear)
+			VAR pakistanAvg=AVERAGEX(horizon,[Pakistan Projection])
+			VAR neighbourAvg=AVERAGEX(horizon,[South Asia Composite Projection])
+			RETURN "IMF growth to " & endYear & " · Pakistan " & FORMAT(pakistanAvg,"0.0") & "% a year, neighbours " & FORMAT(neighbourAvg,"0.0") & "%"
+		displayFolder: Presentation
 		lineageTag: 3f668e56-2038-509a-9ea8-dd6abb18fd48
+
+	/// IMF Note for the displayed period.
+	measure 'IMF Note' = "Solid = actual, dashed = IMF forecast. The neighbours’ average is weighted by economy size. The marker shows " & [Latest FY Key] & "."
+		displayFolder: Presentation
+		lineageTag: c64d1922-c5a2-5dae-bd3e-a99c66029699
+
+	/// Health Note for the displayed period.
+	measure 'Health Note' = "One score (0–100) combines growth, inflation, reserves, unemployment and debt. Higher is healthier."
+		displayFolder: Presentation
+		lineageTag: 9466fb3d-cad7-5ada-9a32-552fc544b60d
+
+	/// Health Caption for the displayed period.
+	measure 'Health Caption' = "Health score · " & [Health Year]
+		displayFolder: Presentation
+		lineageTag: d9c6c2f3-49bc-5bff-a629-a64dad2d6bb7
+
+	/// Health Reading for the displayed period.
+	measure 'Health Reading' = VAR y=[Health Year] RETURN CALCULATE([Economic Health Index],dim_year[year]=y)
+		formatString: 0.0
+		displayFolder: Presentation
+		lineageTag: c3bf4b7d-4d74-5505-b2dd-30ee272a3400
+
+	/// Best Year for the displayed period.
+	measure 'Best Year' = MAXX(TOPN(1,ALL(fact_pca_scores),fact_pca_scores[ehi_0_100],DESC),fact_pca_scores[year])
+		formatString: 0
+		displayFolder: Presentation
+		lineageTag: 4afef850-5805-5de1-b575-d0c75630a396
+
+	/// Worst Year for the displayed period.
+	measure 'Worst Year' = MAXX(TOPN(1,ALL(fact_pca_scores),fact_pca_scores[ehi_0_100],ASC),fact_pca_scores[year])
+		formatString: 0
+		displayFolder: Presentation
+		lineageTag: 481c4c4d-583a-528b-bc96-c63343047bdd
+
+	/// Title Forecast for the displayed period.
+	measure 'Title Forecast' = [Forecast Model] & " forecast · about US$ " & FORMAT([Next FY Forecast (US$ bn)],"0") & " bn in " & [Forecast Period]
+		displayFolder: Presentation
+		lineageTag: 7cc3678d-663a-5391-ad1c-810c1a242723
+
+	/// SARIMA MAPE for the displayed period.
+	measure 'SARIMA MAPE' =
+			VAR heldOut=CALCULATETABLE(fact_forecast,REMOVEFILTERS(dim_fy),REMOVEFILTERS(dim_date),
+			    fact_forecast[run]="backtest",fact_forecast[model]="SARIMA")
+			RETURN 100*AVERAGEX(heldOut,DIVIDE(ABS(fact_forecast[yhat_usd_mn]-fact_forecast[actual_usd_mn]),fact_forecast[actual_usd_mn]))
+		formatString: 0.0"%"
+		displayFolder: Presentation
+		lineageTag: 9f5f4190-5328-5a3e-977e-a02925e7292b
+
+	/// Prophet MAPE for the displayed period.
+	measure 'Prophet MAPE' =
+			VAR heldOut=CALCULATETABLE(fact_forecast,REMOVEFILTERS(dim_fy),REMOVEFILTERS(dim_date),
+			    fact_forecast[run]="backtest",fact_forecast[model]="Prophet")
+			RETURN 100*AVERAGEX(heldOut,DIVIDE(ABS(fact_forecast[yhat_usd_mn]-fact_forecast[actual_usd_mn]),fact_forecast[actual_usd_mn]))
+		formatString: 0.0"%"
+		displayFolder: Presentation
+		lineageTag: 16d03f65-01ba-595d-b092-a740ed319572
+
+	/// Test Start for the displayed period.
+	measure 'Test Start' = CALCULATE(MIN(fact_forecast[month]),REMOVEFILTERS(),fact_forecast[run]="backtest")
+		formatString: mmm yyyy
+		displayFolder: Presentation
+		lineageTag: bdc9b6ab-390c-5ec1-b589-b4916563774f
+
+	/// Forecast Start for the displayed period.
+	measure 'Forecast Start' = CALCULATE(MIN(fact_forecast[month]),REMOVEFILTERS(),fact_forecast[run]="forecast")
+		formatString: mmm yyyy
+		displayFolder: Presentation
+		lineageTag: ddfc2736-0d5c-58e8-91a4-426bbadda67c
+
+	/// Fan Note for the displayed period.
+	measure 'Fan Note' =
+			VAR lastMonth=CALCULATE(MAX(fact_forecast[month]),REMOVEFILTERS())
+			VAR n=DATEDIFF([Test Start],[Forecast Start],MONTH)
+			RETURN "Trained through " & FORMAT(EDATE([Test Start],-1),"mmm yyyy") & ", tested on the next " & n &
+			 " months, then forecast to " & FORMAT(lastMonth,"mmm yyyy") & ". The blue band is the 80% likely range."
+		displayFolder: Presentation
+		lineageTag: 9d03aa6c-566c-5317-bcdc-aa39a8f19e12
+
+	/// History Test for the displayed period.
+	measure 'History Test' =
+			VAR md=[Forecast Model]
+			RETURN CALCULATE(SUM(fact_forecast[yhat_usd_mn]),REMOVEFILTERS(dim_fy),REMOVEFILTERS(dim_date),fact_forecast[model]=md,fact_forecast[run]="backtest")
+		formatString: #,0
+		displayFolder: Presentation
+		lineageTag: 7f343edb-7f40-5340-8b8f-30bc2e848f36
+
+	/// Training Actual for the displayed period.
+	measure 'Training Actual' =
+			VAR dt=CALCULATE(MAX(fact_forecast[month]),REMOVEFILTERS(dim_fy),REMOVEFILTERS(dim_date))
+			RETURN IF(dt<=[Test Start],[History Actual])
+		formatString: #,0
+		displayFolder: Presentation
+		lineageTag: 839092d2-b40f-5fe6-9132-769bf18032c2
+
+	/// Test Actual for the displayed period.
+	measure 'Test Actual' =
+			VAR dt=CALCULATE(MAX(fact_forecast[month]),REMOVEFILTERS(dim_fy),REMOVEFILTERS(dim_date))
+			RETURN IF(dt>=[Test Start],[History Actual])
+		formatString: #,0
+		displayFolder: Presentation
+		lineageTag: 91222b6d-34dd-52ab-a482-ac930c3844a1
+
+	/// Chart Ceiling for the displayed period.
+	measure 'Chart Ceiling' = CEILING(CALCULATE(MAX(fact_forecast[hi80_usd_mn]),REMOVEFILTERS(),fact_forecast[model]="SARIMA",fact_forecast[run]="forecast"),1000)
+		formatString: #,0
+		displayFolder: Presentation
+		lineageTag: de6ccae2-010d-59ac-a326-3ff1c6f9f70c
+
+	/// Training Floor for the displayed period.
+	measure 'Training Floor' = IF(NOT ISBLANK([Training Actual]),0)
+		formatString: #,0
+		displayFolder: Presentation
+		lineageTag: 66eb0446-8134-5e3c-9533-f6dcf4017670
+
+	/// Training Ceiling for the displayed period.
+	measure 'Training Ceiling' = IF(NOT ISBLANK([Training Actual]),[Chart Ceiling])
+		formatString: #,0
+		displayFolder: Presentation
+		lineageTag: 93af61cc-7fca-56e3-8dec-a0a3d2b51b25
+
+	/// Test Floor for the displayed period.
+	measure 'Test Floor' = IF(NOT ISBLANK([Test Actual]),0)
+		formatString: #,0
+		displayFolder: Presentation
+		lineageTag: 25674b3c-797f-5e15-b390-a908f69474ef
+
+	/// Test Ceiling for the displayed period.
+	measure 'Test Ceiling' = IF(NOT ISBLANK([Test Actual]),[Chart Ceiling])
+		formatString: #,0
+		displayFolder: Presentation
+		lineageTag: 224bc8f8-67dc-5e01-bfe7-78361267b1a4
+
+	/// Model Reason for the displayed period.
+	measure 'Model Reason' = IF([SARIMA MAPE]<[Prophet MAPE],"Lowest test error","Selected by model checks")
+		displayFolder: Presentation
+		lineageTag: 7d9a64b0-0856-5e27-a548-a320eb845778
+
+	/// Forecast Marker for the displayed period.
+	measure 'Forecast Marker' = IF([Snapshot Date]>=CALCULATE(MIN(fact_forecast[month]),REMOVEFILTERS()),[Snapshot Date])
+		formatString: mmm yyyy
+		displayFolder: Presentation
+		lineageTag: 620ea28a-addf-580a-9e12-4e0d3eacfc39
+
+	/// Forecast Guide for the displayed period.
+	measure 'Forecast Guide' =
+			"Grey = training data. Peach = test period. Blue = forecast range." &
+			 IF([Snapshot Date]>=CALCULATE(MIN(fact_forecast[month]),REMOVEFILTERS())," Marker at " & [Snapshot Period] & "."," Recent years only.")
+		displayFolder: Presentation
+		lineageTag: 7f8d8ec3-20f8-55e6-9a9e-c71ba3f42101
+
+	/// Overview Message for the displayed period.
+	measure 'Overview Message' = [Latest FY Label] & IF([Latest FY YoY %]<0, " saw a fall in transfers.", " brought more money home than the year before.")
+		displayFolder: Presentation
+		lineageTag: 9d339c0b-efcb-59cb-a6c9-213032b20ca6
+
+	/// Where Message for the displayed period.
+	measure 'Where Message' = "In " & [Latest FY Label] & ", the three largest senders supplied " & FORMAT([Three Share],"0") & "% of cash transfers."
+		displayFolder: Presentation
+		lineageTag: 5e183c15-3415-536f-b9f7-07281015dfd3
+
+	/// Rupee Message for the displayed period.
+	measure 'Rupee Message' = "A weaker rupee often coincided with slower transfer growth, especially during the currency crisis."
+		displayFolder: Presentation
+		lineageTag: a82cd919-1bfa-5819-ad9d-3eb8b2e4da0a
+
+	/// Health Message for the displayed period.
+	measure 'Health Message' = "Stability improved after the low point, and SARIMA came closest to actual transfers in testing."
+		displayFolder: Presentation
+		lineageTag: 55cd86b3-9abd-5b6c-ae59-4b543d4d9797
+
+	/// Indicator Label for the displayed period.
+	measure 'Indicator Label' = SWITCH(SELECTEDVALUE(dim_kpi[kpi_id]),"remit_growth","Transfer growth","remit_gdp","Share of GDP","pkr_depr","Rupee fall","cpi","Inflation","gdp_growth","GDP growth")
+		displayFolder: Presentation
+		lineageTag: 25c2918d-c27d-5cf2-87fc-a8d182bb15bc
+
+	/// Leader Display for the displayed period.
+	measure 'Leader Display' = "US$ " & FORMAT([Leader Amount],"0.0") & " bn"
+		displayFolder: Presentation
+		lineageTag: c127736a-8a1d-5d3a-92d0-9fd371add6c1
+
+	/// Peer Title for the displayed period.
+	measure 'Peer Title' = "Pakistan vs neighbours · " & [Peer Year]
+		displayFolder: Presentation
+		lineageTag: 5fe85db0-5ce1-5be1-9686-0c21942a37a5
+
+	/// Core Note for the displayed period.
+	measure 'Core Note' = "Alert means outside both ranges. Figures are rounded. GDP growth comes from the IMF."
+		displayFolder: Presentation
+		lineageTag: 3d26ab0f-80cb-5a02-91f9-9f3066f87b22
+
+	/// Remit Basis for the displayed period.
+	measure 'Remit Basis' = "Compared with the same month last year"
+		displayFolder: Presentation
+		lineageTag: 7acf27e8-ee4b-5622-afd2-79dcdb263518
+
+	/// FX Basis for the displayed period.
+	measure 'FX Basis' = "A minus sign means a stronger rupee"
+		displayFolder: Presentation
+		lineageTag: a46a4045-212f-5a59-80c7-f3ae01c24dc4
+
+	/// CPI Basis for the displayed period.
+	measure 'CPI Basis' = "Change in prices over one year"
+		displayFolder: Presentation
+		lineageTag: f3eacee9-9734-593a-866d-59c9885a3cec
+
+	/// Rate Basis for the displayed period.
+	measure 'Rate Basis' = "Rupees needed to buy one dollar"
+		displayFolder: Presentation
+		lineageTag: e97405f6-c777-5238-80b8-16b25b13da29
+
+	/// Gulf Caption for the displayed period.
+	measure 'Gulf Caption' = "Gulf share · " & [Latest FY Label]
+		displayFolder: Presentation
+		lineageTag: 97352d4d-b20a-5fe0-af7b-f3ddfea508b2
+
+	/// Europe Caption for the displayed period.
+	measure 'Europe Caption' = "EU and UK share · " & [Latest FY Label]
+		displayFolder: Presentation
+		lineageTag: 1ec23258-b38e-588d-bd05-a0e05ce9c0f9
 
 	column Placeholder
 		dataType: string

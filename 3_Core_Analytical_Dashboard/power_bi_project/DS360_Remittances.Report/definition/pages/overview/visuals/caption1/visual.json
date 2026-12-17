@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "caption1",
   "position": {
-    "x": 613,
-    "y": 104,
+    "x": 1204,
+    "y": 12,
     "z": 1000,
-    "height": 34,
-    "width": 279,
-    "tabOrder": 11
+    "height": 29,
+    "width": 182,
+    "tabOrder": 5
   },
   "visual": {
     "visualType": "shape",
@@ -59,7 +59,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Growth vs last fiscal year'"
+                  "Value": "'FX Caption'"
                 }
               }
             }
@@ -84,7 +84,7 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Growth Caption"
+                  "Property": "FX Caption"
                 }
               }
             },
@@ -98,7 +98,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             },
@@ -107,7 +107,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1d2a24'"
+                      "Value": "'#5f6a64'"
                     }
                   }
                 }

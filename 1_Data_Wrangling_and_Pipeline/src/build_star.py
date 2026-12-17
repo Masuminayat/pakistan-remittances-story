@@ -67,6 +67,7 @@ def build_dim_date() -> pd.DataFrame:
     d["break_new_corridors_jul2018"] = d.date >= "2018-07-01"
     d["break_remitter_basis_jul2019"] = d.date >= "2019-07-01"
     d["rda_included_sep2020"] = d.date >= "2020-09-01"
+    d["fx_period"] = F.np.where(d.date.between("2022-07-01", "2023-09-01"), "Currency crisis", "Other months")
     d["is_actual_remit"] = d.date <= LAST_ACTUAL_REMIT
     d["is_forecast_horizon"] = d.date > LAST_ACTUAL_REMIT
     return d
@@ -300,6 +301,8 @@ def build() -> dict[str, pd.DataFrame]:
     out["dim_indicator"] = build_dim_indicator(macro, weo)
     out.update(build_fact_remit(remit))
     out["fact_pk_monthly"] = build_fact_pk_monthly(remit, fx, cpi)
+    from .seasonality import around_eid
+    out["fact_eid_profile"] = around_eid(out["fact_pk_monthly"], out["dim_date"])
     out["fact_macro_annual"] = macro[["iso3", "indicator_code", "year", "value", "source", "is_derived"]].copy()
     out["fact_weo"] = build_fact_weo(weo)
     for name, df in out.items():

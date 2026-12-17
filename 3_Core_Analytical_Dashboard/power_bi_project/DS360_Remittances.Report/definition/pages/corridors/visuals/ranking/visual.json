@@ -3,11 +3,11 @@
   "name": "ranking",
   "position": {
     "x": 1102,
-    "y": 98,
+    "y": 229,
     "z": 1000,
-    "height": 384,
+    "height": 301,
     "width": 458,
-    "tabOrder": 10
+    "tabOrder": 40
   },
   "visual": {
     "visualType": "barChart",

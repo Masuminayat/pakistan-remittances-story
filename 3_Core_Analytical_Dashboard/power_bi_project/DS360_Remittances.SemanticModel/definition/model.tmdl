@@ -7,7 +7,7 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["ProjectRoot", "dim_fy", "dim_date", "dim_year", "dim_country", "dim_kpi", "dim_corridor", "fact_remit_monthly", "fact_pk_monthly", "fact_macro_annual", "fact_weo", "fact_pca_scores", "fact_forecast"]
+annotation PBI_QueryOrder = ["ProjectRoot", "dim_fy", "dim_date", "dim_year", "dim_country", "dim_kpi", "dim_corridor", "fact_remit_monthly", "fact_pk_monthly", "fact_macro_annual", "fact_weo", "fact_pca_scores", "fact_forecast", "fact_eid_profile"]
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
@@ -24,3 +24,4 @@ ref table fact_macro_annual
 ref table fact_weo
 ref table fact_pca_scores
 ref table fact_forecast
+ref table fact_eid_profile

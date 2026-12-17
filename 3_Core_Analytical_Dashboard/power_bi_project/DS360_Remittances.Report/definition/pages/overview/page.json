@@ -61,6 +61,11 @@
   "visualInteractions": [
     {
       "source": "fy_total",
+      "target": "message",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
       "target": "fy",
       "type": "NoFilter"
     },
@@ -101,12 +106,47 @@
     },
     {
       "source": "fy_total",
-      "target": "caption3",
+      "target": "hero_label",
       "type": "NoFilter"
     },
     {
       "source": "fy_total",
-      "target": "kpi3",
+      "target": "hero",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "hero_record",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "hero_chip",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "hero_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "ranking",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "ranked",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "routes_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "peer_note",
       "type": "NoFilter"
     },
     {
@@ -116,7 +156,22 @@
     },
     {
       "source": "fy_total",
-      "target": "score",
+      "target": "id_remit_growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "period_remit_growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "value_remit_growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "rule_remit_growth",
       "type": "NoFilter"
     },
     {
@@ -126,7 +181,47 @@
     },
     {
       "source": "fy_total",
+      "target": "id_remit_gdp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "period_remit_gdp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "value_remit_gdp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "rule_remit_gdp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
       "target": "s_remit_gdp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "id_pkr_depr",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "period_pkr_depr",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "value_pkr_depr",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "rule_pkr_depr",
       "type": "NoFilter"
     },
     {
@@ -136,7 +231,47 @@
     },
     {
       "source": "fy_total",
+      "target": "id_cpi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "period_cpi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "value_cpi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "rule_cpi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
       "target": "s_cpi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "id_gdp_growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "period_gdp_growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "value_gdp_growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "rule_gdp_growth",
       "type": "NoFilter"
     },
     {
@@ -145,88 +280,503 @@
       "type": "NoFilter"
     },
     {
-      "source": "score",
+      "source": "fy_total",
+      "target": "score_key",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "next_head",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "next",
+      "type": "NoFilter"
+    },
+    {
+      "source": "fy_total",
+      "target": "next_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "message",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
       "target": "fy",
       "type": "NoFilter"
     },
     {
-      "source": "score",
+      "source": "ranking",
       "target": "month",
       "type": "NoFilter"
     },
     {
-      "source": "score",
+      "source": "ranking",
       "target": "caption0",
       "type": "NoFilter"
     },
     {
-      "source": "score",
+      "source": "ranking",
       "target": "kpi0",
       "type": "NoFilter"
     },
     {
-      "source": "score",
+      "source": "ranking",
       "target": "caption1",
       "type": "NoFilter"
     },
     {
-      "source": "score",
+      "source": "ranking",
       "target": "kpi1",
       "type": "NoFilter"
     },
     {
-      "source": "score",
+      "source": "ranking",
       "target": "caption2",
       "type": "NoFilter"
     },
     {
-      "source": "score",
+      "source": "ranking",
       "target": "kpi2",
       "type": "NoFilter"
     },
     {
-      "source": "score",
-      "target": "caption3",
+      "source": "ranking",
+      "target": "hero_label",
       "type": "NoFilter"
     },
     {
-      "source": "score",
-      "target": "kpi3",
+      "source": "ranking",
+      "target": "hero",
       "type": "NoFilter"
     },
     {
-      "source": "score",
+      "source": "ranking",
+      "target": "hero_record",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "hero_chip",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "hero_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
       "target": "fy_total",
       "type": "NoFilter"
     },
     {
-      "source": "score",
+      "source": "ranking",
+      "target": "ranked",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "routes_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "peer_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
       "target": "score_sub",
       "type": "NoFilter"
     },
     {
-      "source": "score",
+      "source": "ranking",
+      "target": "id_remit_growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "period_remit_growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "value_remit_growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "rule_remit_growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
       "target": "s_remit_growth",
       "type": "NoFilter"
     },
     {
-      "source": "score",
+      "source": "ranking",
+      "target": "id_remit_gdp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "period_remit_gdp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "value_remit_gdp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "rule_remit_gdp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
       "target": "s_remit_gdp",
       "type": "NoFilter"
     },
     {
-      "source": "score",
+      "source": "ranking",
+      "target": "id_pkr_depr",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "period_pkr_depr",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "value_pkr_depr",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "rule_pkr_depr",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
       "target": "s_pkr_depr",
       "type": "NoFilter"
     },
     {
-      "source": "score",
+      "source": "ranking",
+      "target": "id_cpi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "period_cpi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "value_cpi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "rule_cpi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
       "target": "s_cpi",
       "type": "NoFilter"
     },
     {
-      "source": "score",
+      "source": "ranking",
+      "target": "id_gdp_growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "period_gdp_growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "value_gdp_growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "rule_gdp_growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
       "target": "s_gdp_growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "score_key",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "next_head",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "next",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "next_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "message",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "fy",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "month",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "caption0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "kpi0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "caption1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "caption2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "hero_label",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "hero",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "hero_record",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "hero_chip",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "hero_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "fy_total",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "ranking",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "routes_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "peer_note",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "score_sub",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "id_remit_growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "period_remit_growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "value_remit_growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "rule_remit_growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "s_remit_growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "id_remit_gdp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "period_remit_gdp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "value_remit_gdp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "rule_remit_gdp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "s_remit_gdp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "id_pkr_depr",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "period_pkr_depr",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "value_pkr_depr",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "rule_pkr_depr",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "s_pkr_depr",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "id_cpi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "period_cpi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "value_cpi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "rule_cpi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "s_cpi",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "id_gdp_growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "period_gdp_growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "value_gdp_growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "rule_gdp_growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "s_gdp_growth",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "score_key",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "next_head",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "next",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "next_note",
       "type": "NoFilter"
     }
   ]

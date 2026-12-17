@@ -3,9 +3,9 @@
 
 const PAGES = [
   ["01_overview", "Overview", "annual totals, growth and five economic signals"],
-  ["02_where_when", "Where and when the money comes", "the largest senders and the months around Eid"],
+  ["02_where_when", "Where and when the money comes", "the largest senders and how often transfers rose before Eid"],
   ["03_rupee_peers", "Rupee, prices and neighbours", "the rupee, reliance on transfers and the growth outlook"],
-  ["04_health_forecast", "Economy health and forecast", "economic stability and the likely range for transfers"],
+  ["04_health_forecast", "Economy health and forecast", "economic stability, forecast tests and the likely range for transfers"],
 ];
 
 function fail(err) {
@@ -37,8 +37,9 @@ function sectionLinks() {
 
 function gallery() {
   const img = document.getElementById("shot"), link = document.getElementById("shot-link"), cap = document.getElementById("shot-caption"), box = document.querySelector(".thumbs");
+  const version = new URL(link.href).search;
   const show = ([file, name, text], btn) => {
-    img.src = link.href = `img/pbi_${file}.webp`;
+    img.src = link.href = `img/pbi_${file}.webp${version}`;
     img.alt = `Power BI page: ${name}, ${text}`;
     cap.textContent = `${name}: ${text}`;
     box.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
