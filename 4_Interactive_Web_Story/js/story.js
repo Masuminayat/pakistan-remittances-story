@@ -1,6 +1,8 @@
 /* Page logic: draw charts when they come near the screen, follow the scrolling steps, section links, dashboard gallery. */
 "use strict";
 
+if (location.hash === "#preprocessing") location.replace("preprocessing.html");
+
 const PAGES = [
   ["01_overview", "Overview", "annual totals, growth and five economic signals"],
   ["02_where_when", "Where and when the money comes", "the largest senders and how often transfers rose before Eid"],
@@ -25,7 +27,7 @@ function lazyCharts() {
 }
 
 function sectionLinks() {
-  const links = new Map([...document.querySelectorAll(".toc a")].map(a => [a.hash.slice(1), a])), bar = document.querySelector(".toc .wrap");
+  const links = new Map([...document.querySelectorAll('.toc a[href^="#"]')].map(a => [a.hash.slice(1), a])), bar = document.querySelector(".toc .wrap");
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     links.forEach((a, id) => (id === e.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));

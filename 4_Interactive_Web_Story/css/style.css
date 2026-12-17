@@ -119,16 +119,5 @@ h2, h3, .stats strong, #example strong, .chapter { color: var(--emerald); }
   .wrap { width: calc(100% - 1.5rem); }
 }
 
-/* The preparation steps stay together on desktop and read in order on phones. */
-#preprocessing .wrap > p { max-width: 54rem; }
-.prep-steps, .prep-example { font: 1rem/1.55 "Segoe UI", system-ui, sans-serif; }
-.prep-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; margin: 1.5rem 0 0; gap: 1rem; }
-.prep-steps li { display: block; padding: 1.25rem; border: 1px solid var(--grid); background: var(--surface); border-radius: .6rem; counter-increment: step; }
-.prep-steps h3::before { content: counter(step, decimal-leading-zero); display: block; width: 2rem; padding-bottom: .35rem; margin-bottom: .85rem; border-bottom: 3px solid var(--gold); font-size: .92rem; }
-.prep-steps p, .prep-example p { margin: .65rem 0 0; }
-.prep-example { margin: 1rem 0; padding: .85rem 1.25rem; border-radius: .6rem; background: var(--emerald); color: white; overflow-wrap: anywhere; }
-.prep-example summary { cursor: pointer; font-weight: 600; }
-.prep-example summary:focus-visible { outline-color: white; }
-.prep-example code { font-size: .95em; }
-.prep-output { font-size: 1rem; padding-bottom: 1.5rem; }
-@media (max-width: 860px) { .prep-steps { grid-template-columns: 1fr; } }
+.toc a[href="preprocessing.html"] { color: var(--emerald); font-weight: 600; }
+.toc a[href="preprocessing.html"]::after { content: " ↗"; }
