@@ -4,7 +4,9 @@ body { font: 1rem/1.5 "Segoe UI", system-ui, sans-serif; overflow-wrap: anywhere
 .hero a:focus-visible { outline-color: white; }
 h1 { max-width: none; font-size: clamp(2rem, 4vw, 2.8rem); margin: .9rem 0 .7rem; }
 .hero p { max-width: 47rem; margin: 0; color: #eff7f2; font-size: 1.1rem; }
-main { padding-bottom: 2rem; }
+/* Leave the final control clear of the hosting badge. */
+main { padding-bottom: 6rem; }
+summary, .outputs a { scroll-margin-bottom: 6rem; }
 #flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; padding: 0; margin: 1.7rem 0; list-style: none; }
 #flow li, .register article, .sample { background: white; border: 1px solid #d5dfda; border-radius: .65rem; padding: 1.12rem; }
 #flow li { position: relative; counter-increment: step; }
