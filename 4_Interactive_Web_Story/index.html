@@ -28,7 +28,7 @@
 
 <nav class="toc" aria-label="Sections">
   <div class="wrap">
-    <a href="#growth">Overview</a><a href="#corridors">Where and when</a><a href="#rupee">Rupee and neighbours</a><a href="#index">Health and forecast</a><a href="#dashboard">Dashboard</a>
+    <a href="#growth">Overview</a><a href="#corridors">Where and when</a><a href="#rupee">Rupee and neighbours</a><a href="#index">Health and forecast</a><a href="#preprocessing">Preprocessing</a><a href="#dashboard">Dashboard</a>
   </div>
 </nav>
 
@@ -205,6 +205,33 @@
       <details class="data"><summary>Show the data as a table</summary></details>
       <figcaption>Source — State Bank of Pakistan and project estimates. The chart shows data from 2018. The forecast can change.</figcaption>
     </figure>
+  </div>
+</section>
+<section id="preprocessing" aria-labelledby="prep-title">
+  <div class="wrap">
+    <div class="chapter">Preprocessing</div>
+    <h2 id="prep-title">How we combined the data</h2>
+    <p>We kept the original files and used Python and pandas to build linked tables. Keeping annual figures separate prevents us from counting the same year’s GDP twelve times when we add up monthly transfers.</p>
+    <ol class="prep-steps">
+      <li>
+        <h3>Clean the files</h3>
+        <p>We turned month columns into rows, standardised names and logged gaps. We checked our sums against State Bank of Pakistan (SBP) totals. The UAE figure already includes Dubai, so we counted it once.</p>
+      </li>
+      <li>
+        <h3>Match the right records</h3>
+        <p>We matched transfers, exchange rates and inflation by month. We aligned World Bank and Our World in Data indicators by country code and year. We kept IMF data separate and flagged projections.</p>
+      </li>
+      <li>
+        <h3>Create new variables</h3>
+        <p>We calculated growth, each sender’s share and rolling 12-month totals. We also labelled July–June fiscal years and marked Eid months so we could compare the same events across years.</p>
+      </li>
+    </ol>
+    <details class="prep-example">
+      <summary>How we calculated +2.0% transfer growth in June 2026</summary>
+      <p>SBP recorded US$ 3,406.39 million in June 2025 and US$ 3,473.78 million in June 2026. Divide the newer amount by the older one, subtract one and multiply by 100. This compares the same month a year apart.</p>
+      <p>We saved the result as <code>remit_yoy_pct</code> in <code>fact_pk_monthly</code>. The 8.6% on Overview compares two full fiscal years.</p>
+    </details>
+    <p class="prep-output">The pipeline produced <strong>10 cleaned tables</strong> and <strong>27 processed tables</strong>. Each has a CSV and a Parquet copy. Power BI reads selected CSVs. The web charts use smaller JSON files.</p>
   </div>
 </section>
 <section id="dashboard">
