@@ -47,7 +47,12 @@ def load() -> dict:
 def save_section(section: str, entries: dict) -> dict:
     """Replace one section and rewrite the file (sorted, UTF-8, LF)."""
     res = load()
-    res[section] = _clean(entries)
+    cleaned = _clean(entries)
+    # The date records a change in content. An identical rebuild may run on
+    # another day or in a different time zone, including the CI runner.
+    if section in res and "_meta" in res and json.dumps(res[section], sort_keys=True) == json.dumps(cleaned, sort_keys=True):
+        return cleaned
+    res[section] = cleaned
     res["_meta"] = {"generated": date.today().isoformat(), "generator": "src/results.py via notebooks/*.ipynb",
                     "rule": "every number shown in Power BI, the web story or the report must trace to this file"}
     RESULTS_JSON.write_text(json.dumps(res, indent=1, ensure_ascii=False, sort_keys=True) + "\n",
