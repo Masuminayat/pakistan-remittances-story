@@ -13,35 +13,49 @@
 <script defer src="js/preprocessing.js"></script>
 </head>
 <body>
-<a class="skip" href="#flow">Skip to the steps</a>
+<a class="skip" href="#questions">Skip to the questions</a>
 <header class="hero">
   <div class="wrap">
     <a href="index.html">← Back to the story</a>
     <h1>How we prepared the data</h1>
-    <p>We kept the original files and used Python and pandas to turn the spreadsheets into tables for Power BI and the website.</p>
+    <p>We kept the original Excel and CSV files unchanged. We used Python and pandas to clean and combine data from the State Bank of Pakistan and other sources.</p>
+    <ol id="flow" aria-label="Preprocessing steps">
+      <li>Extract</li>
+      <li>Clean</li>
+      <li>Combine</li>
+      <li>Calculate</li>
+    </ol>
   </div>
 </header>
 <main class="wrap">
-  <ol id="flow" aria-label="Four steps from raw files to charts">
-    <li>
-      <h2>Extract</h2>
-      <p>We took monthly remittances, exchange rates and inflation from the State Bank of Pakistan. Annual figures came from the World Bank, Our World in Data and the IMF.</p>
-    </li>
-    <li>
-      <h2>Clean</h2>
-      <p>We turned month columns into rows, fixed country names and checked for gaps. We avoided counting Dubai twice because the UAE total already includes it.</p>
-    </li>
-    <li>
-      <h2>Combine</h2>
-      <p>We put each month’s transfers, dollar rate and inflation in one row. We kept annual data separate and matched it by country and year.</p>
-    </li>
-    <li>
-      <h2>Calculate</h2>
-      <p>We calculated growth and each country’s share of cash transfers. We checked the yearly totals against State Bank figures and saved the results as CSV files.</p>
-    </li>
-  </ol>
+  <div id="questions">
+    <article>
+      <h2>Did we combine everything into one file?</h2>
+      <p><strong>No.</strong> We joined remittances, exchange rates and inflation by month. We matched annual data separately by country and year.</p>
+    </article>
+    <article>
+      <h2>Was the downloaded data clean?</h2>
+      <p><strong>Not completely.</strong> The State Bank workbook had three sheets, one column per month and two spellings for Bahrain.</p>
+    </article>
+    <article>
+      <h2>How did we fix those issues?</h2>
+      <p>We combined the sheets into one remittance table, turned month columns into rows and corrected “Behrain” to “Bahrain”.</p>
+    </article>
+    <article>
+      <h2>Did we fill blanks with zero?</h2>
+      <p><strong>No.</strong> A blank meant missing. The State Bank used “…” for tiny amounts, which we flagged and recorded as zero.</p>
+    </article>
+    <article>
+      <h2>How did we check the totals?</h2>
+      <p>We counted Dubai only within the UAE total. We compared yearly sums with State Bank figures.</p>
+    </article>
+    <article>
+      <h2>What did we create?</h2>
+      <p>We created monthly and annual CSVs with columns for growth and each country’s share of cash transfers.</p>
+    </article>
+  </div>
   <section class="sample" aria-labelledby="sample-title">
-    <h2 id="sample-title">What one row looks like · June 2026</h2>
+    <h2 id="sample-title">One monthly row · June 2026</h2>
     <dl>
       <div><dt>Remittances</dt><dd>US$ 3,473.78 million</dd></div>
       <div><dt>Exchange rate</dt><dd>PKR 278.6 per dollar</dd></div>
